@@ -83,6 +83,28 @@ def test_fingerprint_in_sarif_equals_fingerprint_in_json_report(repo):
     assert sarif_fps == json_fps
 
 
+def test_real_bandit_high_and_low_get_distinct_github_scores(repo):
+    (repo / "app/jobs.py").write_text(
+        "import subprocess\ndef launch(cmd):\n    return subprocess.call(cmd, shell=True)\n")
+    result = _scan(repo, run_test_suite=False)
+    doc = build_sarif(result)
+    _validate(doc)
+    run = doc["runs"][0]
+    rules = run["tool"]["driver"]["rules"]
+    assert len({d["id"] for d in rules}) == len(rules)
+    for test_id, level, rid, score in [("B602", "error", "CF008-high", "8.0"),
+                                       ("B404", "note", "CF008-low", "2.0")]:
+        original, = [f for f in result.findings["rule_findings"] if test_id in f["message"]]
+        assert original["rule_id"] == "CF008" and original["level"] == level
+        exported, = [r for r in run["results"] if test_id in r["message"]["text"]]
+        descriptor = rules[exported["ruleIndex"]]
+        assert exported["ruleId"] == descriptor["id"] == rid
+        assert exported["level"] == descriptor["defaultConfiguration"]["level"] == level
+        assert descriptor["properties"]["security-severity"] == score
+        assert descriptor["properties"]["codefenceRuleId"] == "CF008"
+        assert exported["partialFingerprints"][FINGERPRINT_KEY] == original["fingerprint"]
+
+
 def test_repo_level_findings_get_a_marked_fallback_location(repo):
     """GitHub code scanning needs a location on every result. Findings with no
     file of their own (e.g. excessive scope) are anchored to a changed file and

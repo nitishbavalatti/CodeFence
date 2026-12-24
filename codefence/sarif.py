@@ -57,9 +57,14 @@ GZIP_TARGET_BYTES = 9_500_000            # headroom below the hard limit
 MAX_MESSAGE_CHARS = 4_000                # GitHub displays only the first sentence; nothing needs more than this
 _LEVEL_RANK = {"error": 0, "warning": 1, "note": 2, "none": 3}
 
+# GitHub assigns a security score per rule, even if result.level varies.
+# Keep CF008's existing medium identity. These are representative scores
+# within GitHub's bands, not CVSS assessments of individual issues.
+_SAST_VARIANTS = {"error": ("CF008-high", "8.0"), "note": ("CF008-low", "2.0")}
 
-def _rule_descriptors() -> list[dict[str, Any]]:
-    out = []
+
+def _rule_descriptors(sast_levels: set[str]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
     for r in all_rules():
         # SARIF requires tags to be unique: a rule whose category is already
         # "security" must not get a second "security" tag.
@@ -76,6 +81,14 @@ def _rule_descriptors() -> list[dict[str, Any]]:
             "defaultConfiguration": {"level": r.level},
             "properties": props,
         })
+    base = next(d for d in out if d["id"] == "CF008")
+    for level, (rule_id, score) in _SAST_VARIANTS.items():
+        if level in sast_levels:
+            out.append({
+                **base, "id": rule_id, "name": base["name"] + rule_id.removeprefix("CF008"),
+                "defaultConfiguration": {"level": level},
+                "properties": {**base["properties"], "security-severity": score, "codefenceRuleId": "CF008"},
+            })
     return out
 
 
@@ -108,9 +121,12 @@ def _result(
     finding: dict[str, Any], rule_index: dict[str, int], fallback_file: str | None,
     baseline_state: str | None = None,
 ) -> dict[str, Any]:
+    rule_id = finding["rule_id"]
+    if rule_id == "CF008" and finding["level"] in _SAST_VARIANTS:
+        rule_id = _SAST_VARIANTS[finding["level"]][0]
     res: dict[str, Any] = {
-        "ruleId": finding["rule_id"],
-        "ruleIndex": rule_index[finding["rule_id"]],
+        "ruleId": rule_id,
+        "ruleIndex": rule_index[rule_id],
         "level": finding["level"],
         "message": {"text": _clamp(finding["message"])},
         "partialFingerprints": {FINGERPRINT_KEY: finding["fingerprint"]},
@@ -160,14 +176,15 @@ def _fit_to_github_limits(results: list[dict[str, Any]], descriptors: list[dict[
 def build_sarif(result) -> dict[str, Any]:
     """Convert a pipeline ValidationResult into a SARIF 2.1.0 log (a dict)."""
     findings = result.findings
-    descriptors = _rule_descriptors()
-    rule_index = {d["id"]: i for i, d in enumerate(descriptors)}
     changed = findings.get("changed_files") or []
     fallback_file = changed[0] if changed else None
 
     active = findings.get("rule_findings", [])
     suppressed = findings.get("suppressed_findings", [])
     baselined = findings.get("baselined_findings", [])
+    descriptors = _rule_descriptors({f["level"] for group in (active, suppressed, baselined)
+                                     for f in group if f["rule_id"] == "CF008"})
+    rule_index = {d["id"]: i for i, d in enumerate(descriptors)}
     has_baseline = (findings.get("baseline") or {}).get("status") in ("committed", "working-tree-trusted")
     hard_boundary = {r.id for r in all_rules() if not r.suppressible}
 

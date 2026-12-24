@@ -36,12 +36,11 @@ def raw():
 
 
 def _job(doc):
-    (job,) = doc["jobs"].values()
-    return job
+    return doc["jobs"]["codefence-scan"]
 
 
 def _steps(doc):
-    return _job(doc)["steps"]
+    return [step for job in doc["jobs"].values() for step in job["steps"]]
 
 
 def _step(doc, needle):
@@ -66,7 +65,16 @@ def test_it_never_installs_the_unowned_pypi_name(raw, doc):
 
 
 def test_least_privilege_permissions_are_declared(doc):
-    assert doc["permissions"] == {"contents": "read", "pull-requests": "write", "security-events": "write"}
+    assert doc["permissions"] == {"contents": "read"}
+    assert set(doc["jobs"]) == {"codefence-scan", "codefence-publish"}
+    assert "permissions" not in _job(doc)
+    publisher = doc["jobs"]["codefence-publish"]
+    assert publisher["permissions"] == {"contents": "read", "actions": "read", "security-events": "write"}
+    assert [s["uses"].split("@")[0] for s in publisher["steps"]] == [
+        "actions/download-artifact", "github/codeql-action/upload-sarif"]
+    assert all("run" not in s for s in publisher["steps"])
+    for forbidden in ("GH_TOKEN", "GITHUB_TOKEN", "github.token", "secrets.", "pull-requests"):
+        assert forbidden not in str(doc)
 
 
 def test_every_action_is_pinned_to_a_full_commit_sha(doc):
@@ -81,9 +89,11 @@ def test_no_github_expression_is_interpolated_into_a_shell_script(doc):
 
 def test_untrusted_context_reaches_the_shell_only_via_quoted_env_vars(doc):
     env = _job(doc)["env"]
-    assert env["BASE_REF"] == "${{ github.base_ref }}" and env["PR_NUMBER"] == "${{ github.event.pull_request.number }}"
+    assert env["BASE_REF"] == "${{ github.base_ref }}" and "PR_NUMBER" not in env
     run = _step(doc, "cf ci")["run"]
-    assert '"origin/${BASE_REF}"' in run and '"${PR_NUMBER}"' in run and "--sarif" in run
+    assert '"origin/${BASE_REF}"' in run and "--pr" not in run and "--sarif" in run
+    assert "--no-tests" in run and "--no-llm" in run
+    assert '"$RUNNER_TEMP/codefence.sarif"' in run
 
 
 def test_checkout_gets_full_history_and_does_not_persist_the_token(doc):
@@ -92,15 +102,48 @@ def test_checkout_gets_full_history_and_does_not_persist_the_token(doc):
 
 
 def test_the_job_is_bounded_and_deduplicated(doc):
-    assert _job(doc)["timeout-minutes"] <= 30
+    assert all(job["timeout-minutes"] <= 30 for job in doc["jobs"].values())
     assert doc["concurrency"]["cancel-in-progress"] is True
 
 
 def test_sarif_is_uploaded_even_when_the_scan_fails_but_cannot_mask_its_result(doc):
     up = next(s for s in _steps(doc) if "codeql-action/upload-sarif" in s.get("uses", ""))
-    assert "always()" in up["if"] and up["continue-on-error"] is True and up["with"]["sarif_file"] == "codefence.sarif"
-    assert doc["jobs"]["codefence-scan"]["steps"].index(up) > doc["jobs"]["codefence-scan"]["steps"].index(_step(doc, "cf ci"))
+    publish = doc["jobs"]["codefence-publish"]
+    assert publish["needs"] == "codefence-scan"
+    assert "always()" in publish["if"] and "needs.codefence-scan.outputs.report != ''" in publish["if"]
+    transfer = _step(doc, "actions/upload-artifact")
+    assert "always()" in transfer["if"] and "steps.scan.outcome == 'failure'" in transfer["if"]
+    assert _job(doc)["steps"].index(transfer) > _job(doc)["steps"].index(_step(doc, "cf ci"))
+    assert transfer["with"]["path"] == "${{ runner.temp }}/codefence.sarif"
+    assert transfer["with"]["if-no-files-found"] == "error"
+    assert _job(doc)["outputs"]["report"] == "${{ steps.transfer.outputs.artifact-id }}"
+    download = publish["steps"][0]["with"]
+    assert download["name"] == transfer["with"]["name"]
+    assert up["continue-on-error"] is True and up["with"]["sarif_file"] == download["path"] + "/codefence.sarif"
     assert "continue-on-error" not in _step(doc, "cf ci")        # the verdict is the job's result
+
+
+def test_template_scan_skips_pr_tests_and_preserves_rejection(doc, tmp_path):
+    import json
+    import sys
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=repo, check=True)
+    git("init", "-q")
+    subprocess.run([sys.executable, "-m", "codefence.cli", "init"], cwd=repo, check=True)
+    git("add", "-f", ".codefence/policy.yaml")
+    git("commit", "-qm", "base")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    (repo / "test_repo.py").write_text("from pathlib import Path\nPath('collected').touch()\n")
+    (repo / "app.py").write_text("import subprocess\ndef launch(cmd):\n    return subprocess.call(cmd, shell=True)\n")
+    (repo / "codefence.sarif").write_text("stale")
+    env = {**os.environ, "BASE_REF": "main", "RUNNER_TEMP": str(tmp_path)}
+    result = subprocess.run(["bash", "-eo", "pipefail", "-c", _step(doc, "cf ci")["run"]], cwd=repo, env=env)
+    assert result.returncode == 1 and not (repo / "collected").exists()
+    assert (repo / "codefence.sarif").read_text() == "stale"
+    report = json.loads((tmp_path / "codefence.sarif").read_text())
+    assert {"CF008-high", "CF008-low"} <= {r["ruleId"] for r in report["runs"][0]["results"]}
 
 
 # ------------------------------------------------------------------ run the install guard for real

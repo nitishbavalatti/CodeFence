@@ -14,13 +14,11 @@
 name: CodeFence
 
 on:
-  pull_request:          # not pull_request_target: untrusted PR code never runs with a write token
+  pull_request:          # Never use pull_request_target to scan a PR checkout.
     branches: [main]
 
 permissions:
-  contents: read           # check out the code
-  pull-requests: write     # post the review comment (silently skipped on fork PRs, whose token is read-only)
-  security-events: write   # upload SARIF to GitHub code scanning
+  contents: read
 
 concurrency:
   group: codefence-${{ github.workflow }}-${{ github.event.pull_request.number }}
@@ -30,22 +28,21 @@ jobs:
   codefence-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      report: ${{ steps.transfer.outputs.artifact-id }}
     env:
       # Untrusted values (branch names are attacker-influenced) reach the shell ONLY through
       # environment variables, never by interpolating ${{ ... }} into a script.
       BASE_REF: ${{ github.base_ref }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
       # >>> REQUIRED: where to install CodeFence from (see the note at the top of this file). <<<
       CODEFENCE_INSTALL_SPEC: ""
-      # Optional LLM review. Secrets are not available to fork PRs; the reviewer then simply does not run.
-      # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           fetch-depth: 0               # full history so CodeFence can diff against the base branch
           persist-credentials: false   # the token is not left in .git/config for code under test to read
 
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: "3.12"
 
@@ -70,14 +67,41 @@ jobs:
             exit 1
           fi
 
-      - name: Run CodeFence
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: cf ci --base "origin/${BASE_REF}" --pr "${PR_NUMBER}" --sarif codefence.sarif
+      # Run project tests separately in an unprivileged job. Scanners and
+      # dependency resolution still handle untrusted files. Keep secrets out.
+      - name: Run CodeFence static checks
+        id: scan
+        run: cf ci --base "origin/${BASE_REF}" --no-tests --no-llm --sarif "$RUNNER_TEMP/codefence.sarif"
+
+      - name: Transfer only the scan report
+        id: transfer
+        if: ${{ always() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: codefence-sarif-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/codefence.sarif
+          if-no-files-found: error
+          retention-days: 1
+
+  # No PR checkout, shell scripts, dependencies or repository tests here.
+  codefence-publish:
+    needs: codefence-scan
+    if: ${{ always() && !cancelled() && needs.codefence-scan.outputs.report != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read  # Required for SARIF upload in private repositories.
+      security-events: write
+    steps:
+      - name: Download report from this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: codefence-sarif-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/report
 
       - name: Upload SARIF to code scanning
-        if: ${{ always() && hashFiles('codefence.sarif') != '' }}
-        continue-on-error: true        # e.g. fork PRs cannot write security events; must not mask the scan's verdict
-        uses: github/codeql-action/upload-sarif@4bfa242aa49c5f7c6770b98670d354a7dfac05f8  # v3.39.1
+        continue-on-error: true        # Upload status is independent of the scan verdict.
+        uses: github/codeql-action/upload-sarif@1ae25a2e63a270ed588caaa7e9f2d4e9e29179c2  # v4
         with:
-          sarif_file: codefence.sarif
+          sarif_file: ${{ runner.temp }}/report/codefence.sarif

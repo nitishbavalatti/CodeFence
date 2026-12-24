@@ -264,6 +264,11 @@ upload it with `github/codeql-action/upload-sarif`. Works on
 `scan`/`check`/`run`/`ci`. Output validates against the official SARIF 2.1.0
 schema; suppressed findings carry their justification.
 
+GitHub security scores belong to rule descriptors. For CF008, SARIF uses
+`CF008-high` (8.0), `CF008` (5.0) and `CF008-low` (2.0). These are category
+representatives. CodeFence JSON, fingerprints, suppressions and policies still
+use CF008. See [the upgrade notes](docs/GITHUB_SETUP.md#upgrading-an-existing-workflow).
+
 **Graph cache.** Unchanged files aren't re-parsed (about 30x faster on a
 515-file tree: 6.6s to 0.2s). Keyed by file content hash, stored outside
 the repo, never contains blocked files. `cf cache info` / `cf cache clear`;
@@ -342,7 +347,12 @@ cf init --with-ci           # GitHub Actions workflow (set CODEFENCE_INSTALL_SPE
 
 The hook never overwrites someone else's (`--force` moves it aside and chains to it), respects `core.hooksPath`,
 fails closed if CodeFence has disappeared from its environment, and skips tests and the LLM review for speed (both
-reported as *not run*; CI runs everything). For [pre-commit.com](https://pre-commit.com) use `.pre-commit-hooks.yaml`.
+reported as *not run*). For [pre-commit.com](https://pre-commit.com) use `.pre-commit-hooks.yaml`.
+
+The starter workflow runs static checks with read-only repository permissions.
+It skips project tests, LLM calls and PR comments. A separate job uploads the
+report without checking out the PR. Keep project tests in an independent,
+unprivileged job. Local `cf ci` defaults are unchanged.
 
 ## Security model and known limits
 

@@ -41,6 +41,20 @@ def _notes(doc):
     return doc["runs"][0]["invocations"][0].get("toolExecutionNotifications", [])
 
 
+def test_sast_scores_include_suppressed_and_baselined_results():
+    doc = build_sarif(_scan(active=[_finding(1)], suppressed=[
+        _finding(2, level="note", suppression={"reason": "reviewed"})],
+        baselined=[_finding(3, level="error")]))
+    jsonschema.Draft7Validator(SCHEMA).validate(doc)
+    rules = doc["runs"][0]["tool"]["driver"]["rules"]
+    medium, low, high = _results(doc)
+    assert medium["ruleId"] == "CF008"
+    assert [rules[r["ruleIndex"]]["properties"]["security-severity"]
+            for r in (medium, low, high)] == ["5.0", "2.0", "8.0"]
+    assert low["suppressions"][0]["justification"] == "reviewed"
+    assert high["baselineState"] == "unchanged" and high["suppressions"]
+
+
 def test_a_normal_scan_is_not_truncated_and_says_nothing_about_it():
     doc = build_sarif(_scan(active=[_finding(i) for i in range(50)]))
     assert len(_results(doc)) == 50

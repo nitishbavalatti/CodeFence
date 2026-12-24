@@ -6,17 +6,24 @@ or vendor hook effectiveness is established by local simulation.
 
 ## Current checks
 
-Ubuntu WSL2 with CPython 3.12.16. Unit chunks passed 991 + 620 + 944 + 612 =
-**3,167**. Integration passed 294 + 227 + 3 = **524**. Two tests skipped,
+Ubuntu WSL2 with CPython 3.12.16. Unit chunks passed 991 + 621 + 945 + 613 =
+**3,170**. Integration passed 294 + 227 + 3 = **524**. Two tests skipped,
 one Windows-only device and launcher test and one root-only repository ownership
 test. GitHub CLI 2.46.0 passed all three local HTTPS tests in an isolated network
 namespace. No hosted GitHub request was made. The local hook tests are included.
 
-Native Windows with CPython 3.12.13 passed all **970** checks in the portable
+After adding private-repository actions read permission to the publisher, the
+65 focused workflow, documentation and SARIF checks passed again. The revised
+template passed actionlint. Hosted verification is pending.
+
+At the preceding platform checkpoint native Windows with CPython 3.12.13 passed all **970** checks in the portable
 selection. The three previously failing rule ID tests also passed separately.
 These overlap the selection. Windows used process-local Git long path support.
 Both Windows and Linux passed the selected Ruff checks, mypy, distribution build
 and a clean wheel installation including policy and workflow generation.
+On this revision the two new SARIF tests also passed on Windows. The dummy
+environment probe stalled during graph preparation with the default cache
+and completed with a temporary CODEFENCE_CACHE_DIR.
 The repository workflow passed actionlint 1.7.9. Its hosted matrix and native
 macOS behavior remain unverified. A Darwin mypy target check passed locally.
 
@@ -57,7 +64,7 @@ Partial means that a material part of the criterion lacks evidence.
 | Machine JSON, exit codes and valid SARIF | Verified | tests/integration/test_v1_check_exit_codes.py and tests/test_stage34_sarif.py validate CLI behavior and the SARIF 2.1.0 schema. Local fixture emitted CF044 and CF045 on line 1. Hosted ingestion is separate. |
 | Regression-tested core checks | Verified | Four unit and two integration chunks above, including tests/test_readiness_cases.py, tests/integration/test_v1_failsafe.py and tests/test_provider_timeout.py. Coverage remains heuristic. |
 | Cached and uncached equivalence | Verified | tests/test_stage31_graph_cache.py compares cold and warm graph results, edits, stale and corrupt caches and policy changes. This verifies tested fixtures only. |
-| Reproducible CI and pre-commit | Partially verified | [Repository CI](../.github/workflows/ci.yml) is separate from the unchanged starter template. Local Git hook and packaging checks passed. See [GitHub setup](GITHUB_SETUP.md). Hosted Actions and SARIF upload **owner-verified: pending**. |
+| Reproducible CI and pre-commit | Partially verified | [Repository CI](../.github/workflows/ci.yml) is separate from the starter template. The owner confirmed the earlier GitHub scan and alert display. The revised two-job template and CF008 severity display remain **owner-verified: pending**. See [GitHub setup](GITHUB_SETUP.md). |
 | Published performance, false positives and limitations | Partially verified | [Evaluation](EVALUATION.md) includes timings, development denominators per rule, real commits, token counts and scripted task completion. Missing independent labels, broad precision samples and real-agent outcomes. |
 
 ## Changes to test fixtures and evidence
