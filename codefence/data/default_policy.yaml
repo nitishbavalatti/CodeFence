@@ -1,0 +1,168 @@
+# CodeFence Project Engineering Constitution
+# Project-specific rules and policies. Generated defaults from `cf init`;
+# edit freely to match your project's standards.
+
+version: 2                     # policy FORMAT version (not your policy's revision); CodeFence refuses a newer one than it understands
+
+# OPTIONAL: tell CodeFence what the code cannot show. Reviewed high workload and regulated data may raise readiness levels. This never
+# loosens a check. Allowed values are listed in docs/05_API.md. Uncomment and edit:
+# project:
+#   type: api                  # static-site | cli | library | api | web-app | realtime-service | mobile-backend | data-pipeline | distributed-system
+#   criticality: internal-tool # prototype | personal | internal-tool | customer-facing | mission-critical
+#   data_sensitivity: internal # public | internal | confidential | regulated
+#   deployment: containers     # local | single-vm | containers | managed-cloud | multi-region | on-premises
+#   workload: low              # low | moderate | high
+#   team: startup              # individual | startup | multi-team
+
+security:
+  scan_ignored: []          # explicit gitignored path globs, such as ["generated/*.py"]
+  semgrep: false             # enable only with a local Semgrep CLI, required once enabled
+  detect_secrets: false      # detect-secrets CLI, offline and required once enabled
+  block_secrets: true          # block/redact known secret file patterns from agent context
+  require_auth_check: true     # flag admin/destructive routes with no auth/authorization check
+  # Bandit checks skipped for TEST files only (tests legitimately hit local servers without a timeout, use /tmp,
+  # import subprocess, hold throwaway fixture passwords). Everything else in tests, and all non-test code, is
+  # still checked. Remove an ID to check it in tests too.
+  # The repository's tests are CODE, possibly code the change just added. `auto`: run them with the network cut when the
+  # platform allows it (Linux with unprivileged user namespaces) and say so when not. `required`: refuse to run them
+  # (-> REVISE, CF017) without isolation. `off`: no attempt. File access is NOT restricted either way.
+  test_isolation: auto
+  bandit_skip_in_tests: [B105, B106, B107, B108, B113, B311, B403, B404, B603, B607]
+  fail_on_severity: "medium"   # bandit/secret findings at or above this severity => not APPROVE
+  check_vulnerable_dependencies: true  # run pip-audit against requirements.txt if present
+
+architecture:
+  prevent_duplication: true    # flag new classes/functions that duplicate existing ones
+  structural_duplication: true # also compare function BODIES, so a renamed copy is caught
+  max_new_files_per_change: 3  # soft cap before Minimal Change Engine raises a flag
+  check_complexity: true       # flag functions in the diff above complexity_threshold
+  complexity_threshold: 10     # McCabe-style cyclomatic complexity soft cap per function
+  complexity_include_tests: false  # test functions are branchy by nature; set true to apply the threshold to them too
+  check_cycles: true           # CF015: flag changed files that are part of an import cycle
+  check_drift: true            # CF016: needs a reviewed snapshot (`cf architecture snapshot`, committed); else inactive
+  # Layering (CF014). Off until you define layers. A layer may import itself, the layers listed in
+  # may_import, and any file that belongs to no layer. Example:
+  # layers:
+  #   - {name: api,        paths: ["app/api/**"],     may_import: [service]}
+  #   - {name: service,    paths: ["app/service/**"], may_import: [repository]}
+  #   - {name: repository, paths: ["app/db/**"],      may_import: []}
+  # forbidden_imports:
+  #   - {from: "app/api/**", to: "app/db/**", reason: "API code must go through the service layer"}
+  layers: []
+  forbidden_imports: []
+
+changes:
+  enforce_minimal_changes: true
+  max_added_lines: 400         # soft cap; large diffs get flagged for review, not auto-rejected
+
+dependencies:
+  require_approval: true       # any new third-party dependency triggers a REVISE, not auto-REJECT
+
+confidentiality:
+  # glob patterns classified as protected. CodeFence blocks these from agent
+  # context regardless of what the agent's own instructions claim.
+  block_patterns:
+    - ".env"
+    - ".env.*"
+    - "*.pem"
+    - "*.key"
+    - "*_rsa"
+    - "id_rsa*"
+    - "secrets/**"
+    - "**/secrets/**"
+    - "*credentials*"
+    - "*.p12"
+    - "*.pfx"
+    - "config/production*.yml"
+    - "config/production*.yaml"
+  # CONFIDENTIAL tier: allowed into agent context (the agent needs it to do
+  # its job) but flagged for extra audit visibility -- e.g. internal design
+  # docs, staging (not prod) config that's still not meant to be public.
+  sensitive_patterns: []
+  # PUBLIC tier override. Leave unset to use the built-in defaults
+  # (README*, LICENSE*, CHANGELOG*, CONTRIBUTING*, CODE_OF_CONDUCT*).
+  # public_patterns: []
+
+tests:
+  require_tests_for_new_endpoints: true
+
+network:
+  allowed_domains: []   # exact host or "*.suffix" glob, e.g. "*.internal.company.com"
+  blocked_domains: []   # exact host or "*.suffix" glob, always blocked regardless of allow-list
+  resolve_dns: true     # BLOCK a host that RESOLVES to a private/loopback/metadata address. Not a complete
+                        # defence (DNS can change between check and request): keep real egress filtering too.
+  # A small set of hosts (bare IPs, .onion, localhost, cloud metadata endpoints)
+  # are always blocked and are not configurable here -- see network_control.py.
+
+llm_reviewer:
+  enabled: true
+  model: "claude-sonnet-4-6"
+  provider: "anthropic"     # anthropic | gemini (set `model` to a Gemini model; key in GEMINI_API_KEY) | fake (deterministic, offline; for tests/demos) | none
+
+ci:
+  fail_on: reject       # `cf ci` exits non-zero on: reject (REJECT only) or revise (REVISE too). Use `revise`
+                        # for a strict gate: it also fails a PR whose files CodeFence could not scan (CF013).
+
+audit:
+  backend: "sqlite"        # "sqlite" (default, local-first) or "postgres" (hosted/team)
+  retention_days: null      # delete audit events older than N days (applied by `cf audit prune`, and on scans). null = keep all
+  key_file: null            # path OUTSIDE the repo to an HMAC key for the audit hash chain (or set CODEFENCE_AUDIT_KEY); see `cf audit verify`
+  max_events: null          # keep at most N most-recent events. null = no cap
+  postgres_dsn: null        # e.g. "postgresql://user:pass@host:5432/codefence" -- only used if backend is "postgres"
+
+readiness:
+  preset: student          # startup and enterprise promote selected advisory findings
+  rules: {}                # e.g. {CF035: warning}
+  domains: {}              # e.g. {"5.8": warning}
+  thresholds: {}           # e.g. {CF056: 5} promotes at five changed findings
+  deny_licenses: []
+  enabled: true             # production-readiness rules (CF019+): reported per construct found in the CHANGED code. Warnings/errors
+                            # => REVISE, notes never block. A check that cannot run (unparsable file) is REVISE, never a pass.
+
+performance:
+  graph_cache: true         # reuse parse results for unchanged files (a pure speed-up; `cf cache clear` resets it)
+
+# Accepted-risk exceptions. Prefer `cf ignore RULE --reason "..."`, which writes
+# .codefence/exceptions.yaml; entries here are merged with that file.
+# Every exception needs a reason. CF001/CF002/CF007/CF012 can never be suppressed.
+# Only exceptions COMMITTED at the base ref take effect (so an agent can't grant itself one).
+# exceptions:
+#   - rule: CF005
+#     path: codefence/pipeline.py        # optional: file, glob, or "dir/"
+#     # fingerprint: 3799730610db8a12    # optional: one specific finding (shown as `fp` in reports)
+#     reason: "Intentional orchestration module"
+#     expires: 2027-06-30                # optional but encouraged
+
+timeouts:                   # time budgets, in seconds (> 0, and capped: tests 3600, bandit 1800, pip_audit 600, llm 300; larger is an error). A check that exceeds its budget is killed and reported
+  external_seconds: 60
+  tests_seconds: 120        # as INCOMPLETE (never as a pass): tests -> CF017 (REVISE), bandit -> CF013 (REVISE).
+  bandit_seconds: 60        # pip-audit and the LLM reviewer are optional/network-bound: on timeout they are
+  pip_audit_seconds: 30     # reported as skipped (visibly) rather than blocking.
+  llm_seconds: 30
+
+permissions:
+  # Writing these files needs a human (`cf check-write` answers REVIEW, not ALLOW): their content EXECUTES in CI
+  # (with its secrets), at the next commit, at the next import, or at the next test run. Writes OUTSIDE the
+  # repository (other than the system temp dir) always need a human. Replace the list to tune it.
+  review_write_patterns:
+    - ".github/workflows/**"
+    - ".github/actions/**"
+    - ".gitlab-ci.yml"
+    - "Jenkinsfile"
+    - ".circleci/**"
+    - "azure-pipelines.yml"
+    - ".pre-commit-config.yaml"
+    - ".pre-commit-hooks.yaml"
+    - ".husky/**"
+    - ".githooks/**"
+    - ".gitattributes"
+    - ".gitmodules"
+    - "conftest.py"
+    - "**/conftest.py"
+    - "sitecustomize.py"
+    - "**/sitecustomize.py"
+    - "usercustomize.py"
+    - "setup.py"
+    - "noxfile.py"
+    - "tox.ini"
+    - "Makefile"

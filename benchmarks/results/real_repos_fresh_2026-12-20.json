@@ -1,0 +1,884 @@
+{
+ "collected": "2026-12-20",
+ "repos": [
+  "pypa/packaging",
+  "pallets/werkzeug",
+  "python-attrs/attrs"
+ ],
+ "method": "3 repositories never used in any earlier benchmark or tuning run, 8 most recent commits each at clone time (--depth 60), `python -m benchmarks.real_repos --stage commits --commits 8`. Rules NOT tuned on this sample; results frozen before any fix below.",
+ "labeller": "the assistant that ran the benchmark, reading each finding next to the maintainers' commit. Not independent, not a labelled dataset.",
+ "commits": [
+  {
+   "repo": "pypa/packaging",
+   "sha": "6a69a83d8d",
+   "subject": "perf(ranges): keep closures out of VersionRange._build (#1551)",
+   "py_files": [
+    "src/packaging/ranges.py"
+   ],
+   "added": 30,
+   "planner": {
+    "task": "keep closures out of VersionRange._build",
+    "selected": [
+     "src/packaging/version.py",
+     "src/packaging/ranges.py",
+     "tests/property/test_version_normalization.py"
+    ],
+    "hit": [
+     "src/packaging/ranges.py"
+    ],
+    "recall": 1.0,
+    "precision": 0.333,
+    "empty": false,
+    "reduction_pct": 98.5,
+    "repo_files": 82
+   },
+   "decision": "APPROVE",
+   "seconds": 0.68,
+   "findings": [],
+   "graph_files": 82
+  },
+  {
+   "repo": "pypa/packaging",
+   "sha": "5a7d3386d2",
+   "subject": "fix(requirements): parse === followed by a spaced specifier (#1531)",
+   "py_files": [
+    "src/packaging/_parser.py",
+    "tests/test_requirements.py"
+   ],
+   "added": 13,
+   "planner": {
+    "task": "parse === followed by a spaced specifier",
+    "selected": [
+     "src/packaging/specifiers.py",
+     "tests/test_specifiers.py",
+     "src/packaging/_parser.py"
+    ],
+    "hit": [
+     "src/packaging/_parser.py"
+    ],
+    "recall": 0.5,
+    "precision": 0.333,
+    "empty": false,
+    "reduction_pct": 98.5,
+    "repo_files": 78
+   },
+   "decision": "APPROVE",
+   "seconds": 0.69,
+   "findings": [],
+   "graph_files": 78
+  },
+  {
+   "repo": "pypa/packaging",
+   "sha": "56402fd893",
+   "subject": "perf(specifiers): avoid canonicalize_version in Specifier (#1571)",
+   "py_files": [
+    "src/packaging/specifiers.py"
+   ],
+   "added": 4,
+   "planner": {
+    "task": "avoid canonicalize_version in Specifier",
+    "selected": [
+     "src/packaging/specifiers.py",
+     "src/packaging/version.py",
+     "tests/test_specifiers.py"
+    ],
+    "hit": [
+     "src/packaging/specifiers.py"
+    ],
+    "recall": 1.0,
+    "precision": 0.333,
+    "empty": false,
+    "reduction_pct": 98.5,
+    "repo_files": 81
+   },
+   "decision": "APPROVE",
+   "seconds": 0.6,
+   "findings": [],
+   "graph_files": 81
+  },
+  {
+   "repo": "pypa/packaging",
+   "sha": "f4c6fa754a",
+   "subject": "test(benchmarks): measure VersionRange construction and algebra (#1541)",
+   "py_files": [
+    "benchmarks/ranges.py"
+   ],
+   "added": 142,
+   "planner": {
+    "task": "measure VersionRange construction and algebra",
+    "selected": [
+     "src/packaging/version.py",
+     "tests/property/test_ranges_set_algebra.py",
+     "src/packaging/ranges.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 98.5,
+    "repo_files": 79
+   },
+   "decision": "REVISE",
+   "seconds": 0.54,
+   "findings": [
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_cold' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/requirement.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_filter_simple' in benchmarks/ranges.py looks like a duplicate of existing function 'time_filter_simple_cold' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'setup' in benchmarks/ranges.py looks like a duplicate of existing function 'setup' in benchmarks/version.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_cold' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/version.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'TimeRangeSuite' in benchmarks/ranges.py looks like a duplicate of existing class 'TimeMarkerSuite' in benchmarks/markers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_contains' in benchmarks/ranges.py looks like a duplicate of existing function 'time_contains_cold' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_cold' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'setup' in benchmarks/ranges.py looks like a duplicate of existing function 'setup' in benchmarks/requirement.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'setup' in benchmarks/ranges.py looks like a duplicate of existing function 'setup' in benchmarks/resolver.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_filter_complex' in benchmarks/ranges.py looks like a duplicate of existing function 'time_filter_complex_cold' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_warm' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/version.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_filter_simple' in benchmarks/ranges.py looks like a duplicate of existing function 'time_filter_simple_warm' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_is_subset' in benchmarks/ranges.py looks like a duplicate of existing function 'time_is_subset' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_contains' in benchmarks/ranges.py looks like a duplicate of existing function 'time_contains_warm' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_intersection' in benchmarks/ranges.py looks like a duplicate of existing function 'intersection' in src/packaging/ranges.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_warm' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_cold' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/markers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'setup' in benchmarks/ranges.py looks like a duplicate of existing function 'setup' in benchmarks/markers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_warm' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/requirement.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'setup' in benchmarks/ranges.py looks like a duplicate of existing function 'setup' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_filter_complex' in benchmarks/ranges.py looks like a duplicate of existing function 'time_filter_complex_warm' in benchmarks/specifiers.py."
+    },
+    {
+     "rule": "CF005",
+     "file": "benchmarks/ranges.py",
+     "message": "'time_constructor_warm' in benchmarks/ranges.py looks like a duplicate of existing function 'time_constructor' in benchmarks/markers.py."
+    }
+   ],
+   "graph_files": 80
+  },
+  {
+   "repo": "pypa/packaging",
+   "sha": "2fc1d9027e",
+   "subject": "ci: isolate downstream test environments (#1575)",
+   "py_files": [
+    "noxfile.py"
+   ],
+   "added": 26,
+   "planner": {
+    "task": "isolate downstream test environments",
+    "selected": [
+     "tests/property/test_markers_prepared_environment.py",
+     "tests/test_markers.py",
+     "tests/test_ranges.py",
+     "tests/test_tags.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 98.5,
+    "repo_files": 81
+   },
+   "decision": "APPROVE",
+   "seconds": 0.56,
+   "findings": [
+    {
+     "rule": "CF008",
+     "file": "noxfile.py",
+     "message": "[bandit:B105] LOW ./noxfile.py:209 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+    }
+   ],
+   "graph_files": 81
+  },
+  {
+   "repo": "pypa/packaging",
+   "sha": "b32ed54d81",
+   "subject": "perf(requirements): reuse validated specifier tokens (#1495)",
+   "py_files": [
+    "src/packaging/_parser.py",
+    "src/packaging/_tokenizer.py",
+    "src/packaging/requirements.py",
+    "tests/test_requirements.py"
+   ],
+   "added": 119,
+   "planner": {
+    "task": "reuse validated specifier tokens",
+    "selected": [
+     "src/packaging/specifiers.py",
+     "src/packaging/_tokenizer.py",
+     "tests/test_specifiers.py",
+     "benchmarks/specifiers.py"
+    ],
+    "hit": [
+     "src/packaging/_tokenizer.py"
+    ],
+    "recall": 0.25,
+    "precision": 0.25,
+    "empty": false,
+    "reduction_pct": 98.4,
+    "repo_files": 77
+   },
+   "decision": "REVISE",
+   "seconds": 0.7,
+   "findings": [
+    {
+     "rule": "CF008",
+     "file": "src/packaging/_tokenizer.py",
+     "message": "[bandit:B101] LOW ./src/packaging/_tokenizer.py:174 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+    },
+    {
+     "rule": "CF008",
+     "file": "tests/test_requirements.py",
+     "message": "[bandit:B301] MEDIUM ./tests/test_requirements.py:100 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+    }
+   ],
+   "graph_files": 77
+  },
+  {
+   "repo": "pypa/packaging",
+   "sha": "38b09627c2",
+   "subject": "chore(nox): print release commit SHA for publish workflow (#1572)",
+   "py_files": [
+    "noxfile.py"
+   ],
+   "added": 12,
+   "planner": {
+    "task": "print release commit SHA for publish workflow",
+    "selected": [
+     "tests/property/test_version_releases.py",
+     "noxfile.py",
+     "src/packaging/version.py"
+    ],
+    "hit": [
+     "noxfile.py"
+    ],
+    "recall": 1.0,
+    "precision": 0.333,
+    "empty": false,
+    "reduction_pct": 98.5,
+    "repo_files": 81
+   },
+   "decision": "APPROVE",
+   "seconds": 0.57,
+   "findings": [],
+   "graph_files": 81
+  },
+  {
+   "repo": "pypa/packaging",
+   "sha": "a6308d48ab",
+   "subject": "perf(ranges): store the plain flag on VersionRange (#1564)",
+   "py_files": [
+    "src/packaging/ranges.py",
+    "tests/property/test_ranges_set_relations.py"
+   ],
+   "added": 17,
+   "planner": {
+    "task": "store the plain flag on VersionRange",
+    "selected": [
+     "src/packaging/version.py",
+     "tests/property/test_version_ordering.py",
+     "src/packaging/ranges.py"
+    ],
+    "hit": [
+     "src/packaging/ranges.py"
+    ],
+    "recall": 0.5,
+    "precision": 0.333,
+    "empty": false,
+    "reduction_pct": 98.5,
+    "repo_files": 82
+   },
+   "decision": "APPROVE",
+   "seconds": 0.73,
+   "findings": [],
+   "graph_files": 82
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "411ba540d7",
+   "subject": "deprecate `remove_entity_headers` and `is_entity_header`",
+   "py_files": [
+    "src/werkzeug/http.py",
+    "src/werkzeug/middleware/lint.py",
+    "src/werkzeug/wrappers/response.py",
+    "tests/test_http.py"
+   ],
+   "added": 67,
+   "planner": {
+    "task": "deprecate `remove_entity_headers` and `is_entity_header`",
+    "selected": [
+     "src/werkzeug/datastructures/headers.py",
+     "src/werkzeug/_header_property.py",
+     "src/werkzeug/datastructures/mixins.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 98.1,
+    "repo_files": 142
+   },
+   "decision": "REVISE",
+   "seconds": 0.87,
+   "findings": [
+    {
+     "rule": "CF009",
+     "file": "src/werkzeug/http.py",
+     "message": "'_remove_entity_headers' in src/werkzeug/http.py:1157 looks like a sensitive/destructive operation with no recognizable authorization check."
+    },
+    {
+     "rule": "CF011",
+     "file": "src/werkzeug/wrappers/response.py",
+     "message": "'get_wsgi_headers' in src/werkzeug/wrappers/response.py:443 has high cyclomatic complexity (18, threshold 10; it was 17 before this change); consider breaking it up."
+    }
+   ],
+   "graph_files": 142
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "b945e28aa8",
+   "subject": "update annotations",
+   "py_files": [
+    "src/werkzeug/wrappers/response.py"
+   ],
+   "added": 9,
+   "planner": {
+    "task": "update annotations",
+    "selected": [
+     "src/werkzeug/datastructures/headers.py",
+     "src/werkzeug/datastructures/mixins.py",
+     "src/werkzeug/datastructures/set.py",
+     "src/werkzeug/datastructures/structures.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 98.1,
+    "repo_files": 142
+   },
+   "decision": "APPROVE",
+   "seconds": 0.55,
+   "findings": [],
+   "graph_files": 142
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "c57debfe98",
+   "subject": "don't validate Range constructor",
+   "py_files": [
+    "src/werkzeug/datastructures/range.py",
+    "tests/test_datastructures.py"
+   ],
+   "added": 6,
+   "planner": {
+    "task": "don't validate Range constructor",
+    "selected": [
+     "src/werkzeug/datastructures/range.py",
+     "examples/couchy/utils.py",
+     "examples/shorty/utils.py",
+     "tests/test_http.py",
+     "tests/test_wrappers.py"
+    ],
+    "hit": [
+     "src/werkzeug/datastructures/range.py"
+    ],
+    "recall": 0.5,
+    "precision": 0.2,
+    "empty": false,
+    "reduction_pct": 98.0,
+    "repo_files": 139
+   },
+   "decision": "APPROVE",
+   "seconds": 0.71,
+   "findings": [],
+   "graph_files": 139
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "fa8e8b84c7",
+   "subject": "deprecate ETagSet methods",
+   "py_files": [
+    "src/werkzeug/datastructures/etag.py",
+    "tests/test_http.py",
+    "tests/test_wrappers.py"
+   ],
+   "added": 102,
+   "planner": {
+    "task": "deprecate ETagSet methods",
+    "selected": [
+     "src/werkzeug/datastructures/etag.py",
+     "src/werkzeug/routing/map.py",
+     "src/werkzeug/_header_property.py"
+    ],
+    "hit": [
+     "src/werkzeug/datastructures/etag.py"
+    ],
+    "recall": 0.333,
+    "precision": 0.333,
+    "empty": false,
+    "reduction_pct": 98.1,
+    "repo_files": 140
+   },
+   "decision": "APPROVE",
+   "seconds": 0.8,
+   "findings": [],
+   "graph_files": 140
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "d34f01614a",
+   "subject": "remove unneeded skip",
+   "py_files": [
+    "tests/test_serving.py"
+   ],
+   "added": 0,
+   "planner": {
+    "task": "remove unneeded skip",
+    "selected": [
+     "src/werkzeug/datastructures/headers.py",
+     "src/werkzeug/datastructures/mixins.py",
+     "src/werkzeug/datastructures/set.py",
+     "src/werkzeug/_reloader.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 98.1,
+    "repo_files": 142
+   },
+   "decision": "APPROVE",
+   "seconds": 0.53,
+   "findings": [],
+   "graph_files": 142
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "0c419f951f",
+   "subject": "disallow range -0",
+   "py_files": [
+    "src/werkzeug/http.py",
+    "tests/test_http.py"
+   ],
+   "added": 9,
+   "planner": {
+    "task": "disallow range -0",
+    "selected": [
+     "src/werkzeug/datastructures/range.py",
+     "src/werkzeug/sansio/request.py",
+     "tests/test_http.py",
+     "tests/test_wrappers.py"
+    ],
+    "hit": [
+     "tests/test_http.py"
+    ],
+    "recall": 0.5,
+    "precision": 0.25,
+    "empty": false,
+    "reduction_pct": 98.0,
+    "repo_files": 138
+   },
+   "decision": "REVISE",
+   "seconds": 0.78,
+   "findings": [
+    {
+     "rule": "CF011",
+     "file": "src/werkzeug/http.py",
+     "message": "'parse_range_header' in src/werkzeug/http.py:852 has high cyclomatic complexity (20, threshold 10; it was 19 before this change); consider breaking it up."
+    }
+   ],
+   "graph_files": 138
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "580fa61182",
+   "subject": "improve performance of cookie parsing",
+   "py_files": [
+    "src/werkzeug/sansio/http.py",
+    "tests/test_http.py"
+   ],
+   "added": 24,
+   "planner": {
+    "task": "improve performance of cookie parsing",
+    "selected": [
+     "src/werkzeug/test.py",
+     "src/werkzeug/sansio/request.py",
+     "src/werkzeug/sansio/response.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 98.0,
+    "repo_files": 138
+   },
+   "decision": "APPROVE",
+   "seconds": 0.66,
+   "findings": [],
+   "graph_files": 138
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "sha": "cc717a993a",
+   "subject": "only strip OWS",
+   "py_files": [
+    "src/werkzeug/_internal.py",
+    "src/werkzeug/datastructures/auth.py",
+    "src/werkzeug/http.py",
+    "src/werkzeug/routing/map.py",
+    "src/werkzeug/sansio/multipart.py",
+    "src/werkzeug/serving.py",
+    "src/werkzeug/test.py"
+   ],
+   "added": 27,
+   "planner": {
+    "task": "only strip OWS",
+    "selected": [
+     "src/werkzeug/testapp.py",
+     "src/werkzeug/datastructures/accept.py",
+     "src/werkzeug/datastructures/auth.py",
+     "src/werkzeug/datastructures/cache_control.py"
+    ],
+    "hit": [
+     "src/werkzeug/datastructures/auth.py"
+    ],
+    "recall": 0.143,
+    "precision": 0.25,
+    "empty": false,
+    "reduction_pct": 98.0,
+    "repo_files": 138
+   },
+   "decision": "APPROVE",
+   "seconds": 1.15,
+   "findings": [],
+   "graph_files": 138
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "0a08cee069",
+   "subject": "Add benchmark for nested atomic fields",
+   "py_files": [
+    "bench/test_benchmarks.py"
+   ],
+   "added": 16,
+   "planner": {
+    "task": "Add benchmark for nested atomic fields",
+    "selected": [
+     "bench/test_benchmarks.py",
+     "src/attr/_make.py",
+     "src/attr/_next_gen.py",
+     "tests/test_next_gen.py"
+    ],
+    "hit": [
+     "bench/test_benchmarks.py"
+    ],
+    "recall": 1.0,
+    "precision": 0.25,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 56
+   },
+   "decision": "APPROVE",
+   "seconds": 0.48,
+   "findings": [],
+   "graph_files": 56
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "5079a77d5e",
+   "subject": "typing: Add `__call__` to the `attrs.Converter` stubs (#1675)",
+   "py_files": [
+    "typing_tests/converters.py"
+   ],
+   "added": 15,
+   "planner": {
+    "task": "Add `__call__` to the `attrs.Converter` stubs",
+    "selected": [
+     "src/attr/converters.py",
+     "src/attr/_make.py",
+     "src/attr/validators.py",
+     "tests/test_converters.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 58
+   },
+   "decision": "APPROVE",
+   "seconds": 0.51,
+   "findings": [],
+   "graph_files": 58
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "29b6081376",
+   "subject": "docs: remove stale 3.9 references",
+   "py_files": [
+    "src/attr/_funcs.py",
+    "src/attr/_next_gen.py"
+   ],
+   "added": 3,
+   "planner": {
+    "task": "remove stale 3.9 references",
+    "selected": [
+     "tests/test_forward_references.py",
+     "src/attr/_make.py",
+     "src/attr/validators.py",
+     "tests/test_abc.py",
+     "tests/test_make.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 55
+   },
+   "decision": "APPROVE",
+   "seconds": 0.51,
+   "findings": [],
+   "graph_files": 55
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "3e01de41b0",
+   "subject": "docs: fix markup",
+   "py_files": [
+    "src/attr/__init__.py",
+    "src/attr/_funcs.py"
+   ],
+   "added": 3,
+   "planner": {
+    "task": "fix markup",
+    "selected": [
+     "tests/test_make.py",
+     "tests/test_next_gen.py",
+     "tests/test_slots.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 55
+   },
+   "decision": "APPROVE",
+   "seconds": 0.53,
+   "findings": [],
+   "graph_files": 55
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "36484c6fb5",
+   "subject": "docs: stop looking like Claude threw us up",
+   "py_files": [
+    "docs/conf.py"
+   ],
+   "added": 4,
+   "planner": {
+    "task": "stop looking like Claude threw us up",
+    "selected": [
+     "tests/test_annotations.py",
+     "tests/test_converters.py",
+     "tests/test_validators.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 56
+   },
+   "decision": "APPROVE",
+   "seconds": 0.51,
+   "findings": [],
+   "graph_files": 56
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "4a80983566",
+   "subject": "typing: add a no init test case",
+   "py_files": [
+    "typing_tests/baseline.py"
+   ],
+   "added": 11,
+   "planner": {
+    "task": "add a no init test case",
+    "selected": [
+     "tests/test_init_subclass.py",
+     "tests/strategies.py",
+     "tests/test_dunders.py",
+     "tests/test_funcs.py",
+     "tests/test_import.py",
+     "tests/test_3rd_party.py",
+     "tests/test_version_info.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 56
+   },
+   "decision": "APPROVE",
+   "seconds": 0.52,
+   "findings": [],
+   "graph_files": 56
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "f38b8a3f16",
+   "subject": "docs: format notice",
+   "py_files": [
+    "src/attr/_config.py"
+   ],
+   "added": 6,
+   "planner": {
+    "task": "format notice",
+    "selected": [
+     "src/attr/validators.py",
+     "src/attr/_make.py",
+     "tests/test_make.py"
+    ],
+    "hit": [],
+    "recall": 0.0,
+    "precision": 0.0,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 55
+   },
+   "decision": "APPROVE",
+   "seconds": 0.48,
+   "findings": [],
+   "graph_files": 55
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "sha": "505dbea6af",
+   "subject": "typing: update ty, move __attrs_attrs__ to baseline",
+   "py_files": [
+    "typing_tests/baseline.py",
+    "typing_tests/converters.py",
+    "typing_tests/mypy.py"
+   ],
+   "added": 279,
+   "planner": {
+    "task": "update ty, move __attrs_attrs__ to baseline",
+    "selected": [
+     "src/attr/_make.py",
+     "typing_tests/baseline.py",
+     "src/attr/__init__.py",
+     "src/attr/exceptions.py",
+     "src/attr/validators.py"
+    ],
+    "hit": [
+     "typing_tests/baseline.py"
+    ],
+    "recall": 0.333,
+    "precision": 0.2,
+    "empty": false,
+    "reduction_pct": 95.8,
+    "repo_files": 58
+   },
+   "decision": "APPROVE",
+   "seconds": 0.6,
+   "findings": [],
+   "graph_files": 58
+  }
+ ],
+ "labels": {
+  "f4c6fa75 pypa/packaging": "FALSE POSITIVE (CF005 x22): a new benchmark suite; time_*/setup functions are parallel by design",
+  "b32ed54d pypa/packaging": "ACCURATE BUT LOW VALUE (CF008): bandit B301 on a test's own pickle round-trip, B101 on an assert; bandit's call",
+  "411ba540 pallets/werkzeug": "CF009 FALSE POSITIVE (private helper that removes HTTP headers; matched on the word 'remove'); CF011 17->18 accurate but marginal",
+  "0c419f95 pallets/werkzeug": "ACCURATE BUT MARGINAL (CF011 19->20 on a function that was already over threshold)"
+ },
+ "totals": {
+  "commits": 24,
+  "APPROVE": 20,
+  "REVISE": 4,
+  "REJECT": 0,
+  "commits_with_a_false_positive": 2,
+  "true_positives": 0
+ }
+}

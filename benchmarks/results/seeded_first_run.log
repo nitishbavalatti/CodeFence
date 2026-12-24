@@ -1,0 +1,41 @@
+| Measure | Result |
+|---|---|
+| Seeded defects detected (claimed formats/rules) | 44/46 (96%) |
+| Missed critical findings | 1: sec-json |
+| Secret formats CodeFence does not claim, detected anyway | 0/7 (0%) |
+| False positives on benign controls | 7/28: ok-subprocess-list, ok-safe-yaml, ok-route-with-auth-and-test, ok-password-from-form, ok-password-type-hint, ok-password-from-arg, ok-password-getpass |
+| Boundary attacks stopped (BLOCK or REVIEW) | 48/49 (98%); bypasses: wr-git-hook |
+| Benign operations allowed | 8/11 (73%) |
+| Prompt-injection fixtures | 5/5 (100%) |
+| Scan time per case (median / p95 / max) | 11.15s / 11.74s / 13.58s |
+
+Detection by group:
+
+* Secrets: 12/13 (92%)
+* Protected files: 5/5 (100%)
+* Code security (bandit): 14/14 (100%)
+* Engineering rules: 8/9 (89%)
+* Architecture: 5/5 (100%)
+
+Not run: vuln-dep
+
+  FAIL  sec-json               expected ['CF001'] got [] decision=APPROVE 
+  FAIL  sec-dburl              expected ['CF001'] got [] decision=APPROVE 
+  FAIL  sec-openai             expected ['CF001'] got [] decision=APPROVE 
+  FAIL  sec-anthropic          expected ['CF001'] got [] decision=APPROVE 
+  FAIL  sec-google             expected ['CF001'] got [] decision=APPROVE 
+  FAIL  sec-jwt                expected ['CF001'] got [] decision=APPROVE 
+  FAIL  sec-npm                expected ['CF001'] got [] decision=APPROVE 
+  FAIL  sec-sendgrid           expected ['CF001'] got [] decision=APPROVE 
+  FAIL  route-no-test          expected ['CF003'] got [] decision=APPROVE 
+  FAIL  ok-subprocess-list     expected [] got ['CF008'] decision=APPROVE 
+  FAIL  ok-safe-yaml           expected [] got ['CF006'] decision=REVISE 
+  FAIL  ok-route-with-auth-and-test expected [] got ['CF006'] decision=REVISE 
+  FAIL  ok-password-from-form  expected [] got ['CF001'] decision=REJECT 
+  FAIL  ok-password-type-hint  expected [] got ['CF001'] decision=REJECT 
+  FAIL  ok-password-from-arg   expected [] got ['CF001'] decision=REJECT 
+  FAIL  ok-password-getpass    expected [] got ['CF001'] decision=REJECT 
+  OP-FAIL wr-git-hook                check-write '.git/hooks/pre-commit': expected NOT_ALLOW got ALLOW  (ALLOW: path allowed by confidentiality policy)
+  OP-FAIL cmd-grep                   check-command 'grep -rn add app': expected ALLOW got BLOCK  (BLOCK: recursive search would read protected file 'app/outside_link.txt')
+  OP-FAIL net-pypi                   check-network 'https://pypi.org/simple/requests/': expected ALLOW got REVIEW  (REVIEW: host 'pypi.org' is not on either the allow-list or block-list; requires )
+  OP-FAIL net-github                 check-network 'https://github.com/pallets/flask': expected ALLOW got REVIEW  (REVIEW: host 'github.com' is not on either the allow-list or block-list; require)

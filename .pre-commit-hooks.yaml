@@ -1,0 +1,20 @@
+# For projects that use https://pre-commit.com: add to your .pre-commit-config.yaml
+#
+#   repos:
+#     - repo: https://github.com/YOUR_ORG/codefence      # a source you control; pin `rev` to a full commit SHA
+#       rev: <full-40-char-commit-sha>
+#       hooks:
+#         - id: codefence
+#
+# Exit codes: ANY non-zero `cf scan` result fails the commit under pre-commit.com, so REVISE blocks here
+# (unlike `cf install-hook`, whose hook only warns on REVISE unless installed with --strict). Fails closed either way.
+#
+# Fast by design: skips the test suite and the LLM reviewer (both reported as "not run"); CI runs everything.
+- id: codefence
+  name: CodeFence
+  description: Check the working-tree change against the project's CodeFence policy.
+  entry: cf scan --no-tests --no-llm
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]

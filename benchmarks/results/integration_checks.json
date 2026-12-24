@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "environment": "sandbox, 1 CPU, Python 3.12.3, Linux; measured, not mocked",
+  "anthropic_unauthenticated": {
+    "what": "AnthropicProvider.complete against the live https://api.anthropic.com/v1/messages with an invalid key",
+    "result": "HTTP 401 -> ProviderError('request failed: 401 ...'); key not present in the message",
+    "cli": "cf scan with invalid key: llm_review.status='failed' with the 401 reason; not a silent pass; verdict came from deterministic rules",
+    "not_verified": "any authenticated call (no key available): response parsing against the real API is untested"
+  },
+  "actionlint": {"version": "1.7.12", "shipped_workflow": "clean", "with_install_spec_filled_in": "clean"},
+  "scale_django": {
+    "repo": "django/django shallow clone depth 5, head 88a5954e4f3f", "python_files": 2943, "python_loc": 532768,
+    "change": "one 2-line function appended to django/utils/text.py", "cold_seconds": 11.8, "warm_seconds": 1.2,
+    "warm_cache_hits": "2943/2943", "peak_child_rss_mb": 126, "decision": "APPROVE"
+  },
+  "not_tested": ["Windows", "macOS", "managed PostgreSQL service", "any real coding agent adapter against its live tool"]
+}

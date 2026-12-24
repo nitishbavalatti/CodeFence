@@ -1,0 +1,1067 @@
+{
+  "pallets/itsdangerous": {
+    "facts": {
+      "head": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "head_date": "2025-06-14T13:35:42-07:00",
+      "tracked_files": 50,
+      "python_files": 15,
+      "python_loc": 1712
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.44,
+        "rss_mb": 37.7,
+        "graph_files": 15,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 15
+      },
+      "warm": {
+        "seconds": 0.41,
+        "rss_mb": 37.1,
+        "graph_files": 15,
+        "graph_cache_hits": 15,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.4,
+        "graph_files": 15,
+        "graph_cache_hits": 14,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.07
+    },
+    "commits": [
+      {
+        "sha": "672f44bcff",
+        "subject": "deprecate __version__",
+        "py_files": [
+          "src/itsdangerous/__init__.py"
+        ],
+        "added": 23,
+        "planner": {
+          "task": "deprecate __version__",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 15
+        },
+        "decision": "APPROVE",
+        "seconds": 0.41,
+        "findings": [],
+        "graph_files": 15
+      },
+      {
+        "sha": "999ce7af1f",
+        "subject": "Improve generic typing further",
+        "py_files": [
+          "src/itsdangerous/_json.py",
+          "src/itsdangerous/serializer.py",
+          "src/itsdangerous/timed.py"
+        ],
+        "added": 92,
+        "planner": {
+          "task": "Improve generic typing further",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 15
+        },
+        "decision": "APPROVE",
+        "seconds": 0.46,
+        "findings": [],
+        "graph_files": 15
+      },
+      {
+        "sha": "5b7c2d6d3b",
+        "subject": "release version 2.1.0",
+        "py_files": [
+          "src/itsdangerous/__init__.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "release version 2.1.0",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 16
+        },
+        "decision": "APPROVE",
+        "seconds": 0.41,
+        "findings": [],
+        "graph_files": 16
+      },
+      {
+        "sha": "69a3bca758",
+        "subject": "improve typing",
+        "py_files": [
+          "src/itsdangerous/_json.py",
+          "src/itsdangerous/encoding.py",
+          "src/itsdangerous/exc.py",
+          "src/itsdangerous/serializer.py",
+          "src/itsdangerous/signer.py",
+          "src/itsdangerous/timed.py",
+          "src/itsdangerous/url_safe.py"
+        ],
+        "added": 154,
+        "planner": {
+          "task": "improve typing",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 15
+        },
+        "decision": "APPROVE",
+        "seconds": 0.5,
+        "findings": [],
+        "graph_files": 15
+      },
+      {
+        "sha": "01001c63af",
+        "subject": "type Serializer as generic",
+        "py_files": [
+          "src/itsdangerous/serializer.py",
+          "src/itsdangerous/timed.py",
+          "src/itsdangerous/url_safe.py"
+        ],
+        "added": 58,
+        "planner": {
+          "task": "type Serializer as generic",
+          "selected": [
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "hit": [
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.75,
+          "empty": false,
+          "reduction_pct": 56.7,
+          "repo_files": 15
+        },
+        "decision": "APPROVE",
+        "seconds": 0.48,
+        "findings": [],
+        "graph_files": 15
+      },
+      {
+        "sha": "fde09b663e",
+        "subject": "update pallets-sphinx-themes",
+        "py_files": [
+          "docs/conf.py"
+        ],
+        "added": 5,
+        "planner": {
+          "task": "update pallets-sphinx-themes",
+          "selected": [
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 94.9,
+          "repo_files": 18
+        },
+        "decision": "APPROVE",
+        "seconds": 0.45,
+        "findings": [],
+        "graph_files": 18
+      },
+      {
+        "sha": "8c75d07665",
+        "subject": "release version 2.1.2",
+        "py_files": [
+          "src/itsdangerous/__init__.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "release version 2.1.2",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 16
+        },
+        "decision": "APPROVE",
+        "seconds": 0.46,
+        "findings": [],
+        "graph_files": 16
+      },
+      {
+        "sha": "37f09970fa",
+        "subject": "catching year overflow ValueError",
+        "py_files": [
+          "src/itsdangerous/timed.py"
+        ],
+        "added": 10,
+        "planner": {
+          "task": "catching year overflow ValueError",
+          "selected": [
+            "tests/test_itsdangerous/test_serializer.py",
+            "tests/test_itsdangerous/test_url_safe.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 86.1,
+          "repo_files": 16
+        },
+        "decision": "REVISE",
+        "seconds": 0.46,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "src/itsdangerous/timed.py",
+            "message": "'unsign' in src/itsdangerous/timed.py:79 has high cyclomatic complexity (17, threshold 10; it was 15 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 16
+      }
+    ]
+  },
+  "encode/uvicorn": {
+    "facts": {
+      "head": "2a9369d442e16d565f51f70d3520dfd7cfcbc87b",
+      "head_date": "2026-12-19T15:58:00+01:00",
+      "tracked_files": 134,
+      "python_files": 83,
+      "python_loc": 17547
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.84,
+        "rss_mb": 43.9,
+        "graph_files": 83,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 83
+      },
+      "warm": {
+        "seconds": 0.42,
+        "rss_mb": 39.1,
+        "graph_files": 83,
+        "graph_cache_hits": 83,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.43,
+        "graph_files": 83,
+        "graph_cache_hits": 82,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 2.0
+    },
+    "commits": [
+      {
+        "sha": "f2f65902f0",
+        "subject": "Add `--limit-connection-max-age` with an inline deadline per connection (#3275)",
+        "py_files": [
+          "tests/protocols/test_http.py",
+          "tests/protocols/test_http2.py",
+          "uvicorn/config.py",
+          "uvicorn/main.py",
+          "uvicorn/protocols/http/h11_impl.py",
+          "uvicorn/protocols/http/httptools_impl.py",
+          "uvicorn/protocols/http/zttp_h2_impl.py",
+          "uvicorn/protocols/http/zttp_impl.py"
+        ],
+        "added": 150,
+        "planner": {
+          "task": "Add `--limit-connection-max-age` with an inline deadline per connection",
+          "selected": [
+            "tests/middleware/test_logging.py",
+            "tests/protocols/test_http.py",
+            "tests/protocols/test_websocket.py"
+          ],
+          "hit": [
+            "tests/protocols/test_http.py"
+          ],
+          "recall": 0.125,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.3,
+          "repo_files": 84
+        },
+        "decision": "REVISE",
+        "seconds": 1.1,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "uvicorn/protocols/http/h11_impl.py",
+            "message": "[bandit:B311] LOW ./uvicorn/protocols/http/h11_impl.py:78 \u2014 Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+          },
+          {
+            "rule": "CF008",
+            "file": "uvicorn/protocols/http/httptools_impl.py",
+            "message": "[bandit:B311] LOW ./uvicorn/protocols/http/httptools_impl.py:85 \u2014 Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+          },
+          {
+            "rule": "CF008",
+            "file": "uvicorn/protocols/http/zttp_h2_impl.py",
+            "message": "[bandit:B311] LOW ./uvicorn/protocols/http/zttp_h2_impl.py:69 \u2014 Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+          },
+          {
+            "rule": "CF008",
+            "file": "uvicorn/protocols/http/zttp_impl.py",
+            "message": "[bandit:B311] LOW ./uvicorn/protocols/http/zttp_impl.py:61 \u2014 Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+          },
+          {
+            "rule": "CF011",
+            "file": "uvicorn/protocols/http/httptools_impl.py",
+            "message": "'on_headers_complete' in uvicorn/protocols/http/httptools_impl.py:256 has high cyclomatic complexity (13, threshold 10; it was 12 before this change); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "uvicorn/protocols/http/zttp_h2_impl.py",
+            "message": "'handle_request' in uvicorn/protocols/http/zttp_h2_impl.py:196 has high cyclomatic complexity (12, threshold 10; it was 10 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 84
+      },
+      {
+        "sha": "07bd5d4c94",
+        "subject": "Validate `--header` format at the CLI boundary (#3200)",
+        "py_files": [
+          "tests/test_cli.py",
+          "uvicorn/main.py"
+        ],
+        "added": 24,
+        "planner": {
+          "task": "Validate `--header` format at the CLI boundary",
+          "selected": [
+            "tests/test_cli.py",
+            "uvicorn/middleware/proxy_headers.py",
+            "tests/test_default_headers.py",
+            "tests/middleware/test_proxy_headers.py"
+          ],
+          "hit": [
+            "tests/test_cli.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 96.2,
+          "repo_files": 84
+        },
+        "decision": "APPROVE",
+        "seconds": 0.49,
+        "findings": [],
+        "graph_files": 84
+      },
+      {
+        "sha": "421708fbc1",
+        "subject": "Version 0.53.0 (#3136)",
+        "py_files": [
+          "uvicorn/__init__.py"
+        ],
+        "added": 17,
+        "planner": {
+          "task": "Version 0.53.0",
+          "selected": [
+            "uvicorn/config.py",
+            "uvicorn/_types.py",
+            "uvicorn/main.py",
+            "tests/benchmarks/ws.py",
+            "tests/supervisors/test_signal.py",
+            "tests/test_auto_detection.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.1,
+          "repo_files": 84
+        },
+        "decision": "APPROVE",
+        "seconds": 0.43,
+        "findings": [],
+        "graph_files": 84
+      },
+      {
+        "sha": "5ee2ea612b",
+        "subject": "Remove the `--uds` path on exit only when it is a socket (#3268)",
+        "py_files": [
+          "tests/test_cli.py",
+          "uvicorn/config.py",
+          "uvicorn/main.py"
+        ],
+        "added": 34,
+        "planner": {
+          "task": "Remove the `--uds` path on exit only when it is a socket",
+          "selected": [
+            "tests/protocols/test_websocket.py",
+            "tests/protocols/test_utils.py",
+            "uvicorn/config.py",
+            "tests/test_server.py"
+          ],
+          "hit": [
+            "uvicorn/config.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 96.3,
+          "repo_files": 84
+        },
+        "decision": "REVISE",
+        "seconds": 0.55,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "uvicorn/main.py",
+            "message": "'run' in uvicorn/main.py:515 has high cyclomatic complexity (15, threshold 10; it was 14 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 84
+      },
+      {
+        "sha": "f3b5c14f4b",
+        "subject": "chore(deps): bump the python-packages group with 8 updates (#3178)",
+        "py_files": [
+          "uvicorn/protocols/websockets/websockets_sansio_impl.py"
+        ],
+        "added": 345,
+        "planner": {
+          "task": "bump the python-packages group with 8 updates",
+          "selected": [
+            "tests/supervisors/test_reload.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 98.7,
+          "repo_files": 84
+        },
+        "decision": "APPROVE",
+        "seconds": 0.5,
+        "findings": [],
+        "graph_files": 84
+      },
+      {
+        "sha": "d7c5d9479b",
+        "subject": "Complete the request body when an HTTP/2 HEADERS frame ends the stream (#3265)",
+        "py_files": [
+          "tests/protocols/test_http2.py",
+          "uvicorn/protocols/http/zttp_h2_impl.py"
+        ],
+        "added": 24,
+        "planner": {
+          "task": "Complete the request body when an HTTP/2 HEADERS frame ends the stream",
+          "selected": [
+            "tests/protocols/test_http2.py",
+            "uvicorn/protocols/http/httptools_impl.py",
+            "uvicorn/protocols/http/zttp_h2_impl.py"
+          ],
+          "hit": [
+            "tests/protocols/test_http2.py",
+            "uvicorn/protocols/http/zttp_h2_impl.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.667,
+          "empty": false,
+          "reduction_pct": 96.2,
+          "repo_files": 84
+        },
+        "decision": "APPROVE",
+        "seconds": 0.64,
+        "findings": [],
+        "graph_files": 84
+      },
+      {
+        "sha": "cc6fea5b40",
+        "subject": "Strip trailing whitespace from httptools request header values (#3214)",
+        "py_files": [
+          "tests/protocols/test_http.py",
+          "uvicorn/protocols/http/httptools_impl.py"
+        ],
+        "added": 17,
+        "planner": {
+          "task": "Strip trailing whitespace from httptools request header values",
+          "selected": [
+            "tests/protocols/test_http2.py",
+            "uvicorn/protocols/http/httptools_impl.py",
+            "uvicorn/protocols/http/zttp_h2_impl.py"
+          ],
+          "hit": [
+            "uvicorn/protocols/http/httptools_impl.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.2,
+          "repo_files": 84
+        },
+        "decision": "APPROVE",
+        "seconds": 0.61,
+        "findings": [],
+        "graph_files": 84
+      },
+      {
+        "sha": "5ac6265a01",
+        "subject": "Add ::1 to FORWARDED_ALLOW_IPS (#3119)",
+        "py_files": [
+          "tests/test_config.py",
+          "uvicorn/config.py",
+          "uvicorn/main.py"
+        ],
+        "added": 12,
+        "planner": {
+          "task": "Add ::1 to FORWARDED_ALLOW_IPS",
+          "selected": [
+            "tests/test_config.py",
+            "tests/middleware/test_proxy_headers.py",
+            "tests/protocols/test_http.py"
+          ],
+          "hit": [
+            "tests/test_config.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.1,
+          "repo_files": 84
+        },
+        "decision": "APPROVE",
+        "seconds": 0.6,
+        "findings": [],
+        "graph_files": 84
+      }
+    ]
+  },
+  "pytest-dev/pluggy": {
+    "facts": {
+      "head": "b282bc0d92e1eb51838d2e1d6d78609fc40ba598",
+      "head_date": "2026-12-15T08:25:49+01:00",
+      "tracked_files": 86,
+      "python_files": 36,
+      "python_loc": 7388
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.58,
+        "rss_mb": 42.0,
+        "graph_files": 36,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 36
+      },
+      "warm": {
+        "seconds": 0.43,
+        "rss_mb": 38.9,
+        "graph_files": 36,
+        "graph_cache_hits": 36,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.45,
+        "graph_files": 36,
+        "graph_cache_hits": 35,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.35
+    },
+    "commits": [
+      {
+        "sha": "0b7790eb2a",
+        "subject": "Fix varnames to strip self for bound methods without dotted qualname",
+        "py_files": [
+          "src/pluggy/_hooks.py",
+          "testing/test_helpers.py"
+        ],
+        "added": 20,
+        "planner": {
+          "task": "Fix varnames to strip self for bound methods without dotted qualname",
+          "selected": [
+            "src/pluggy/_hooks.py",
+            "testing/benchmark.py",
+            "testing/test_hookcaller.py",
+            "testing/test_helpers.py"
+          ],
+          "hit": [
+            "src/pluggy/_hooks.py",
+            "testing/test_helpers.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.5,
+          "empty": false,
+          "reduction_pct": 84.1,
+          "repo_files": 30
+        },
+        "decision": "REVISE",
+        "seconds": 0.49,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "src/pluggy/_hooks.py",
+            "message": "'varnames' in src/pluggy/_hooks.py:296 has high cyclomatic complexity (15, threshold 10; it was 14 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 30
+      },
+      {
+        "sha": "ac3140b806",
+        "subject": "Use pluggy 1.x in the eggsample tutorial and release policy example",
+        "py_files": [
+          "docs/examples/eggsample/setup.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "Use pluggy 1.x in the eggsample tutorial and release policy example",
+          "selected": [
+            "docs/examples/eggsample-spam/eggsample_spam.py",
+            "docs/examples/eggsample/eggsample/hookspecs.py",
+            "docs/examples/eggsample/eggsample/lib.py",
+            "scripts/release.py",
+            "src/pluggy/_warnings.py",
+            "testing/test_helpers.py",
+            "testing/test_pluginmanager.py",
+            "testing/test_hookcaller.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 88.9,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.43,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "b2d1c4c5ea",
+        "subject": "remove pydantic-specific logic and support hookspecs too",
+        "py_files": [
+          "src/pluggy/_manager.py",
+          "testing/test_pluginmanager.py"
+        ],
+        "added": 29,
+        "planner": {
+          "task": "remove pydantic-specific logic and support hookspecs too",
+          "selected": [
+            "src/pluggy/_hooks.py",
+            "testing/test_hookcaller.py",
+            "testing/benchmark.py",
+            "src/pluggy/_manager.py"
+          ],
+          "hit": [
+            "src/pluggy/_manager.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 85.4,
+          "repo_files": 31
+        },
+        "decision": "APPROVE",
+        "seconds": 0.55,
+        "findings": [],
+        "graph_files": 31
+      },
+      {
+        "sha": "51ec4486b9",
+        "subject": "Change precedence of hook call value, hookspec default, hookimpl default",
+        "py_files": [
+          "src/pluggy/_callers.py",
+          "testing/benchmark.py",
+          "testing/test_invocations.py"
+        ],
+        "added": 151,
+        "planner": {
+          "task": "Change precedence of hook call value, hookspec default, hookimpl default",
+          "selected": [
+            "src/pluggy/_hooks.py",
+            "testing/test_hookcaller.py",
+            "src/pluggy/_callers.py",
+            "src/pluggy/_tracing.py",
+            "testing/conftest.py",
+            "src/pluggy/__init__.py"
+          ],
+          "hit": [
+            "src/pluggy/_callers.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.167,
+          "empty": false,
+          "reduction_pct": 87.0,
+          "repo_files": 31
+        },
+        "decision": "REVISE",
+        "seconds": 0.51,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "src/pluggy/_callers.py",
+            "message": "'_multicall' in src/pluggy/_callers.py:89 has high cyclomatic complexity (31, threshold 10; it was 26 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 31
+      },
+      {
+        "sha": "20d8143f12",
+        "subject": "Fix _remove_plugin to remove all hookimpls and get_hookcallers to deduplicate (#646)",
+        "py_files": [
+          "src/pluggy/_hooks.py",
+          "src/pluggy/_manager.py",
+          "testing/test_pluginmanager.py"
+        ],
+        "added": 81,
+        "planner": {
+          "task": "Fix _remove_plugin to remove all hookimpls and get_hookcallers to deduplicate",
+          "selected": [
+            "src/pluggy/_hooks.py",
+            "testing/test_hookcaller.py",
+            "src/pluggy/_tracing.py",
+            "testing/test_pluginmanager.py"
+          ],
+          "hit": [
+            "src/pluggy/_hooks.py",
+            "testing/test_pluginmanager.py"
+          ],
+          "recall": 0.667,
+          "precision": 0.5,
+          "empty": false,
+          "reduction_pct": 82.5,
+          "repo_files": 29
+        },
+        "decision": "APPROVE",
+        "seconds": 0.57,
+        "findings": [],
+        "graph_files": 29
+      },
+      {
+        "sha": "dd20a85e38",
+        "subject": "Warn from varnames for hookspec methods missing self",
+        "py_files": [
+          "src/pluggy/_hooks.py",
+          "testing/benchmark.py",
+          "testing/test_helpers.py",
+          "testing/test_hookcaller.py",
+          "testing/test_warnings.py"
+        ],
+        "added": 200,
+        "planner": {
+          "task": "Warn from varnames for hookspec methods missing self",
+          "selected": [
+            "src/pluggy/_hooks.py",
+            "testing/test_hookcaller.py",
+            "src/pluggy/_warnings.py",
+            "testing/benchmark.py",
+            "testing/test_warnings.py",
+            "src/pluggy/_manager.py"
+          ],
+          "hit": [
+            "src/pluggy/_hooks.py",
+            "testing/benchmark.py",
+            "testing/test_hookcaller.py",
+            "testing/test_warnings.py"
+          ],
+          "recall": 0.8,
+          "precision": 0.667,
+          "empty": false,
+          "reduction_pct": 84.1,
+          "repo_files": 30
+        },
+        "decision": "REVISE",
+        "seconds": 0.55,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "src/pluggy/_hooks.py",
+            "message": "'varnames' in src/pluggy/_hooks.py:295 has high cyclomatic complexity (18, threshold 10; it was 15 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 30
+      },
+      {
+        "sha": "f75132c15d",
+        "subject": "Keep trace output str-based",
+        "py_files": [
+          "src/pluggy/_manager.py",
+          "src/pluggy/_tracing.py",
+          "testing/test_pluginmanager.py",
+          "testing/test_tracer.py"
+        ],
+        "added": 23,
+        "planner": {
+          "task": "Keep trace output str-based",
+          "selected": [
+            "testing/test_tracer.py",
+            "src/pluggy/_tracing.py",
+            "testing/test_details.py",
+            "src/pluggy/_manager.py"
+          ],
+          "hit": [
+            "src/pluggy/_manager.py",
+            "src/pluggy/_tracing.py",
+            "testing/test_tracer.py"
+          ],
+          "recall": 0.75,
+          "precision": 0.75,
+          "empty": false,
+          "reduction_pct": 87.4,
+          "repo_files": 31
+        },
+        "decision": "APPROVE",
+        "seconds": 0.57,
+        "findings": [],
+        "graph_files": 31
+      },
+      {
+        "sha": "c1c39fee94",
+        "subject": "Discover hooks via inspect.getattr_static instead of getattr",
+        "py_files": [
+          "src/pluggy/_manager.py",
+          "testing/test_pluginmanager.py"
+        ],
+        "added": 117,
+        "planner": {
+          "task": "Discover hooks via inspect.getattr_static instead of getattr",
+          "selected": [
+            "src/pluggy/_hooks.py",
+            "testing/test_hookcaller.py",
+            "src/pluggy/__init__.py",
+            "src/pluggy/_compat.py",
+            "testing/benchmark.py",
+            "testing/conftest.py",
+            "src/pluggy/_tracing.py",
+            "testing/test_result.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 85.5,
+          "repo_files": 31
+        },
+        "decision": "REVISE",
+        "seconds": 0.53,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/pluggy/_manager.py",
+            "message": "[bandit:B101] LOW ./src/pluggy/_manager.py:202 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/pluggy/_manager.py",
+            "message": "'register' in src/pluggy/_manager.py:163 has high cyclomatic complexity (11, threshold 10; it was 10 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 31
+      }
+    ]
+  },
+  "_summary": {
+    "pallets/itsdangerous": {
+      "facts": {
+        "head": "672971d66a2ef9f85151e53283113f33d642dabd",
+        "head_date": "2025-06-14T13:35:42-07:00",
+        "tracked_files": 50,
+        "python_files": 15,
+        "python_loc": 1712
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.44,
+          "rss_mb": 37.7,
+          "graph_files": 15,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 15
+        },
+        "warm": {
+          "seconds": 0.41,
+          "rss_mb": 37.1,
+          "graph_files": 15,
+          "graph_cache_hits": 15,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.4,
+          "graph_files": 15,
+          "graph_cache_hits": 14,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.07
+      },
+      "commits_scanned": 8,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 7,
+        "REVISE": 1,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 1,
+      "findings_by_rule": {
+        "CF011": 1
+      },
+      "scan_seconds_median": 0.46,
+      "planner": {
+        "n": 8,
+        "no_selection": 5,
+        "hit_any_rate": 0.125,
+        "mean_recall": 0.125,
+        "mean_precision_when_selected": 0.25,
+        "random_baseline_expected_recall": 0.5333,
+        "mean_reduction_pct": 92.2
+      }
+    },
+    "encode/uvicorn": {
+      "facts": {
+        "head": "2a9369d442e16d565f51f70d3520dfd7cfcbc87b",
+        "head_date": "2026-12-19T15:58:00+01:00",
+        "tracked_files": 134,
+        "python_files": 83,
+        "python_loc": 17547
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.84,
+          "rss_mb": 43.9,
+          "graph_files": 83,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 83
+        },
+        "warm": {
+          "seconds": 0.42,
+          "rss_mb": 39.1,
+          "graph_files": 83,
+          "graph_cache_hits": 83,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.43,
+          "graph_files": 83,
+          "graph_cache_hits": 82,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 2.0
+      },
+      "commits_scanned": 8,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 6,
+        "REVISE": 2,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 2,
+      "findings_by_rule": {
+        "CF008": 4,
+        "CF011": 3
+      },
+      "scan_seconds_median": 0.57,
+      "planner": {
+        "n": 8,
+        "no_selection": 0,
+        "hit_any_rate": 0.75,
+        "mean_recall": 0.349,
+        "mean_precision_when_selected": 0.271,
+        "random_baseline_expected_recall": 0.0964,
+        "mean_reduction_pct": 96.5
+      }
+    },
+    "pytest-dev/pluggy": {
+      "facts": {
+        "head": "b282bc0d92e1eb51838d2e1d6d78609fc40ba598",
+        "head_date": "2026-12-15T08:25:49+01:00",
+        "tracked_files": 86,
+        "python_files": 36,
+        "python_loc": 7388
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.58,
+          "rss_mb": 42.0,
+          "graph_files": 36,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 36
+        },
+        "warm": {
+          "seconds": 0.43,
+          "rss_mb": 38.9,
+          "graph_files": 36,
+          "graph_cache_hits": 36,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.45,
+          "graph_files": 36,
+          "graph_cache_hits": 35,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.35
+      },
+      "commits_scanned": 8,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 4,
+        "REVISE": 4,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 4,
+      "findings_by_rule": {
+        "CF011": 4,
+        "CF008": 1
+      },
+      "scan_seconds_median": 0.54,
+      "planner": {
+        "n": 8,
+        "no_selection": 0,
+        "hit_any_rate": 0.75,
+        "mean_recall": 0.506,
+        "mean_precision_when_selected": 0.354,
+        "random_baseline_expected_recall": 0.2222,
+        "mean_reduction_pct": 85.6
+      }
+    },
+    "_summary": {
+      "facts": null,
+      "cache": null,
+      "commits_scanned": 0,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 0,
+        "REVISE": 0,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 0,
+      "findings_by_rule": {},
+      "scan_seconds_median": null,
+      "planner": {
+        "n": 0,
+        "no_selection": 0,
+        "hit_any_rate": null,
+        "mean_recall": null,
+        "mean_precision_when_selected": null,
+        "random_baseline_expected_recall": null,
+        "mean_reduction_pct": null
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.codefence/audit.sqlite3
+build/
+dist/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.codefence/audit.sqlite3-*
+.env
+!demo_repo/.env

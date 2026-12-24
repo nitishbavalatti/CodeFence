@@ -1,0 +1,2324 @@
+{
+  "pallets/click": {
+    "facts": {
+      "head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "head_date": "2026-11-16T09:03:40-08:00",
+      "tracked_files": 179,
+      "python_files": 91,
+      "python_loc": 30484
+    },
+    "cache": {
+      "cold": {
+        "seconds": 1.07,
+        "rss_mb": 52.2,
+        "graph_files": 91,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 91
+      },
+      "warm": {
+        "seconds": 0.39,
+        "rss_mb": 39.8,
+        "graph_files": 91,
+        "graph_cache_hits": 91,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.4,
+        "graph_files": 91,
+        "graph_cache_hits": 90,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 2.74
+    },
+    "commits": [
+      {
+        "sha": "e94e8dc40d",
+        "subject": "Add some unit tests and integration tests for get_pager_file.",
+        "py_files": [
+          "tests/test_termui.py"
+        ],
+        "added": 160,
+        "planner": {
+          "task": "Add some unit tests and integration tests for get_pager_file.",
+          "selected": [
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_testing.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 97.1,
+          "repo_files": 63
+        },
+        "decision": "APPROVE",
+        "seconds": 0.49,
+        "findings": [],
+        "graph_files": 63
+      },
+      {
+        "sha": "f25f697a43",
+        "subject": "List every argument in the `Positional arguments` help section",
+        "py_files": [
+          "src/click/core.py",
+          "tests/test_arguments.py"
+        ],
+        "added": 99,
+        "planner": {
+          "task": "List every argument in the `Positional arguments` help section",
+          "selected": [
+            "tests/test_arguments.py",
+            "src/click/core.py",
+            "src/click/decorators.py"
+          ],
+          "hit": [
+            "src/click/core.py",
+            "tests/test_arguments.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.667,
+          "empty": false,
+          "reduction_pct": 97.5,
+          "repo_files": 91
+        },
+        "decision": "APPROVE",
+        "seconds": 0.71,
+        "findings": [],
+        "graph_files": 91
+      },
+      {
+        "sha": "9f9b149ea3",
+        "subject": "Add `@custom_version_option`, freeze `@version_option`",
+        "py_files": [
+          "src/click/__init__.py",
+          "src/click/decorators.py",
+          "tests/test_basic.py"
+        ],
+        "added": 84,
+        "planner": {
+          "task": "Add `@custom_version_option`, freeze `@version_option`",
+          "selected": [
+            "tests/test_custom_classes.py",
+            "tests/test_options.py",
+            "src/click/core.py",
+            "src/click/decorators.py"
+          ],
+          "hit": [
+            "src/click/decorators.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 97.3,
+          "repo_files": 63
+        },
+        "decision": "APPROVE",
+        "seconds": 0.52,
+        "findings": [],
+        "graph_files": 63
+      },
+      {
+        "sha": "dbdae17087",
+        "subject": "Fix documentation",
+        "py_files": [
+          "src/click/_termui_impl.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "Fix documentation",
+          "selected": [
+            "tests/test_command_decorators.py",
+            "tests/test_utils.py",
+            "src/click/_compat.py",
+            "tests/test_options.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 97.1,
+          "repo_files": 63
+        },
+        "decision": "APPROVE",
+        "seconds": 0.56,
+        "findings": [],
+        "graph_files": 63
+      },
+      {
+        "sha": "c4dd0cd968",
+        "subject": "Stop passing a deprecated command's help text through `gettext`",
+        "py_files": [
+          "src/click/core.py",
+          "tests/test_commands.py"
+        ],
+        "added": 24,
+        "planner": {
+          "task": "Stop passing a deprecated command's help text through `gettext`",
+          "selected": [
+            "tests/test_commands.py",
+            "tests/test_deprecations.py",
+            "tests/test_command_decorators.py",
+            "src/click/_textwrap.py",
+            "src/click/core.py"
+          ],
+          "hit": [
+            "src/click/core.py",
+            "tests/test_commands.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.4,
+          "empty": false,
+          "reduction_pct": 97.5,
+          "repo_files": 91
+        },
+        "decision": "APPROVE",
+        "seconds": 0.75,
+        "findings": [],
+        "graph_files": 91
+      },
+      {
+        "sha": "c3535905c7",
+        "subject": "Fix broken fish completion and multiline help string",
+        "py_files": [
+          "src/click/shell_completion.py",
+          "tests/test_shell_completion.py"
+        ],
+        "added": 14,
+        "planner": {
+          "task": "Fix broken fish completion and multiline help string",
+          "selected": [
+            "src/click/shell_completion.py",
+            "tests/test_shell_completion.py",
+            "src/click/_compat.py"
+          ],
+          "hit": [
+            "src/click/shell_completion.py",
+            "tests/test_shell_completion.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.667,
+          "empty": false,
+          "reduction_pct": 97.2,
+          "repo_files": 63
+        },
+        "decision": "APPROVE",
+        "seconds": 0.51,
+        "findings": [],
+        "graph_files": 63
+      },
+      {
+        "sha": "bb0cd175d5",
+        "subject": "Static typing improvements in `click.shell_completion`",
+        "py_files": [
+          "src/click/shell_completion.py"
+        ],
+        "added": 40,
+        "planner": {
+          "task": "Static typing improvements in `click.shell_completion`",
+          "selected": [
+            "src/click/shell_completion.py",
+            "tests/test_shell_completion.py",
+            "examples/complex/complex/commands/cmd_status.py",
+            "examples/completion/completion.py",
+            "examples/complex/complex/cli.py",
+            "examples/complex/complex/commands/cmd_init.py",
+            "tests/typing/typing_aliased_group.py",
+            "src/click/core.py"
+          ],
+          "hit": [
+            "src/click/shell_completion.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 97.2,
+          "repo_files": 63
+        },
+        "decision": "APPROVE",
+        "seconds": 0.46,
+        "findings": [],
+        "graph_files": 63
+      },
+      {
+        "sha": "7eb57cff7c",
+        "subject": "Fix pager test race by raising before yield",
+        "py_files": [
+          "src/click/_compat.py",
+          "tests/test_stream_lifecycle.py",
+          "tests/test_utils.py"
+        ],
+        "added": 78,
+        "planner": {
+          "task": "Fix pager test race by raising before yield",
+          "selected": [
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_testing.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 97.2,
+          "repo_files": 63
+        },
+        "decision": "APPROVE",
+        "seconds": 0.64,
+        "findings": [],
+        "graph_files": 63
+      },
+      {
+        "sha": "27de74af68",
+        "subject": "Shorten the docstring annotations for confirm and prompt",
+        "py_files": [
+          "src/click/termui.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "Shorten the docstring annotations for confirm and prompt",
+          "selected": [
+            "src/click/termui.py",
+            "tests/test_commands.py",
+            "tests/test_testing.py"
+          ],
+          "hit": [
+            "src/click/termui.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.5,
+          "repo_files": 62
+        },
+        "decision": "APPROVE",
+        "seconds": 0.46,
+        "findings": [],
+        "graph_files": 62
+      },
+      {
+        "sha": "f58ca3e814",
+        "subject": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+        "py_files": [
+          "src/click/_utils.py",
+          "tests/test_utils/test_sentinel.py"
+        ],
+        "added": 60,
+        "planner": {
+          "task": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+          "selected": [
+            "tests/test_utils/test_sentinel.py",
+            "examples/repo/repo.py",
+            "src/click/_utils.py",
+            "tests/test_arguments.py",
+            "tests/test_options.py",
+            "src/click/testing.py"
+          ],
+          "hit": [
+            "src/click/_utils.py",
+            "tests/test_utils/test_sentinel.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 97.5,
+          "repo_files": 79
+        },
+        "decision": "REVISE",
+        "seconds": 0.44,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "tests/test_utils/test_sentinel.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_utils/test_sentinel.py:67 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_utils/test_sentinel.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_utils/test_sentinel.py:86 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          }
+        ],
+        "graph_files": 79
+      }
+    ]
+  },
+  "psf/requests": {
+    "facts": {
+      "head": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "head_date": "2026-12-03T15:56:05-07:00",
+      "tracked_files": 130,
+      "python_files": 37,
+      "python_loc": 12032
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.63,
+        "rss_mb": 47.3,
+        "graph_files": 37,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 37
+      },
+      "warm": {
+        "seconds": 0.39,
+        "rss_mb": 37.4,
+        "graph_files": 37,
+        "graph_cache_hits": 37,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.41,
+        "graph_files": 37,
+        "graph_cache_hits": 36,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.62
+    },
+    "commits": [
+      {
+        "sha": "e90852d20c",
+        "subject": "Make json doc strings consistent (#6368)",
+        "py_files": [
+          "requests/api.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "Make json doc strings consistent",
+          "selected": [
+            "requests/models.py",
+            "requests/status_codes.py",
+            "requests/utils.py",
+            "requests/exceptions.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 93.3,
+          "repo_files": 35
+        },
+        "decision": "APPROVE",
+        "seconds": 0.4,
+        "findings": [],
+        "graph_files": 35
+      },
+      {
+        "sha": "24630743ce",
+        "subject": "Avoid zip extract racing condition by using read+write instead extract (#5707)",
+        "py_files": [
+          "requests/utils.py"
+        ],
+        "added": 18,
+        "planner": {
+          "task": "Avoid zip extract racing condition by using read+write instead extract",
+          "selected": [
+            "tests/test_requests.py",
+            "requests/utils.py",
+            "requests/cookies.py"
+          ],
+          "hit": [
+            "requests/utils.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 93.0,
+          "repo_files": 35
+        },
+        "decision": "APPROVE",
+        "seconds": 0.46,
+        "findings": [],
+        "graph_files": 35
+      },
+      {
+        "sha": "92075b330a",
+        "subject": "Add deprecation warning",
+        "py_files": [
+          "src/requests/adapters.py"
+        ],
+        "added": 10,
+        "planner": {
+          "task": "Add deprecation warning",
+          "selected": [
+            "src/requests/exceptions.py",
+            "tests/test_requests.py",
+            "src/requests/__init__.py",
+            "src/requests/adapters.py",
+            "src/requests/compat.py",
+            "src/requests/models.py",
+            "src/requests/sessions.py",
+            "src/requests/utils.py"
+          ],
+          "hit": [
+            "src/requests/adapters.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.43,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "5d31ddbf7b",
+        "subject": "Update src/requests/models.py",
+        "py_files": [
+          "src/requests/models.py"
+        ],
+        "added": 1,
+        "planner": {
+          "task": "Update src/requests/models.py",
+          "selected": [
+            "src/requests/models.py",
+            "src/requests/cookies.py",
+            "src/requests/api.py",
+            "src/requests/sessions.py"
+          ],
+          "hit": [
+            "src/requests/models.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 93.6,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.46,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "5f3ff9b9e4",
+        "subject": "Fix typos discovered by codespell (#7371)",
+        "py_files": [
+          "tests/test_requests.py"
+        ],
+        "added": 1,
+        "planner": {
+          "task": "Fix typos discovered by codespell",
+          "selected": [
+            "tests/test_requests.py"
+          ],
+          "hit": [
+            "tests/test_requests.py"
+          ],
+          "recall": 1.0,
+          "precision": 1.0,
+          "empty": false,
+          "reduction_pct": 97.9,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.72,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "6f66281a1d",
+        "subject": "Add hasattr checks for remaining protocol isinstance checks (#7505)",
+        "py_files": [
+          "src/requests/_types.py",
+          "src/requests/models.py",
+          "tests/test_requests.py"
+        ],
+        "added": 24,
+        "planner": {
+          "task": "Add hasattr checks for remaining protocol isinstance checks",
+          "selected": [
+            "tests/test_structures.py",
+            "src/requests/help.py",
+            "tests/test_help.py",
+            "src/requests/__version__.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 98.3,
+          "repo_files": 37
+        },
+        "decision": "APPROVE",
+        "seconds": 0.9,
+        "findings": [],
+        "graph_files": 37
+      },
+      {
+        "sha": "ef59aa0227",
+        "subject": "Move from urlparse to parse_url for prepending schemes",
+        "py_files": [
+          "requests/utils.py",
+          "tests/test_utils.py"
+        ],
+        "added": 16,
+        "planner": {
+          "task": "Move from urlparse to parse_url for prepending schemes",
+          "selected": [
+            "requests/models.py",
+            "requests/utils.py",
+            "tests/compat.py",
+            "requests/adapters.py"
+          ],
+          "hit": [
+            "requests/utils.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 93.2,
+          "repo_files": 35
+        },
+        "decision": "APPROVE",
+        "seconds": 0.53,
+        "findings": [],
+        "graph_files": 35
+      },
+      {
+        "sha": "5e7cb71cd7",
+        "subject": "Bump version to dev for test publish",
+        "py_files": [
+          "src/requests/__version__.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "Bump version to dev for test publish",
+          "selected": [
+            "tests/test_requests.py",
+            "tests/test_structures.py",
+            "tests/test_utils.py",
+            "tests/test_hooks.py",
+            "tests/test_testserver.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 93.6,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.39,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "0c2bbe7398",
+        "subject": "Drop support for Python 3.9 (#7196)",
+        "py_files": [
+          "setup.py"
+        ],
+        "added": 11,
+        "planner": {
+          "task": "Drop support for Python 3.9",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.41,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "53a0562331",
+        "subject": "change to SPDX conform license string",
+        "py_files": [
+          "requests/__version__.py"
+        ],
+        "added": 1,
+        "planner": {
+          "task": "change to SPDX conform license string",
+          "selected": [
+            "tests/test_utils.py",
+            "requests/_internal_utils.py",
+            "tests/test_requests.py",
+            "requests/auth.py",
+            "requests/compat.py",
+            "requests/cookies.py",
+            "requests/models.py",
+            "requests/sessions.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 94.5,
+          "repo_files": 35
+        },
+        "decision": "APPROVE",
+        "seconds": 0.39,
+        "findings": [],
+        "graph_files": 35
+      }
+    ]
+  },
+  "pallets/flask": {
+    "facts": {
+      "head": "49943b5a94413a530761350f04e896f76e8d620e",
+      "head_date": "2026-10-30T08:05:20-07:00",
+      "tracked_files": 236,
+      "python_files": 83,
+      "python_loc": 18392
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.75,
+        "rss_mb": 43.3,
+        "graph_files": 83,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 83
+      },
+      "warm": {
+        "seconds": 0.4,
+        "rss_mb": 38.7,
+        "graph_files": 83,
+        "graph_cache_hits": 83,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.42,
+        "graph_files": 83,
+        "graph_cache_hits": 82,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.88
+    },
+    "commits": [
+      {
+        "sha": "a31e6b7346",
+        "subject": "remove werkzeug host tests",
+        "py_files": [
+          "tests/test_reqctx.py"
+        ],
+        "added": 0,
+        "planner": {
+          "task": "remove werkzeug host tests",
+          "selected": [
+            "tests/test_basic.py",
+            "tests/test_cli.py",
+            "tests/test_config.py",
+            "tests/test_regression.py",
+            "tests/test_request.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.44,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "7b0088693e",
+        "subject": "fix typing",
+        "py_files": [
+          "src/flask/app.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "fix typing",
+          "selected": [
+            "tests/test_json.py",
+            "examples/javascript/tests/conftest.py",
+            "src/flask/config.py",
+            "tests/test_reqctx.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.49,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "daf1510a4b",
+        "subject": "use template_filter without parens",
+        "py_files": [
+          "src/flask/sansio/app.py",
+          "src/flask/sansio/blueprints.py",
+          "tests/test_blueprints.py",
+          "tests/test_templating.py"
+        ],
+        "added": 272,
+        "planner": {
+          "task": "use template_filter without parens",
+          "selected": [
+            "src/flask/templating.py",
+            "tests/test_templating.py",
+            "tests/test_basic.py",
+            "src/flask/sansio/app.py",
+            "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
+            "src/flask/__init__.py",
+            "src/flask/globals.py",
+            "src/flask/signals.py"
+          ],
+          "hit": [
+            "src/flask/sansio/app.py",
+            "tests/test_templating.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.66,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "53b8f08218",
+        "subject": "push preserved contexts in correct order",
+        "py_files": [
+          "src/flask/testing.py",
+          "tests/test_testing.py"
+        ],
+        "added": 15,
+        "planner": {
+          "task": "push preserved contexts in correct order",
+          "selected": [
+            "src/flask/ctx.py",
+            "examples/tutorial/tests/test_db.py",
+            "tests/test_cli.py",
+            "tests/test_json_tag.py",
+            "tests/test_signals.py",
+            "src/flask/app.py",
+            "src/flask/__init__.py",
+            "src/flask/globals.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.47,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "bfc8f98387",
+        "subject": "add `versionchanged` for ctx signature change",
+        "py_files": [
+          "src/flask/app.py"
+        ],
+        "added": 67,
+        "planner": {
+          "task": "add `versionchanged` for ctx signature change",
+          "selected": [
+            "src/flask/ctx.py",
+            "src/flask/app.py",
+            "tests/conftest.py",
+            "tests/test_blueprints.py"
+          ],
+          "hit": [
+            "src/flask/app.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.5,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "f49dbfd3e4",
+        "subject": "use generic bases for session",
+        "py_files": [
+          "src/flask/sessions.py"
+        ],
+        "added": 7,
+        "planner": {
+          "task": "use generic bases for session",
+          "selected": [
+            "src/flask/sessions.py",
+            "tests/test_session_interface.py",
+            "tests/test_config.py",
+            "tests/test_basic.py"
+          ],
+          "hit": [
+            "src/flask/sessions.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.43,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "5e621a2801",
+        "subject": "update domain matching tests for Werkzeug 3.2",
+        "py_files": [
+          "tests/test_basic.py"
+        ],
+        "added": 69,
+        "planner": {
+          "task": "update domain matching tests for Werkzeug 3.2",
+          "selected": [
+            "tests/test_basic.py",
+            "tests/test_cli.py",
+            "tests/test_config.py",
+            "tests/test_regression.py",
+            "examples/tutorial/flaskr/blog.py",
+            "examples/tutorial/flaskr/__init__.py"
+          ],
+          "hit": [
+            "tests/test_basic.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.167,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.62,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "8646edca6f",
+        "subject": "set `Vary: Cookie` header consistently for session",
+        "py_files": [
+          "src/flask/sessions.py",
+          "tests/test_basic.py"
+        ],
+        "added": 30,
+        "planner": {
+          "task": "set `Vary: Cookie` header consistently for session",
+          "selected": [
+            "src/flask/sessions.py",
+            "tests/test_session_interface.py",
+            "src/flask/config.py",
+            "src/flask/helpers.py"
+          ],
+          "hit": [
+            "src/flask/sessions.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 83
+        },
+        "decision": "APPROVE",
+        "seconds": 0.63,
+        "findings": [],
+        "graph_files": 83
+      },
+      {
+        "sha": "f139024b1c",
+        "subject": "remove old links",
+        "py_files": [
+          "docs/conf.py"
+        ],
+        "added": 0,
+        "planner": {
+          "task": "remove old links",
+          "selected": [
+            "src/flask/scaffold.py",
+            "tests/test_views.py",
+            "tests/test_basic.py",
+            "src/flask/app.py",
+            "src/flask/blueprints.py",
+            "src/flask/globals.py",
+            "src/flask/templating.py",
+            "src/flask/typing.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.7,
+          "repo_files": 80
+        },
+        "decision": "APPROVE",
+        "seconds": 0.42,
+        "findings": [],
+        "graph_files": 80
+      },
+      {
+        "sha": "f3b8f57054",
+        "subject": "release version 2.3.2",
+        "py_files": [
+          "src/flask/__init__.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "release version 2.3.2",
+          "selected": [
+            "src/flask/cli.py",
+            "tests/test_cli.py",
+            "tests/test_basic.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.6,
+          "repo_files": 80
+        },
+        "decision": "APPROVE",
+        "seconds": 0.42,
+        "findings": [],
+        "graph_files": 80
+      }
+    ]
+  },
+  "tiangolo/fastapi": {
+    "facts": {
+      "head": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+      "head_date": "2026-12-05T13:23:57+01:00",
+      "tracked_files": 3292,
+      "python_files": 1233,
+      "python_loc": 136335
+    },
+    "cache": {
+      "cold": {
+        "seconds": 2.99,
+        "rss_mb": 60.0,
+        "graph_files": 1233,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 1233
+      },
+      "warm": {
+        "seconds": 0.59,
+        "rss_mb": 51.8,
+        "graph_files": 1233,
+        "graph_cache_hits": 1233,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.67,
+        "graph_files": 1233,
+        "graph_cache_hits": 1232,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 5.07
+    },
+    "commits": [
+      {
+        "sha": "03002a00b4",
+        "subject": "\ud83d\udd16 Release version 0.150.0 (#16535)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.150.0",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.4,
+          "repo_files": 1176
+        },
+        "decision": "APPROVE",
+        "seconds": 0.68,
+        "findings": [],
+        "graph_files": 1176
+      },
+      {
+        "sha": "de3e9af164",
+        "subject": "\ud83d\udd16 Release version 0.156.8 (#16567)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.156.8",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1184
+        },
+        "decision": "APPROVE",
+        "seconds": 0.69,
+        "findings": [],
+        "graph_files": 1184
+      },
+      {
+        "sha": "0124309edd",
+        "subject": "\ud83d\udd16 Release version 0.165.2 (#16882)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.165.2",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1233
+        },
+        "decision": "APPROVE",
+        "seconds": 0.64,
+        "findings": [],
+        "graph_files": 1233
+      },
+      {
+        "sha": "4bdfbe4513",
+        "subject": "\ud83d\udd16 Release version 0.159.1 (#16588)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.159.1",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1212
+        },
+        "decision": "APPROVE",
+        "seconds": 0.63,
+        "findings": [],
+        "graph_files": 1212
+      },
+      {
+        "sha": "f75181e4ad",
+        "subject": "\ud83d\udcdd Clarify nullable query parameters and path parameter defaults (#16568)",
+        "py_files": [
+          "tests/test_tutorial/test_query_params_str_validations/test_tutorial006c.py"
+        ],
+        "added": 31,
+        "planner": {
+          "task": "\ud83d\udcdd Clarify nullable query parameters and path parameter defaults",
+          "selected": [
+            "tests/test_request_params/test_nullable_and_defaults.py",
+            "tests/test_request_params/test_default_validation.py",
+            "tests/test_request_params/test_form/test_nullable_and_defaults.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1184
+        },
+        "decision": "APPROVE",
+        "seconds": 0.61,
+        "findings": [],
+        "graph_files": 1184
+      },
+      {
+        "sha": "c059fbf0f2",
+        "subject": "\ud83d\udc1b Preserve form media types in OpenAPI (#16579)",
+        "py_files": [
+          "fastapi/dependencies/utils.py",
+          "tests/test_request_body_parameters_media_type.py"
+        ],
+        "added": 145,
+        "planner": {
+          "task": "\ud83d\udc1b Preserve form media types in OpenAPI",
+          "selected": [
+            "tests/test_openapi_model_description_trim_on_formfeed.py",
+            "tests/test_request_body_parameters_media_type.py",
+            "fastapi/openapi/models.py",
+            "fastapi/openapi/utils.py"
+          ],
+          "hit": [
+            "tests/test_request_body_parameters_media_type.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1193
+        },
+        "decision": "REVISE",
+        "seconds": 0.82,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_body_field' in fastapi/dependencies/utils.py:1301 has high cyclomatic complexity (25, threshold 10; it was 22 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 1193
+      },
+      {
+        "sha": "e08d28df25",
+        "subject": "\ud83d\udd16 Release version 0.156.3 (#16556)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.156.3",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1181
+        },
+        "decision": "APPROVE",
+        "seconds": 0.67,
+        "findings": [],
+        "graph_files": 1181
+      },
+      {
+        "sha": "f5a439d59b",
+        "subject": "\ud83d\udc1b Preserve Pydantic field metadata in inferred request parameters (#16553)",
+        "py_files": [
+          "fastapi/dependencies/utils.py",
+          "tests/test_request_params/test_default_validation.py",
+          "tests/test_request_params/test_field_metadata.py",
+          "tests/test_union_body_discriminator.py"
+        ],
+        "added": 228,
+        "planner": {
+          "task": "\ud83d\udc1b Preserve Pydantic field metadata in inferred request parameters",
+          "selected": [
+            "tests/test_request_params/test_field_metadata.py",
+            "tests/test_request_params/test_nullable_and_defaults.py",
+            "tests/test_request_params/test_field_options.py"
+          ],
+          "hit": [
+            "tests/test_request_params/test_field_metadata.py"
+          ],
+          "recall": 0.25,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1179
+        },
+        "decision": "REVISE",
+        "seconds": 0.85,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'analyze_param' in fastapi/dependencies/utils.py:382 has high cyclomatic complexity (49, threshold 10; it was 47 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 1179
+      },
+      {
+        "sha": "2792134bf4",
+        "subject": "\ud83d\udc1b Fix OpenTelemetry 1.46 logging compatibility (#16881)",
+        "py_files": [
+          "fastapi/telemetry/_api.py",
+          "fastapi/telemetry/_asgi.py",
+          "fastapi/telemetry/_runtime.py",
+          "tests/test_telemetry/test_runtime.py"
+        ],
+        "added": 67,
+        "planner": {
+          "task": "\ud83d\udc1b Fix OpenTelemetry 1.46 logging compatibility",
+          "selected": [
+            "scripts/tests/test_translation_fixer/test_complex_doc/test_compex_doc.py",
+            "tests/test_duplicate_models_openapi.py",
+            "tests/test_telemetry/conftest.py",
+            "scripts/translation_fixer.py",
+            "tests/test_security_scopes.py",
+            "tests/test_security_scopes_sub_dependency.py",
+            "tests/test_upload_file_read_position.py",
+            "docs_src/custom_request_and_route/tutorial002.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.6,
+          "repo_files": 1233
+        },
+        "decision": "REVISE",
+        "seconds": 0.82,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "fastapi/telemetry/_runtime.py",
+            "message": "'_configure_from_environment' in fastapi/telemetry/_runtime.py:89 has high cyclomatic complexity (30, threshold 10; it was 28 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 1233
+      },
+      {
+        "sha": "60acfa1b73",
+        "subject": "\u2b06\ufe0f Update locked Pydantic to 2.14.3 (#16728)",
+        "py_files": [
+          "fastapi/_compat/shared.py",
+          "fastapi/_compat/v2.py"
+        ],
+        "added": 151,
+        "planner": {
+          "task": "\u2b06\ufe0f Update locked Pydantic to 2.14.3",
+          "selected": [
+            "docs_src/body_updates/tutorial001.py",
+            "docs_src/body_updates/tutorial002.py",
+            "tests/test_pydantic_v1_error.py",
+            "tests/test_datetime_custom_encoder.py",
+            "tests/test_inherited_custom_class.py",
+            "docs_src/bigger_applications/app/routers/items.py",
+            "docs_src/body/tutorial003.py",
+            "docs_src/body/tutorial004.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.8,
+          "repo_files": 1220
+        },
+        "decision": "APPROVE",
+        "seconds": 0.74,
+        "findings": [],
+        "graph_files": 1220
+      }
+    ]
+  },
+  "encode/httpx": {
+    "facts": {
+      "head": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "head_date": "2026-11-26T15:49:11+00:00",
+      "tracked_files": 125,
+      "python_files": 60,
+      "python_loc": 17753
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.74,
+        "rss_mb": 41.3,
+        "graph_files": 60,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 60
+      },
+      "warm": {
+        "seconds": 0.38,
+        "rss_mb": 37.9,
+        "graph_files": 60,
+        "graph_cache_hits": 60,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.4,
+        "graph_files": 60,
+        "graph_cache_hits": 59,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.95
+    },
+    "commits": [
+      {
+        "sha": "c7cd6aa5bd",
+        "subject": "test `obfuscate_sensitive_headers` via public api (#3063)",
+        "py_files": [
+          "tests/test_utils.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "test `obfuscate_sensitive_headers` via public api",
+          "selected": [
+            "tests/client/test_headers.py",
+            "tests/models/test_headers.py",
+            "tests/test_api.py",
+            "tests/conftest.py",
+            "tests/models/test_requests.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.41,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "49d74a2e7f",
+        "subject": "Clarified error when header value is None (#3312)",
+        "py_files": [
+          "httpx/_utils.py",
+          "tests/client/test_headers.py"
+        ],
+        "added": 10,
+        "planner": {
+          "task": "Clarified error when header value is None",
+          "selected": [
+            "tests/client/test_headers.py",
+            "tests/models/test_headers.py",
+            "httpx/_client.py",
+            "httpx/_models.py"
+          ],
+          "hit": [
+            "tests/client/test_headers.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 61
+        },
+        "decision": "APPROVE",
+        "seconds": 0.44,
+        "findings": [],
+        "graph_files": 61
+      },
+      {
+        "sha": "18e0ae45ca",
+        "subject": "Drop private imports from test_exported_members.py (#2573)",
+        "py_files": [
+          "tests/test_exported_members.py"
+        ],
+        "added": 1,
+        "planner": {
+          "task": "Drop private imports from test_exported_members.py",
+          "selected": [
+            "tests/test_exported_members.py",
+            "tests/client/test_async_client.py",
+            "tests/client/test_client.py",
+            "tests/models/test_requests.py"
+          ],
+          "hit": [
+            "tests/test_exported_members.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.7,
+          "repo_files": 62
+        },
+        "decision": "APPROVE",
+        "seconds": 0.4,
+        "findings": [],
+        "graph_files": 62
+      },
+      {
+        "sha": "41597adffa",
+        "subject": "Move remaining utility functions from _utils.py to _models.py  (#3387)",
+        "py_files": [
+          "httpx/_models.py",
+          "httpx/_utils.py",
+          "tests/models/test_headers.py",
+          "tests/test_utils.py"
+        ],
+        "added": 118,
+        "planner": {
+          "task": "Move remaining utility functions from _utils.py to _models.py",
+          "selected": [
+            "tests/models/test_queryparams.py",
+            "tests/models/test_url.py",
+            "tests/models/test_headers.py",
+            "httpx/_urls.py"
+          ],
+          "hit": [
+            "tests/models/test_headers.py"
+          ],
+          "recall": 0.25,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.57,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "4f6edf36e9",
+        "subject": "test `parse_header_links` via public api (#3061)",
+        "py_files": [
+          "httpx/_models.py",
+          "tests/test_utils.py"
+        ],
+        "added": 14,
+        "planner": {
+          "task": "test `parse_header_links` via public api",
+          "selected": [
+            "tests/test_api.py",
+            "tests/client/test_headers.py",
+            "tests/models/test_headers.py",
+            "httpx/_api.py",
+            "tests/client/test_async_client.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.52,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "c6907c2203",
+        "subject": "Remove unused type: ignore (#3038)",
+        "py_files": [
+          "httpx/_config.py",
+          "httpx/_multipart.py"
+        ],
+        "added": 4,
+        "planner": {
+          "task": "Remove unused type: ignore",
+          "selected": [
+            "httpx/_urls.py",
+            "httpx/_config.py",
+            "tests/test_main.py",
+            "tests/models/test_queryparams.py"
+          ],
+          "hit": [
+            "httpx/_config.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 11.25,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "69e13cbc39",
+        "subject": "Remove and dissallow unused type ignores (#2470)",
+        "py_files": [
+          "httpx/_config.py",
+          "httpx/_content.py",
+          "httpx/_status_codes.py",
+          "httpx/_transports/mock.py",
+          "tests/test_config.py",
+          "tests/test_content.py"
+        ],
+        "added": 28,
+        "planner": {
+          "task": "Remove and dissallow unused type ignores",
+          "selected": [
+            "httpx/_urls.py",
+            "httpx/_config.py",
+            "tests/test_main.py",
+            "tests/models/test_queryparams.py"
+          ],
+          "hit": [
+            "httpx/_config.py"
+          ],
+          "recall": 0.167,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.5,
+          "repo_files": 61
+        },
+        "decision": "REVISE",
+        "seconds": 0.52,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "httpx/_config.py",
+            "message": "'load_ssl_context_verify' in httpx/_config.py:99 has high cyclomatic complexity (14, threshold 10; it was 13 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 61
+      },
+      {
+        "sha": "344e01e98a",
+        "subject": "Bump mypy from 0.910 to 0.961 (#2269)",
+        "py_files": [
+          "httpx/_compat.py",
+          "httpx/_transports/mock.py"
+        ],
+        "added": 13,
+        "planner": {
+          "task": "Bump mypy from 0.910 to 0.961",
+          "selected": [
+            "tests/test_config.py",
+            "httpx/_utils.py",
+            "tests/models/test_url.py",
+            "tests/client/test_proxies.py",
+            "tests/test_utils.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.5,
+          "repo_files": 61
+        },
+        "decision": "APPROVE",
+        "seconds": 12.85,
+        "findings": [],
+        "graph_files": 61
+      },
+      {
+        "sha": "c3585a5ccf",
+        "subject": "Version 0.25.0 (#2801)",
+        "py_files": [
+          "httpx/__version__.py"
+        ],
+        "added": 5,
+        "planner": {
+          "task": "Version 0.25.0",
+          "selected": [
+            "httpx/_models.py",
+            "httpx/_compat.py",
+            "httpx/__version__.py",
+            "httpx/__init__.py",
+            "httpx/_api.py",
+            "httpx/_auth.py",
+            "httpx/_client.py",
+            "httpx/_config.py"
+          ],
+          "hit": [
+            "httpx/__version__.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 97.9,
+          "repo_files": 61
+        },
+        "decision": "APPROVE",
+        "seconds": 0.43,
+        "findings": [],
+        "graph_files": 61
+      },
+      {
+        "sha": "7354ed70ce",
+        "subject": "Bump the python-packages group with 8 updates (#3156)",
+        "py_files": [
+          "tests/conftest.py"
+        ],
+        "added": 9,
+        "planner": {
+          "task": "Bump the python-packages group with 8 updates",
+          "selected": [
+            "httpx/_models.py",
+            "httpx/_urls.py",
+            "tests/models/test_responses.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 60
+        },
+        "decision": "REVISE",
+        "seconds": 11.44,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==8.1.1 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.5.16 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          }
+        ],
+        "graph_files": 60
+      }
+    ]
+  },
+  "pallets/jinja": {
+    "facts": {
+      "head": "5ef70112a1ff19c05324ff889dd30405b1002044",
+      "head_date": "2025-06-14T13:34:58-07:00",
+      "tracked_files": 107,
+      "python_files": 60,
+      "python_loc": 22875
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.88,
+        "rss_mb": 43.7,
+        "graph_files": 60,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 60
+      },
+      "warm": {
+        "seconds": 0.4,
+        "rss_mb": 38.6,
+        "graph_files": 60,
+        "graph_cache_hits": 60,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.41,
+        "graph_files": 60,
+        "graph_cache_hits": 59,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 2.2
+    },
+    "commits": [
+      {
+        "sha": "76c9cf832a",
+        "subject": "release version 3.0.2",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "release version 3.0.2",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.4,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "e802be7520",
+        "subject": "fix Markup subclass",
+        "py_files": [
+          "src/jinja2/utils.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "fix Markup subclass",
+          "selected": [
+            "src/jinja2/utils.py",
+            "tests/test_api.py",
+            "src/jinja2/runtime.py"
+          ],
+          "hit": [
+            "src/jinja2/utils.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.7,
+          "repo_files": 59
+        },
+        "decision": "APPROVE",
+        "seconds": 0.41,
+        "findings": [],
+        "graph_files": 59
+      },
+      {
+        "sha": "0547cd6c58",
+        "subject": "add Python version comment",
+        "py_files": [
+          "scripts/generate_identifier_pattern.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "add Python version comment",
+          "selected": [
+            "src/jinja2/ext.py",
+            "tests/test_lexnparse.py",
+            "tests/test_ext.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.37,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "d5edb25f55",
+        "subject": "update pre-commit hooks",
+        "py_files": [
+          "src/jinja2/filters.py",
+          "src/jinja2/lexer.py",
+          "src/jinja2/parser.py"
+        ],
+        "added": 29,
+        "planner": {
+          "task": "update pre-commit hooks",
+          "selected": [
+            "src/jinja2/idtracking.py",
+            "src/jinja2/runtime.py",
+            "src/jinja2/environment.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 61
+        },
+        "decision": "APPROVE",
+        "seconds": 0.64,
+        "findings": [],
+        "graph_files": 61
+      },
+      {
+        "sha": "db5fb7971f",
+        "subject": "mark top-level names as exported",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 34,
+        "planner": {
+          "task": "mark top-level names as exported",
+          "selected": [
+            "src/jinja2/nodes.py",
+            "src/jinja2/runtime.py",
+            "src/jinja2/utils.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 59
+        },
+        "decision": "APPROVE",
+        "seconds": 0.36,
+        "findings": [],
+        "graph_files": 59
+      },
+      {
+        "sha": "9dae67bcc8",
+        "subject": "Split lines in lexer only by \\r\\n, \\r and \\n",
+        "py_files": [
+          "src/jinja2/lexer.py",
+          "tests/test_regression.py"
+        ],
+        "added": 19,
+        "planner": {
+          "task": "Split lines in lexer only by \\r\\n, \\r and \\n",
+          "selected": [
+            "src/jinja2/lexer.py",
+            "src/jinja2/environment.py",
+            "tests/test_lexnparse.py"
+          ],
+          "hit": [
+            "src/jinja2/lexer.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.7,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.47,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "b756b1924a",
+        "subject": "Reduce async overhead due to auto_await",
+        "py_files": [
+          "src/jinja2/async_utils.py"
+        ],
+        "added": 9,
+        "planner": {
+          "task": "Reduce async overhead due to auto_await",
+          "selected": [
+            "src/jinja2/async_utils.py",
+            "tests/test_async_filters.py",
+            "tests/test_async.py",
+            "src/jinja2/exceptions.py",
+            "src/jinja2/runtime.py"
+          ],
+          "hit": [
+            "src/jinja2/async_utils.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.2,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.4,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "033c20015c",
+        "subject": "start version 3.1.6",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 6,
+        "planner": {
+          "task": "start version 3.1.6",
+          "selected": [
+            "src/jinja2/compiler.py",
+            "tests/test_lexnparse.py",
+            "tests/test_ext.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.4,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "738644d816",
+        "subject": "start version 3.0.2.dev0",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 7,
+        "planner": {
+          "task": "start version 3.0.2.dev0",
+          "selected": [
+            "src/jinja2/compiler.py",
+            "tests/test_lexnparse.py",
+            "src/jinja2/visitor.py",
+            "tests/test_ext.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 59
+        },
+        "decision": "APPROVE",
+        "seconds": 0.41,
+        "findings": [],
+        "graph_files": 59
+      },
+      {
+        "sha": "d3a0b1a4ab",
+        "subject": "use env.concat when calling block reference",
+        "py_files": [
+          "src/jinja2/runtime.py",
+          "tests/test_nativetypes.py"
+        ],
+        "added": 16,
+        "planner": {
+          "task": "use env.concat when calling block reference",
+          "selected": [
+            "src/jinja2/nodes.py",
+            "tests/conftest.py",
+            "tests/test_bytecode_cache.py",
+            "tests/test_inheritance.py",
+            "tests/test_nativetypes.py",
+            "tests/test_debug.py",
+            "src/jinja2/visitor.py",
+            "tests/test_pickle.py"
+          ],
+          "hit": [
+            "tests/test_nativetypes.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 96.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.48,
+        "findings": [],
+        "graph_files": 60
+      }
+    ]
+  },
+  "_summary": {
+    "pallets/click": {
+      "facts": {
+        "head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "head_date": "2026-11-16T09:03:40-08:00",
+        "tracked_files": 179,
+        "python_files": 91,
+        "python_loc": 30484
+      },
+      "cache": {
+        "cold": {
+          "seconds": 1.07,
+          "rss_mb": 52.2,
+          "graph_files": 91,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 91
+        },
+        "warm": {
+          "seconds": 0.39,
+          "rss_mb": 39.8,
+          "graph_files": 91,
+          "graph_cache_hits": 91,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.4,
+          "graph_files": 91,
+          "graph_cache_hits": 90,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 2.74
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 9,
+        "REVISE": 1,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 1,
+      "findings_by_rule": {
+        "CF008": 2
+      },
+      "scan_seconds_median": 0.52,
+      "planner": {
+        "n": 10,
+        "no_selection": 0,
+        "hit_any_rate": 0.7,
+        "mean_recall": 0.633,
+        "mean_precision_when_selected": 0.278,
+        "random_baseline_expected_recall": 0.0879,
+        "mean_reduction_pct": 97.2
+      }
+    },
+    "psf/requests": {
+      "facts": {
+        "head": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+        "head_date": "2026-12-03T15:56:05-07:00",
+        "tracked_files": 130,
+        "python_files": 37,
+        "python_loc": 12032
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.63,
+          "rss_mb": 47.3,
+          "graph_files": 37,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 37
+        },
+        "warm": {
+          "seconds": 0.39,
+          "rss_mb": 37.4,
+          "graph_files": 37,
+          "graph_cache_hits": 37,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.41,
+          "graph_files": 37,
+          "graph_cache_hits": 36,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.62
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 10,
+        "REVISE": 0,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 0,
+      "findings_by_rule": {},
+      "scan_seconds_median": 0.45,
+      "planner": {
+        "n": 10,
+        "no_selection": 1,
+        "hit_any_rate": 0.5,
+        "mean_recall": 0.45,
+        "mean_precision_when_selected": 0.218,
+        "random_baseline_expected_recall": 0.2162,
+        "mean_reduction_pct": 95.3
+      }
+    },
+    "pallets/flask": {
+      "facts": {
+        "head": "49943b5a94413a530761350f04e896f76e8d620e",
+        "head_date": "2026-10-30T08:05:20-07:00",
+        "tracked_files": 236,
+        "python_files": 83,
+        "python_loc": 18392
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.75,
+          "rss_mb": 43.3,
+          "graph_files": 83,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 83
+        },
+        "warm": {
+          "seconds": 0.4,
+          "rss_mb": 38.7,
+          "graph_files": 83,
+          "graph_cache_hits": 83,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.42,
+          "graph_files": 83,
+          "graph_cache_hits": 82,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.88
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 10,
+        "REVISE": 0,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 0,
+      "findings_by_rule": {},
+      "scan_seconds_median": 0.48,
+      "planner": {
+        "n": 10,
+        "no_selection": 0,
+        "hit_any_rate": 0.5,
+        "mean_recall": 0.4,
+        "mean_precision_when_selected": 0.117,
+        "random_baseline_expected_recall": 0.0964,
+        "mean_reduction_pct": 95.8
+      }
+    },
+    "tiangolo/fastapi": {
+      "facts": {
+        "head": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+        "head_date": "2026-12-05T13:23:57+01:00",
+        "tracked_files": 3292,
+        "python_files": 1233,
+        "python_loc": 136335
+      },
+      "cache": {
+        "cold": {
+          "seconds": 2.99,
+          "rss_mb": 60.0,
+          "graph_files": 1233,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 1233
+        },
+        "warm": {
+          "seconds": 0.59,
+          "rss_mb": 51.8,
+          "graph_files": 1233,
+          "graph_cache_hits": 1233,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.67,
+          "graph_files": 1233,
+          "graph_cache_hits": 1232,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 5.07
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 7,
+        "REVISE": 3,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 3,
+      "findings_by_rule": {
+        "CF011": 3
+      },
+      "scan_seconds_median": 0.69,
+      "planner": {
+        "n": 10,
+        "no_selection": 0,
+        "hit_any_rate": 0.2,
+        "mean_recall": 0.075,
+        "mean_precision_when_selected": 0.058,
+        "random_baseline_expected_recall": 0.0065,
+        "mean_reduction_pct": 99.5
+      }
+    },
+    "encode/httpx": {
+      "facts": {
+        "head": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+        "head_date": "2026-11-26T15:49:11+00:00",
+        "tracked_files": 125,
+        "python_files": 60,
+        "python_loc": 17753
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.74,
+          "rss_mb": 41.3,
+          "graph_files": 60,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 60
+        },
+        "warm": {
+          "seconds": 0.38,
+          "rss_mb": 37.9,
+          "graph_files": 60,
+          "graph_cache_hits": 60,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.4,
+          "graph_files": 60,
+          "graph_cache_hits": 59,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.95
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 8,
+        "REVISE": 2,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 2,
+      "findings_by_rule": {
+        "CF011": 1,
+        "CF010": 2
+      },
+      "scan_seconds_median": 0.52,
+      "planner": {
+        "n": 10,
+        "no_selection": 0,
+        "hit_any_rate": 0.6,
+        "mean_recall": 0.342,
+        "mean_precision_when_selected": 0.138,
+        "random_baseline_expected_recall": 0.1333,
+        "mean_reduction_pct": 96.0
+      }
+    },
+    "pallets/jinja": {
+      "facts": {
+        "head": "5ef70112a1ff19c05324ff889dd30405b1002044",
+        "head_date": "2025-06-14T13:34:58-07:00",
+        "tracked_files": 107,
+        "python_files": 60,
+        "python_loc": 22875
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.88,
+          "rss_mb": 43.7,
+          "graph_files": 60,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 60
+        },
+        "warm": {
+          "seconds": 0.4,
+          "rss_mb": 38.6,
+          "graph_files": 60,
+          "graph_cache_hits": 60,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.41,
+          "graph_files": 60,
+          "graph_cache_hits": 59,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 2.2
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 10,
+        "REVISE": 0,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 0,
+      "findings_by_rule": {},
+      "scan_seconds_median": 0.41,
+      "planner": {
+        "n": 10,
+        "no_selection": 1,
+        "hit_any_rate": 0.4,
+        "mean_recall": 0.3,
+        "mean_precision_when_selected": 0.11,
+        "random_baseline_expected_recall": 0.1333,
+        "mean_reduction_pct": 97.1
+      }
+    }
+  }
+}

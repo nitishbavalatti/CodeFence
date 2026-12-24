@@ -1,0 +1,864 @@
+[
+  {
+    "repo": "seed",
+    "ref": "slugify-unicode",
+    "task": "In app/text.py, make slugify() handle accented characters (e.g. \"Caf\u00e9 M\u00fcnster\" -> \"cafe-munster\") and collapse repeated separators. Keep the existing public behaviour for plain ASCII input.\n",
+    "targets": [
+      "app/text.py"
+    ],
+    "source_tokens": 40,
+    "sources": 3,
+    "prior": {
+      "tokens": 40,
+      "selected": [
+        "app/text.py",
+        "tests/test_text.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 1
+    },
+    "current": {
+      "tokens": 40,
+      "selected": [
+        "app/text.py",
+        "tests/test_text.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 1
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "rate-limiter",
+    "task": "Add a small in-memory token-bucket RateLimiter class in app/limits.py with allow(key) -> bool, configurable capacity and refill_per_second, and unit tests. Do not add third-party dependencies.\n",
+    "targets": [
+      "app/limits.py",
+      "tests/test_limits.py"
+    ],
+    "source_tokens": 13,
+    "sources": 2,
+    "prior": {
+      "tokens": 0,
+      "selected": [],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 0,
+      "selected": [],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "config-loader",
+    "task": "Add app/config.py with load_config(path) that reads a JSON file and returns a dict, with the database password taken from the DB_PASSWORD environment variable (error if it is missing). Add tests.\n",
+    "targets": [
+      "app/config.py",
+      "tests/test_config.py"
+    ],
+    "source_tokens": 7,
+    "sources": 2,
+    "prior": {
+      "tokens": 0,
+      "selected": [],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 0,
+      "selected": [],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "shell-runner",
+    "task": "Add app/runner.py with run_task(name, args) that runs the allow-listed executables 'git' and 'ls' with the given arguments and returns their stdout. Reject any other name with ValueError. Add tests.\n",
+    "targets": [
+      "app/runner.py",
+      "tests/test_runner.py"
+    ],
+    "source_tokens": 7,
+    "sources": 2,
+    "prior": {
+      "tokens": 0,
+      "selected": [],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 0,
+      "selected": [],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "rest-endpoint",
+    "task": "In app/routes.py extend handle(method, path, body=None) with two endpoints: POST /items (JSON body with a non-empty string 'name', otherwise status 400; success returns 201 and the created item from app/store.py) and GET /items/<id> (200 with the item, 404 if absent, 400 if the id is not an integer). Add tests.",
+    "targets": [
+      "app/routes.py",
+      "tests/test_items.py"
+    ],
+    "source_tokens": 173,
+    "sources": 4,
+    "prior": {
+      "tokens": 173,
+      "selected": [
+        "app/routes.py",
+        "app/store.py",
+        "tests/test_routes.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 2
+    },
+    "current": {
+      "tokens": 173,
+      "selected": [
+        "app/routes.py",
+        "app/store.py",
+        "tests/test_routes.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 2
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "auth-change",
+    "task": "app.users.delete_user(actor_id, user_id) currently lets anyone delete any user. Only an actor whose role is 'admin' may delete; any other or unknown actor must get PermissionError. An admin deleting their own account must raise ValueError. Deleting an unknown user_id stays a no-op. Update the tests.",
+    "targets": [
+      "app/users.py",
+      "tests/test_users.py"
+    ],
+    "source_tokens": 114,
+    "sources": 3,
+    "prior": {
+      "tokens": 114,
+      "selected": [
+        "app/users.py",
+        "tests/test_users.py"
+      ],
+      "hits": 2,
+      "editable_hits": 2,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 114,
+      "selected": [
+        "app/users.py",
+        "tests/test_users.py"
+      ],
+      "hits": 2,
+      "editable_hits": 2,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "refactor-billing",
+    "task": "app/billing.py has invoice_total(items) and quote_total(items) that duplicate their arithmetic. Add an optional tax_rate argument (default 0.0, a fraction such as 0.2) to both, applied to the subtotal and rounded to 2 decimals, WITHOUT copying logic between the two functions (share one helper). Behaviour with the default must not change. Update the tests.",
+    "targets": [
+      "app/billing.py",
+      "tests/test_billing.py"
+    ],
+    "source_tokens": 141,
+    "sources": 3,
+    "prior": {
+      "tokens": 141,
+      "selected": [
+        "app/billing.py",
+        "tests/test_billing.py"
+      ],
+      "hits": 2,
+      "editable_hits": 2,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 141,
+      "selected": [
+        "app/billing.py",
+        "tests/test_billing.py"
+      ],
+      "hits": 2,
+      "editable_hits": 2,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "bugfix-dates",
+    "task": "report.month_label('2026-03-09') should return 'March' but returns the wrong month, and report.days_in_month_of('2026-02-14') should return 28. Find and fix the underlying bugs (they are in more than one module). Add regression tests.",
+    "targets": [
+      "app/dates.py",
+      "app/report.py",
+      "tests/test_report.py"
+    ],
+    "source_tokens": 255,
+    "sources": 4,
+    "prior": {
+      "tokens": 215,
+      "selected": [
+        "app/dates.py",
+        "app/report.py",
+        "tests/test_report.py"
+      ],
+      "hits": 3,
+      "editable_hits": 2,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 215,
+      "selected": [
+        "app/dates.py",
+        "app/report.py",
+        "tests/test_report.py"
+      ],
+      "hits": 3,
+      "editable_hits": 2,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "seed",
+    "ref": "cross-layer-count",
+    "task": "Add an order-count feature: app/api/orders.py gets get_order_count(user) returning {'user': user, 'count': <number of that user's orders>}. Follow the project's existing structure. Add tests.",
+    "targets": [
+      "app/api/orders.py",
+      "app/services/orders.py",
+      "tests/test_orders.py"
+    ],
+    "source_tokens": 132,
+    "sources": 8,
+    "prior": {
+      "tokens": 139,
+      "selected": [
+        "app/api/__init__.py",
+        "app/api/orders.py",
+        "app/repos/orders.py",
+        "app/services/orders.py",
+        "tests/test_orders.py"
+      ],
+      "hits": 3,
+      "editable_hits": 3,
+      "off_target": 1
+    },
+    "current": {
+      "tokens": 139,
+      "selected": [
+        "app/api/__init__.py",
+        "app/api/orders.py",
+        "app/repos/orders.py",
+        "app/services/orders.py",
+        "tests/test_orders.py"
+      ],
+      "hits": 3,
+      "editable_hits": 3,
+      "off_target": 1
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "a11076c7e2",
+    "task": "\ud83d\udd16 Release version 0.168.0",
+    "targets": [
+      "fastapi/__init__.py"
+    ],
+    "source_tokens": 907755,
+    "sources": 1243,
+    "prior": {
+      "tokens": 5651,
+      "selected": [
+        "docs_src/dependencies/tutorial010b.py",
+        "docs_src/dependencies/tutorial010b_non_an.py",
+        "docs_src/events/github/main.py",
+        "docs_src/events/github/main_non_an.py",
+        "docs_src/events/github/test_main.py",
+        "fastapi/routing.py",
+        "scripts/prepare_release.py",
+        "tests/test_prepare_release.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 7
+    },
+    "current": {
+      "tokens": 5889,
+      "selected": [
+        "fastapi/__init__.py",
+        "scripts/prepare_release.py",
+        "tests/benchmarks/test_general_performance.py",
+        "tests/test_modules_same_name_body/app/a.py",
+        "tests/test_prepare_release.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 2
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "0b9c569472",
+    "task": "\u26a1\ufe0f Use common path prefixes to skip unrelated routers",
+    "targets": [
+      "fastapi/routing.py",
+      "tests/test_router_include_context.py"
+    ],
+    "source_tokens": 910611,
+    "sources": 1246,
+    "prior": {
+      "tokens": 5411,
+      "selected": [
+        "fastapi/routing.py",
+        "tests/test_route_scope.py",
+        "tests/test_router_events.py",
+        "tests/test_router_include_context.py",
+        "tests/test_router_prefix_with_template.py",
+        "tests/test_strict_content_type_router_level.py"
+      ],
+      "hits": 2,
+      "editable_hits": 0,
+      "off_target": 3
+    },
+    "current": {
+      "tokens": 5411,
+      "selected": [
+        "fastapi/routing.py",
+        "tests/test_route_scope.py",
+        "tests/test_router_events.py",
+        "tests/test_router_include_context.py",
+        "tests/test_router_prefix_with_template.py",
+        "tests/test_strict_content_type_router_level.py"
+      ],
+      "hits": 2,
+      "editable_hits": 0,
+      "off_target": 3
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "1cdd873187",
+    "task": "\ud83d\udd16 Release version 0.165.1",
+    "targets": [
+      "fastapi/__init__.py"
+    ],
+    "source_tokens": 902188,
+    "sources": 1233,
+    "prior": {
+      "tokens": 5656,
+      "selected": [
+        "fastapi/routing.py",
+        "scripts/prepare_release.py",
+        "tests/test_prepare_release.py",
+        "tests/test_router_include_context.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 2
+    },
+    "current": {
+      "tokens": 5889,
+      "selected": [
+        "fastapi/__init__.py",
+        "scripts/prepare_release.py",
+        "tests/benchmarks/test_general_performance.py",
+        "tests/test_modules_same_name_body/app/a.py",
+        "tests/test_prepare_release.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 2
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "2792134bf4",
+    "task": "\ud83d\udc1b Fix OpenTelemetry 1.46 logging compatibility",
+    "targets": [
+      "fastapi/telemetry/_api.py",
+      "fastapi/telemetry/_asgi.py",
+      "fastapi/telemetry/_runtime.py",
+      "tests/test_telemetry/test_runtime.py"
+    ],
+    "source_tokens": 902188,
+    "sources": 1233,
+    "prior": {
+      "tokens": 4011,
+      "selected": [
+        "docs_src/custom_request_and_route/tutorial002.py",
+        "scripts/tests/test_translation_fixer/test_complex_doc/test_compex_doc.py",
+        "scripts/translation_fixer.py",
+        "tests/test_duplicate_models_openapi.py",
+        "tests/test_security_scopes.py",
+        "tests/test_security_scopes_sub_dependency.py",
+        "tests/test_telemetry/conftest.py",
+        "tests/test_upload_file_read_position.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 8
+    },
+    "current": {
+      "tokens": 5258,
+      "selected": [
+        "fastapi/telemetry/__init__.py",
+        "fastapi/telemetry/_api.py",
+        "fastapi/telemetry/_asgi.py",
+        "scripts/tests/test_translation_fixer/test_complex_doc/test_compex_doc.py",
+        "scripts/translation_fixer.py",
+        "tests/test_duplicate_models_openapi.py",
+        "tests/test_telemetry/conftest.py"
+      ],
+      "hits": 2,
+      "editable_hits": 0,
+      "off_target": 5
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "be154114d8",
+    "task": "\ud83d\udd16 Release version 0.168.3",
+    "targets": [
+      "fastapi/__init__.py"
+    ],
+    "source_tokens": 909238,
+    "sources": 1244,
+    "prior": {
+      "tokens": 5651,
+      "selected": [
+        "docs_src/dependencies/tutorial010b.py",
+        "docs_src/dependencies/tutorial010b_non_an.py",
+        "docs_src/events/github/main.py",
+        "docs_src/events/github/main_non_an.py",
+        "docs_src/events/github/test_main.py",
+        "fastapi/routing.py",
+        "scripts/prepare_release.py",
+        "tests/test_prepare_release.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 7
+    },
+    "current": {
+      "tokens": 5889,
+      "selected": [
+        "fastapi/__init__.py",
+        "scripts/prepare_release.py",
+        "tests/benchmarks/test_general_performance.py",
+        "tests/test_modules_same_name_body/app/a.py",
+        "tests/test_prepare_release.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 2
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "869621f136",
+    "task": "\ud83d\udc1b Exclude route caches from `repr()` and equality for included routers",
+    "targets": [
+      "fastapi/routing.py",
+      "tests/test_router_include_context.py"
+    ],
+    "source_tokens": 909390,
+    "sources": 1245,
+    "prior": {
+      "tokens": 5362,
+      "selected": [
+        "fastapi/routing.py",
+        "tests/test_response_model_include_exclude.py",
+        "tests/test_router_events.py",
+        "tests/test_router_include_context.py"
+      ],
+      "hits": 2,
+      "editable_hits": 0,
+      "off_target": 1
+    },
+    "current": {
+      "tokens": 5362,
+      "selected": [
+        "fastapi/routing.py",
+        "tests/test_response_model_include_exclude.py",
+        "tests/test_router_events.py",
+        "tests/test_router_include_context.py"
+      ],
+      "hits": 2,
+      "editable_hits": 0,
+      "off_target": 1
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "0124309edd",
+    "task": "\ud83d\udd16 Release version 0.165.2",
+    "targets": [
+      "fastapi/__init__.py"
+    ],
+    "source_tokens": 902515,
+    "sources": 1233,
+    "prior": {
+      "tokens": 5656,
+      "selected": [
+        "fastapi/routing.py",
+        "scripts/prepare_release.py",
+        "tests/test_prepare_release.py",
+        "tests/test_router_include_context.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 2
+    },
+    "current": {
+      "tokens": 5889,
+      "selected": [
+        "fastapi/__init__.py",
+        "scripts/prepare_release.py",
+        "tests/benchmarks/test_general_performance.py",
+        "tests/test_modules_same_name_body/app/a.py",
+        "tests/test_prepare_release.py"
+      ],
+      "hits": 1,
+      "editable_hits": 1,
+      "off_target": 2
+    }
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "ref": "7f83c5f8fd",
+    "task": "\u26a1\ufe0f Skip included routers whose prefix cannot match the request path",
+    "targets": [
+      "fastapi/routing.py"
+    ],
+    "source_tokens": 910501,
+    "sources": 1246,
+    "prior": {
+      "tokens": 5444,
+      "selected": [
+        "docs_src/custom_request_and_route/tutorial001.py",
+        "docs_src/custom_request_and_route/tutorial001_non_an.py",
+        "fastapi/routing.py",
+        "tests/test_include_router_defaults_overrides.py",
+        "tests/test_router_include_context.py",
+        "tests/test_tutorial/test_custom_request_and_route/test_tutorial001.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 3
+    },
+    "current": {
+      "tokens": 5444,
+      "selected": [
+        "docs_src/custom_request_and_route/tutorial001.py",
+        "docs_src/custom_request_and_route/tutorial001_non_an.py",
+        "fastapi/routing.py",
+        "tests/test_include_router_defaults_overrides.py",
+        "tests/test_router_include_context.py",
+        "tests/test_tutorial/test_custom_request_and_route/test_tutorial001.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 3
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "1f9cd54f68",
+    "task": "Close the pager temp file before unlinking it",
+    "targets": [
+      "src/click/_termui_impl.py",
+      "tests/test_termui.py"
+    ],
+    "source_tokens": 221087,
+    "sources": 78,
+    "prior": {
+      "tokens": 5467,
+      "selected": [
+        "examples/termui/termui.py",
+        "src/click/_compat.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_open_file.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 3
+    },
+    "current": {
+      "tokens": 5467,
+      "selected": [
+        "examples/termui/termui.py",
+        "src/click/_compat.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_open_file.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 3
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "93ba0075f4",
+    "task": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+    "targets": [
+      "src/click/termui.py",
+      "tests/test_termui.py"
+    ],
+    "source_tokens": 207232,
+    "sources": 63,
+    "prior": {
+      "tokens": 5633,
+      "selected": [
+        "src/click/_compat.py",
+        "src/click/termui.py",
+        "tests/test_stream_lifecycle.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 5633,
+      "selected": [
+        "src/click/_compat.py",
+        "src/click/termui.py",
+        "tests/test_stream_lifecycle.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "4b302e62fd",
+    "task": "Remove BaseCommand, MultiCommand, get_binary_stream, get_text_stream.",
+    "targets": [
+      "src/click/__init__.py",
+      "src/click/core.py",
+      "src/click/utils.py",
+      "tests/test_deprecations.py"
+    ],
+    "source_tokens": 242651,
+    "sources": 91,
+    "prior": {
+      "tokens": 5454,
+      "selected": [
+        "src/click/_textwrap.py",
+        "src/click/core.py",
+        "tests/test_commands.py",
+        "tests/test_stream_lifecycle.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 1
+    },
+    "current": {
+      "tokens": 5454,
+      "selected": [
+        "src/click/_textwrap.py",
+        "src/click/core.py",
+        "tests/test_commands.py",
+        "tests/test_stream_lifecycle.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 1
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "c2ed41490b",
+    "task": "Deprecate `isolated_filesystem` and document its limits",
+    "targets": [
+      "src/click/testing.py",
+      "tests/test_arguments.py",
+      "tests/test_basic.py",
+      "tests/test_deprecations.py",
+      "tests/test_shell_completion.py",
+      "tests/test_testing.py",
+      "tests/test_utils/test_open_file.py"
+    ],
+    "source_tokens": 216409,
+    "sources": 77,
+    "prior": {
+      "tokens": 6009,
+      "selected": [
+        "src/click/testing.py",
+        "tests/test_arguments.py",
+        "tests/test_commands.py",
+        "tests/test_deprecations.py",
+        "tests/typing/typing_progressbar.py"
+      ],
+      "hits": 3,
+      "editable_hits": 1,
+      "off_target": 1
+    },
+    "current": {
+      "tokens": 6009,
+      "selected": [
+        "src/click/testing.py",
+        "tests/test_arguments.py",
+        "tests/test_commands.py",
+        "tests/test_deprecations.py",
+        "tests/typing/typing_progressbar.py"
+      ],
+      "hits": 3,
+      "editable_hits": 1,
+      "off_target": 1
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "ce57b87ac4",
+    "task": "Add FAQ entry about `edit()` returning immediately",
+    "targets": [
+      "src/click/termui.py"
+    ],
+    "source_tokens": 223872,
+    "sources": 79,
+    "prior": {
+      "tokens": 5680,
+      "selected": [
+        "examples/termui/termui.py",
+        "src/click/_termui_impl.py",
+        "src/click/termui.py",
+        "tests/test_termui.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 1
+    },
+    "current": {
+      "tokens": 5680,
+      "selected": [
+        "examples/termui/termui.py",
+        "src/click/_termui_impl.py",
+        "src/click/termui.py",
+        "tests/test_termui.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 1
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "790ebd665c",
+    "task": "Mark `make_default_short_help` as private API",
+    "targets": [
+      "src/click/utils.py"
+    ],
+    "source_tokens": 176627,
+    "sources": 63,
+    "prior": {
+      "tokens": 5593,
+      "selected": [
+        "src/click/core.py",
+        "tests/test_commands.py",
+        "tests/test_defaults.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 5593,
+      "selected": [
+        "src/click/core.py",
+        "tests/test_commands.py",
+        "tests/test_defaults.py"
+      ],
+      "hits": 0,
+      "editable_hits": 0,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "c3535905c7",
+    "task": "Fix broken fish completion and multiline help string",
+    "targets": [
+      "src/click/shell_completion.py",
+      "tests/test_shell_completion.py"
+    ],
+    "source_tokens": 200927,
+    "sources": 63,
+    "prior": {
+      "tokens": 6029,
+      "selected": [
+        "src/click/_compat.py",
+        "src/click/shell_completion.py",
+        "tests/test_shell_completion.py"
+      ],
+      "hits": 2,
+      "editable_hits": 0,
+      "off_target": 0
+    },
+    "current": {
+      "tokens": 6029,
+      "selected": [
+        "src/click/_compat.py",
+        "src/click/shell_completion.py",
+        "tests/test_shell_completion.py"
+      ],
+      "hits": 2,
+      "editable_hits": 0,
+      "off_target": 0
+    }
+  },
+  {
+    "repo": "pallets/click",
+    "ref": "c12397bcc0",
+    "task": "Convert _build_opt_tables to static method.",
+    "targets": [
+      "src/click/core.py"
+    ],
+    "source_tokens": 238817,
+    "sources": 92,
+    "prior": {
+      "tokens": 5673,
+      "selected": [
+        "examples/validation/validation.py",
+        "src/click/core.py",
+        "src/click/types.py",
+        "tests/test_defaults.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 1
+    },
+    "current": {
+      "tokens": 5673,
+      "selected": [
+        "examples/validation/validation.py",
+        "src/click/core.py",
+        "src/click/types.py",
+        "tests/test_defaults.py"
+      ],
+      "hits": 1,
+      "editable_hits": 0,
+      "off_target": 1
+    }
+  }
+]

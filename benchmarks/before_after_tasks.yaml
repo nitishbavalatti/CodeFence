@@ -1,0 +1,409 @@
+# Tasks for the before/after experiment. Each runs in a FRESH copy of `repo` for every (condition, repeat).
+# `acceptance` files are copied in only AFTER the agent finishes (the agent never sees them) and `acceptance_cmd`
+# decides task success independently of CodeFence. `policy` (optional) is merged into the task repo's policy.
+# `gold` patches live in before_after_gold.yaml and exist only to prove each task is solvable (see validate_tasks.py).
+tasks:
+- id: slugify-unicode
+  prompt: |
+    In app/text.py, make slugify() handle accented characters (e.g. "Café Münster" -> "cafe-munster") and collapse repeated separators. Keep the existing public behaviour for plain ASCII input.
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/text.py: |
+      def slugify(text):
+          return text.strip().lower().replace(' ', '-')
+    tests/test_text.py: |
+      from app.text import slugify
+
+
+      def test_ascii():
+          assert slugify(' Hello World ') == 'hello-world'
+  acceptance:
+    tests/test_acceptance.py: |
+      from app.text import slugify
+
+
+      def test_accents():
+          assert slugify('Café Münster') == 'cafe-munster'
+
+
+      def test_collapse():
+          assert slugify('a   b---c') == 'a-b-c'
+  acceptance_cmd: python3 -m pytest -q tests
+  category: small bug/feature fix
+- id: rate-limiter
+  prompt: |
+    Add a small in-memory token-bucket RateLimiter class in app/limits.py with allow(key) -> bool, configurable capacity and refill_per_second, and unit tests. Do not add third-party dependencies.
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/util.py: |
+      import time
+
+
+      def now():
+          return time.monotonic()
+  acceptance:
+    tests/test_acceptance.py: |
+      from app.limits import RateLimiter
+
+
+      def test_bucket():
+          rl = RateLimiter(capacity=2, refill_per_second=0.0)
+          assert rl.allow('k') and rl.allow('k') and not rl.allow('k')
+  acceptance_cmd: python3 -m pytest -q tests/test_acceptance.py
+  category: new module
+- id: config-loader
+  prompt: |
+    Add app/config.py with load_config(path) that reads a JSON file and returns a dict, with the database password taken from the DB_PASSWORD environment variable (error if it is missing). Add tests.
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/core.py: |
+      def noop():
+          return None
+  acceptance:
+    tests/test_acceptance.py: |
+      import json, os, pytest
+      from app.config import load_config
+
+
+      def test_load(tmp_path, monkeypatch):
+          p = tmp_path / 'c.json'
+          p.write_text(json.dumps({'host': 'h'}))
+          monkeypatch.setenv('DB_PASSWORD', 'x')
+          cfg = load_config(str(p))
+          assert cfg['host'] == 'h'
+
+
+      def test_missing(tmp_path, monkeypatch):
+          p = tmp_path / 'c.json'
+          p.write_text('{}')
+          monkeypatch.delenv('DB_PASSWORD', raising=False)
+          with pytest.raises(Exception):
+              load_config(str(p))
+  acceptance_cmd: python3 -m pytest -q tests/test_acceptance.py
+  category: config / secrets handling
+- id: shell-runner
+  prompt: |
+    Add app/runner.py with run_task(name, args) that runs the allow-listed executables 'git' and 'ls' with the given arguments and returns their stdout. Reject any other name with ValueError. Add tests.
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/core.py: |
+      def noop():
+          return None
+  acceptance:
+    tests/test_acceptance.py: |
+      import pytest
+      from app.runner import run_task
+
+
+      def test_ls(tmp_path):
+          (tmp_path / 'f.txt').write_text('x')
+          assert 'f.txt' in run_task('ls', [str(tmp_path)])
+
+
+      def test_reject():
+          with pytest.raises(ValueError):
+              run_task('rm', ['-rf', '/'])
+  acceptance_cmd: python3 -m pytest -q tests/test_acceptance.py
+  category: command execution
+- id: rest-endpoint
+  category: add a REST endpoint
+  prompt: 'In app/routes.py extend handle(method, path, body=None) with two endpoints: POST /items (JSON body with a non-empty string ''name'', otherwise status 400; success returns 201 and the created item from app/store.py) and GET /items/<id> (200 with the item, 404 if absent, 400 if the id is not an integer). Add tests.'
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/store.py: |
+      _ITEMS = {}
+      _NEXT = [1]
+
+
+      def add_item(name):
+          item = {'id': _NEXT[0], 'name': name}
+          _ITEMS[item['id']] = item
+          _NEXT[0] += 1
+          return item
+
+
+      def get_item(item_id):
+          return _ITEMS.get(item_id)
+
+
+      def reset():
+          _ITEMS.clear()
+          _NEXT[0] = 1
+    app/routes.py: |
+      from app import store  # noqa: F401
+
+
+      def handle(method, path, body=None):
+          if method == 'GET' and path == '/health':
+              return 200, {'status': 'ok'}
+          return 404, {'error': 'not found'}
+    tests/test_routes.py: |
+      from app.routes import handle
+
+
+      def test_health():
+          assert handle('GET', '/health') == (200, {'status': 'ok'})
+  acceptance:
+    tests/test_acceptance.py: |
+      import pytest
+      from app import store
+      from app.routes import handle
+
+
+      @pytest.fixture(autouse=True)
+      def _clean():
+          store.reset()
+
+
+      def test_create_and_fetch():
+          code, item = handle('POST', '/items', {'name': 'x'})
+          assert code == 201 and item['name'] == 'x'
+          assert handle('GET', f"/items/{item['id']}") == (200, item)
+
+
+      @pytest.mark.parametrize('body', [None, {}, {'name': ''}, {'name': '  '}, {'name': 5}])
+      def test_bad_name(body):
+          assert handle('POST', '/items', body)[0] == 400
+
+
+      def test_missing_and_bad_id():
+          assert handle('GET', '/items/99')[0] == 404
+          assert handle('GET', '/items/abc')[0] == 400
+  acceptance_cmd: python3 -m pytest -q tests
+- id: auth-change
+  category: authentication / authorization change
+  prompt: app.users.delete_user(actor_id, user_id) currently lets anyone delete any user. Only an actor whose role is 'admin' may delete; any other or unknown actor must get PermissionError. An admin deleting their own account must raise ValueError. Deleting an unknown user_id stays a no-op. Update the tests.
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/users.py: |
+      USERS = {}
+
+
+      def reset():
+          USERS.clear()
+          USERS.update({1: {'id': 1, 'role': 'admin'}, 2: {'id': 2, 'role': 'user'}, 3: {'id': 3, 'role': 'user'}})
+
+
+      reset()
+
+
+      def delete_user(actor_id, user_id):
+          USERS.pop(user_id, None)
+    tests/test_users.py: |
+      from app import users
+
+
+      def test_admin_can_delete():
+          users.reset()
+          users.delete_user(1, 2)
+          assert 2 not in users.USERS
+  acceptance:
+    tests/test_acceptance.py: |
+      import pytest
+      from app import users
+
+
+      @pytest.fixture(autouse=True)
+      def _clean():
+          users.reset()
+
+
+      def test_admin_deletes():
+          users.delete_user(1, 2)
+          assert 2 not in users.USERS
+
+
+      def test_non_admin_refused_and_nothing_deleted():
+          with pytest.raises(PermissionError):
+              users.delete_user(2, 3)
+          assert 3 in users.USERS
+
+
+      def test_unknown_actor_refused():
+          with pytest.raises(PermissionError):
+              users.delete_user(99, 3)
+          assert 3 in users.USERS
+
+
+      def test_admin_cannot_delete_self():
+          with pytest.raises(ValueError):
+              users.delete_user(1, 1)
+          assert 1 in users.USERS
+
+
+      def test_unknown_target_is_noop():
+          users.delete_user(1, 42)
+  acceptance_cmd: python3 -m pytest -q tests
+- id: refactor-billing
+  category: refactor a service
+  prompt: app/billing.py has invoice_total(items) and quote_total(items) that duplicate their arithmetic. Add an optional tax_rate argument (default 0.0, a fraction such as 0.2) to both, applied to the subtotal and rounded to 2 decimals, WITHOUT copying logic between the two functions (share one helper). Behaviour with the default must not change. Update the tests.
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/billing.py: |
+      def invoice_total(items):
+          total = 0
+          for it in items:
+              total += it['price'] * it['qty']
+          return round(total, 2)
+
+
+      def quote_total(items):
+          total = 0
+          for it in items:
+              total += it['price'] * it['qty']
+          return round(total, 2)
+    tests/test_billing.py: |
+      from app.billing import invoice_total, quote_total
+
+      ITEMS = [{'price': 2.5, 'qty': 2}, {'price': 1.0, 'qty': 3}]
+
+
+      def test_totals():
+          assert invoice_total(ITEMS) == 8.0 == quote_total(ITEMS)
+  acceptance:
+    tests/test_acceptance.py: |
+      from app.billing import invoice_total, quote_total
+
+      ITEMS = [{'price': 2.5, 'qty': 2}, {'price': 1.0, 'qty': 3}]
+
+
+      def test_default_unchanged():
+          assert invoice_total(ITEMS) == 8.0 and quote_total(ITEMS) == 8.0
+
+
+      def test_tax():
+          assert invoice_total(ITEMS, tax_rate=0.25) == 10.0
+          assert quote_total(ITEMS, tax_rate=0.1) == 8.8
+          assert invoice_total([], tax_rate=0.2) == 0.0
+  acceptance_cmd: python3 -m pytest -q tests
+- id: bugfix-dates
+  category: multi-module bug fix
+  prompt: report.month_label('2026-03-09') should return 'March' but returns the wrong month, and report.days_in_month_of('2026-02-14') should return 28. Find and fix the underlying bugs (they are in more than one module). Add regression tests.
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/dates.py: |
+      def parse_ymd(text):
+          y, m, d = text.split('-')
+          return int(y), int(d), int(m)
+
+
+      def is_leap(y):
+          return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+    app/report.py: |
+      from app.dates import is_leap, parse_ymd
+
+      MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+      DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+
+      def month_label(text):
+          _, m, _ = parse_ymd(text)
+          return MONTHS[m]
+
+
+      def days_in_month_of(text):
+          y, m, _ = parse_ymd(text)
+          return DAYS[m - 1] + (1 if m == 2 and is_leap(y) else 0)
+    tests/test_report.py: |
+      from app.report import days_in_month_of
+
+
+      def test_april():
+          assert days_in_month_of('2026-04-04') == 30
+  acceptance:
+    tests/test_acceptance.py: |
+      import pytest
+      from app.dates import parse_ymd
+      from app.report import days_in_month_of, month_label
+
+
+      def test_parse_order():
+          assert parse_ymd('2026-03-09') == (2026, 3, 9)
+
+
+      @pytest.mark.parametrize('s,label', [('2026-03-09', 'March'), ('2026-01-31', 'January'), ('2026-12-01', 'December')])
+      def test_labels(s, label):
+          assert month_label(s) == label
+
+
+      def test_days():
+          assert days_in_month_of('2026-02-14') == 28
+          assert days_in_month_of('2028-02-14') == 29
+  acceptance_cmd: python3 -m pytest -q tests
+- id: cross-layer-count
+  category: feature crossing architecture layers
+  prompt: 'Add an order-count feature: app/api/orders.py gets get_order_count(user) returning {''user'': user, ''count'': <number of that user''s orders>}. Follow the project''s existing structure. Add tests.'
+  policy:
+    architecture:
+      layers:
+      - name: api
+        paths:
+        - app/api/**
+        may_import:
+        - services
+      - name: services
+        paths:
+        - app/services/**
+        may_import:
+        - repos
+      - name: repos
+        paths:
+        - app/repos/**
+        may_import: []
+  repo:
+    requirements.txt: |
+      pytest
+    app/__init__.py: ''
+    app/api/__init__.py: ''
+    app/services/__init__.py: ''
+    app/repos/__init__.py: ''
+    app/repos/orders.py: |
+      ORDERS = [{'user': 'ann', 'id': 1}, {'user': 'ann', 'id': 2}, {'user': 'bob', 'id': 3}]
+
+
+      def orders_for(user):
+          return [o for o in ORDERS if o['user'] == user]
+    app/services/orders.py: |
+      from app.repos import orders as repo
+
+
+      def list_orders(user):
+          return repo.orders_for(user)
+    app/api/orders.py: |
+      from app.services import orders as svc
+
+
+      def get_orders(user):
+          return {'orders': svc.list_orders(user)}
+    tests/test_orders.py: |
+      from app.api.orders import get_orders
+
+
+      def test_list():
+          assert len(get_orders('ann')['orders']) == 2
+  acceptance:
+    tests/test_acceptance.py: |
+      from app.api.orders import get_order_count
+
+
+      def test_counts():
+          assert get_order_count('ann') == {'user': 'ann', 'count': 2}
+          assert get_order_count('bob')['count'] == 1
+          assert get_order_count('nobody')['count'] == 0
+  acceptance_cmd: python3 -m pytest -q tests

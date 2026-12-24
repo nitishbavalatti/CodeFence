@@ -1,0 +1,83 @@
+# CodeFence pull-request check.
+#
+# BEFORE USING: set CODEFENCE_INSTALL_SPEC below. It is deliberately NOT `pip install codefence`:
+# that PyPI name is not owned by this project, so installing it would run someone else's code.
+# Point it at a source you control, ideally pinned, e.g.
+#     git+https://github.com/YOUR_ORG/codefence@<full-40-char-commit-sha>
+#
+# Strictness: by default `cf ci` fails the build on REJECT only. To also fail it on REVISE (including
+# CF013, "something could not be scanned"), set `ci.fail_on: revise` in the committed policy or add
+# `--fail-on revise` to the `cf ci` command below.
+#
+# Trust model: `cf ci` reads the policy and the accepted-risk exceptions from the BASE branch
+# (origin/<base>), so a pull request cannot weaken the rules it is judged by.
+name: CodeFence
+
+on:
+  pull_request:          # not pull_request_target: untrusted PR code never runs with a write token
+    branches: [main]
+
+permissions:
+  contents: read           # check out the code
+  pull-requests: write     # post the review comment (silently skipped on fork PRs, whose token is read-only)
+  security-events: write   # upload SARIF to GitHub code scanning
+
+concurrency:
+  group: codefence-${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  codefence-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Untrusted values (branch names are attacker-influenced) reach the shell ONLY through
+      # environment variables, never by interpolating ${{ ... }} into a script.
+      BASE_REF: ${{ github.base_ref }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      # >>> REQUIRED: where to install CodeFence from (see the note at the top of this file). <<<
+      CODEFENCE_INSTALL_SPEC: ""
+      # Optional LLM review. Secrets are not available to fork PRs; the reviewer then simply does not run.
+      # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0               # full history so CodeFence can diff against the base branch
+          persist-credentials: false   # the token is not left in .git/config for code under test to read
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install CodeFence
+        run: |
+          spec="${CODEFENCE_INSTALL_SPEC}"
+          trimmed="$(printf '%s' "$spec" | tr -d '[:space:]')"
+          if [ -z "$trimmed" ]; then
+            echo "::error::Set CODEFENCE_INSTALL_SPEC in .github/workflows/codefence.yml to the source CodeFence should be installed from, e.g. git+https://github.com/YOUR_ORG/codefence@<full-commit-sha>. It is intentionally not 'pip install codefence': that PyPI name is not owned by this project."
+            exit 1
+          fi
+          if printf '%s' "$trimmed" | grep -Eiq '^codefence(\[[^]]*\])?([<>=!~].*)?$'; then
+            echo "::error::CODEFENCE_INSTALL_SPEC must not be the bare PyPI name 'codefence' (it is not owned by this project, so installing it would run someone else's code). Use a pinned git URL, a wheel URL or a vendored path."
+            exit 1
+          fi
+          python -m pip install "$spec"
+
+      - name: Check that a CodeFence policy exists
+        run: |
+          if [ ! -f .codefence/policy.yaml ]; then
+            echo "::error::.codefence/policy.yaml is missing. Run 'cf init' locally and COMMIT .codefence/policy.yaml: CodeFence only trusts a committed policy, so a pull request cannot weaken the rules it is judged by."
+            exit 1
+          fi
+
+      - name: Run CodeFence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cf ci --base "origin/${BASE_REF}" --pr "${PR_NUMBER}" --sarif codefence.sarif
+
+      - name: Upload SARIF to code scanning
+        if: ${{ always() && hashFiles('codefence.sarif') != '' }}
+        continue-on-error: true        # e.g. fork PRs cannot write security events; must not mask the scan's verdict
+        uses: github/codeql-action/upload-sarif@4bfa242aa49c5f7c6770b98670d354a7dfac05f8  # v3.39.1
+        with:
+          sarif_file: codefence.sarif

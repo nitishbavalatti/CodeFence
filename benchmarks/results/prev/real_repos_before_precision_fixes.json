@@ -1,0 +1,4272 @@
+{
+  "pallets/click": {
+    "facts": {
+      "head": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "head_date": "2026-11-06T09:58:14-08:00",
+      "tracked_files": 179,
+      "python_files": 91,
+      "python_loc": 30506
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.43,
+        "rss_mb": 38.9,
+        "graph_files": 91,
+        "graph_cache_hits": 90,
+        "graph_cache_misses": 1
+      },
+      "warm": {
+        "seconds": 0.39,
+        "rss_mb": 38.9,
+        "graph_files": 91,
+        "graph_cache_hits": 91,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.41,
+        "graph_files": 91,
+        "graph_cache_hits": 90,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.1
+    },
+    "commits": [
+      {
+        "sha": "1103c5cac2",
+        "subject": "Move move test to prompt file.",
+        "py_files": [
+          "tests/test_utils.py",
+          "tests/test_utils_2/test_prompt.py"
+        ],
+        "added": 63,
+        "planner": {
+          "task": "Move move test to prompt file.",
+          "selected": [
+            "tests/test_utils_2/test_prompt.py",
+            "tests/test_commands.py",
+            "tests/test_context.py",
+            "tests/test_testing.py"
+          ],
+          "hit": [
+            "tests/test_utils_2/test_prompt.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 97.3,
+          "repo_files": 69
+        },
+        "decision": "REVISE",
+        "seconds": 0.41,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "tests/test_utils.py",
+            "message": "'test_unset_sentinel' in tests/test_utils.py:15 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 69
+      },
+      {
+        "sha": "394088a09a",
+        "subject": "Test frozen types; Documents type conversion",
+        "py_files": [
+          "tests/test_defaults.py",
+          "tests/test_options.py",
+          "tests/test_types.py"
+        ],
+        "added": 255,
+        "planner": {
+          "task": "Test frozen types; Documents type conversion",
+          "selected": [
+            "tests/test_types.py",
+            "src/click/types.py",
+            "tests/test_commands.py"
+          ],
+          "hit": [
+            "tests/test_types.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 97.5,
+          "repo_files": 80
+        },
+        "decision": "REVISE",
+        "seconds": 0.76,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "tests/test_defaults.py",
+            "message": "[bandit:B108] MEDIUM ./tests/test_defaults.py:291 \u2014 Probable insecure usage of temp file/directory."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_types.py",
+            "message": "[bandit:B404] LOW ./tests/test_types.py:5 \u2014 Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_types.py",
+            "message": "[bandit:B603] LOW ./tests/test_types.py:149 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_options.py",
+            "message": "'test_choice_usage_rendering' in tests/test_options.py:1889 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_options.py",
+            "message": "'test_flag_value_not_stringified_for_custom_types' in tests/test_options.py:2560 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_types.py",
+            "message": "'test_path_surrogates' in tests/test_types.py:212 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 80
+      },
+      {
+        "sha": "96e4c75990",
+        "subject": "Add explanation for the casting",
+        "py_files": [
+          "src/click/core.py"
+        ],
+        "added": 6,
+        "planner": {
+          "task": "Add explanation for the casting",
+          "selected": [
+            "tests/test_chain.py",
+            "tests/test_testing.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 98.0,
+          "repo_files": 62
+        },
+        "decision": "REVISE",
+        "seconds": 0.57,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1620 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1669 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1826 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1848 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:2505 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:3050 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'__init__' in src/click/core.py:273 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'shell_complete' in src/click/core.py:1229 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'main' in src/click/core.py:1296 has high cyclomatic complexity (18, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'__init__' in src/click/core.py:1514 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'invoke' in src/click/core.py:1797 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'type_cast_value' in src/click/core.py:2285 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'handle_parse_result' in src/click/core.py:2446 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'__init__' in src/click/core.py:2629 has high cyclomatic complexity (46, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'_parse_decls' in src/click/core.py:2821 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'get_help_record' in src/click/core.py:2915 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'get_help_extra' in src/click/core.py:2960 has high cyclomatic complexity (35, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'consume_value' in src/click/core.py:3161 has high cyclomatic complexity (21, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 62
+      },
+      {
+        "sha": "dbdae17087",
+        "subject": "Fix documentation",
+        "py_files": [
+          "src/click/_termui_impl.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "Fix documentation",
+          "selected": [
+            "tests/test_command_decorators.py",
+            "tests/test_utils.py",
+            "src/click/_compat.py",
+            "tests/test_options.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 97.1,
+          "repo_files": 63
+        },
+        "decision": "REVISE",
+        "seconds": 0.49,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B404] LOW ./src/click/_termui_impl.py:492 \u2014 Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B603] LOW ./src/click/_termui_impl.py:512 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B404] LOW ./src/click/_termui_impl.py:576 \u2014 Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B603] LOW ./src/click/_termui_impl.py:604 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B404] LOW ./src/click/_termui_impl.py:653 \u2014 Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B603] LOW ./src/click/_termui_impl.py:666 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B404] LOW ./src/click/_termui_impl.py:737 \u2014 Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B603] LOW ./src/click/_termui_impl.py:756 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B603] LOW ./src/click/_termui_impl.py:764 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B606] LOW ./src/click/_termui_impl.py:769 \u2014 Starting a process without a shell."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B603] LOW ./src/click/_termui_impl.py:783 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B603] LOW ./src/click/_termui_impl.py:793 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/_termui_impl.py",
+            "message": "[bandit:B607] LOW ./src/click/_termui_impl.py:793 \u2014 Starting a process with a partial executable path"
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/_termui_impl.py",
+            "message": "'render_progress' in src/click/_termui_impl.py:255 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/_termui_impl.py",
+            "message": "'_pipepager' in src/click/_termui_impl.py:455 has high cyclomatic complexity (19, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/_termui_impl.py",
+            "message": "'edit' in src/click/_termui_impl.py:688 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/_termui_impl.py",
+            "message": "'open_url' in src/click/_termui_impl.py:736 has high cyclomatic complexity (25, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 63
+      },
+      {
+        "sha": "0585f456ba",
+        "subject": "`click.prompt` typing clarifications / improvements",
+        "py_files": [
+          "src/click/termui.py",
+          "src/click/types.py",
+          "tests/test_imports.py"
+        ],
+        "added": 105,
+        "planner": {
+          "task": "`click.prompt` typing clarifications / improvements",
+          "selected": [
+            "src/click/termui.py",
+            "tests/typing/typing_aliased_group.py",
+            "src/click/core.py",
+            "tests/test_utils/test_prompt.py",
+            "src/click/exceptions.py"
+          ],
+          "hit": [
+            "src/click/termui.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.2,
+          "empty": false,
+          "reduction_pct": 97.4,
+          "repo_files": 77
+        },
+        "decision": "REVISE",
+        "seconds": 0.65,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "tests/test_imports.py",
+            "message": "[bandit:B404] LOW ./tests/test_imports.py:2 \u2014 Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_imports.py",
+            "message": "[bandit:B603] LOW ./tests/test_imports.py:72 \u2014 subprocess call - check for execution of untrusted input."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/termui.py",
+            "message": "'prompt' in src/click/termui.py:151 has high cyclomatic complexity (23, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/termui.py",
+            "message": "'confirm' in src/click/termui.py:281 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/termui.py",
+            "message": "'_interpret_color' in src/click/termui.py:608 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/termui.py",
+            "message": "'style' in src/click/termui.py:633 has high cyclomatic complexity (21, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/types.py",
+            "message": "'convert' in src/click/types.py:636 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/types.py",
+            "message": "'convert' in src/click/types.py:1127 has high cyclomatic complexity (19, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/types.py",
+            "message": "'convert_type' in src/click/types.py:1322 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 77
+      },
+      {
+        "sha": "f8c5a8efc1",
+        "subject": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+        "py_files": [
+          "src/click/testing.py",
+          "tests/test_testing.py"
+        ],
+        "added": 114,
+        "planner": {
+          "task": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+          "selected": [
+            "src/click/testing.py",
+            "tests/test_basic.py",
+            "tests/conftest.py",
+            "tests/test_arguments.py"
+          ],
+          "hit": [
+            "src/click/testing.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 97.6,
+          "repo_files": 91
+        },
+        "decision": "REVISE",
+        "seconds": 0.55,
+        "findings": [
+          {
+            "rule": "CF006",
+            "file": null,
+            "message": "New third-party dependency 'shout' introduced in (modified file diff)."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B101] LOW ./src/click/testing.py:130 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B110] LOW ./src/click/testing.py:601 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B110] LOW ./src/click/testing.py:611 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/testing.py",
+            "message": "'isolation' in src/click/testing.py:429 has high cyclomatic complexity (22, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/testing.py",
+            "message": "'invoke' in src/click/testing.py:626 has high cyclomatic complexity (23, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_testing.py",
+            "message": "'test_exit_code_and_output_from_sys_exit' in tests/test_testing.py:315 has high cyclomatic complexity (15, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_testing.py",
+            "message": "'test_tempdir_isolation_is_thread_safe' in tests/test_testing.py:525 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 91
+      },
+      {
+        "sha": "fbdd434028",
+        "subject": "Deprecate `isolated_filesystem` and document its limits",
+        "py_files": [
+          "src/click/testing.py",
+          "tests/test_arguments.py",
+          "tests/test_basic.py",
+          "tests/test_shell_completion.py",
+          "tests/test_testing.py",
+          "tests/test_utils/test_open_file.py"
+        ],
+        "added": 292,
+        "planner": {
+          "task": "Deprecate `isolated_filesystem` and document its limits",
+          "selected": [
+            "tests/test_deprecations.py",
+            "tests/test_commands.py",
+            "tests/typing/typing_progressbar.py",
+            "src/click/testing.py",
+            "tests/test_arguments.py"
+          ],
+          "hit": [
+            "src/click/testing.py",
+            "tests/test_arguments.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.4,
+          "empty": false,
+          "reduction_pct": 97.4,
+          "repo_files": 77
+        },
+        "decision": "REVISE",
+        "seconds": 0.88,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B101] LOW ./src/click/testing.py:106 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B110] LOW ./src/click/testing.py:571 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B110] LOW ./src/click/testing.py:581 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/testing.py",
+            "message": "'isolation' in src/click/testing.py:399 has high cyclomatic complexity (22, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/testing.py",
+            "message": "'invoke' in src/click/testing.py:596 has high cyclomatic complexity (23, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_basic_group' in tests/test_basic.py:141 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_path_option' in tests/test_basic.py:479 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_testing.py",
+            "message": "'test_exit_code_and_output_from_sys_exit' in tests/test_testing.py:271 has high cyclomatic complexity (15, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_testing.py",
+            "message": "'test_tempdir_isolation_is_thread_safe' in tests/test_testing.py:488 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 77
+      },
+      {
+        "sha": "d5da63588c",
+        "subject": "Add type annotations for instance attributes in `click.core`",
+        "py_files": [
+          "src/click/core.py"
+        ],
+        "added": 124,
+        "planner": {
+          "task": "Add type annotations for instance attributes in `click.core`",
+          "selected": [
+            "src/click/core.py",
+            "src/click/types.py",
+            "src/click/exceptions.py"
+          ],
+          "hit": [
+            "src/click/core.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 97.2,
+          "repo_files": 63
+        },
+        "decision": "REVISE",
+        "seconds": 0.62,
+        "findings": [
+          {
+            "rule": "CF006",
+            "file": null,
+            "message": "New third-party dependency 'typing_extensions' introduced in (modified file diff)."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:795 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1751 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1800 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1957 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:1979 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/core.py",
+            "message": "[bandit:B101] LOW ./src/click/core.py:3333 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'__init__' in src/click/core.py:336 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'shell_complete' in src/click/core.py:1354 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'main' in src/click/core.py:1421 has high cyclomatic complexity (18, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'__init__' in src/click/core.py:1645 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'invoke' in src/click/core.py:1928 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'consume_value' in src/click/core.py:2406 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'type_cast_value' in src/click/core.py:2454 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'process_value' in src/click/core.py:2528 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'handle_parse_result' in src/click/core.py:2655 has high cyclomatic complexity (19, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'__init__' in src/click/core.py:2875 has high cyclomatic complexity (47, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'_parse_decls' in src/click/core.py:3098 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'get_help_record' in src/click/core.py:3198 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'get_help_extra' in src/click/core.py:3243 has high cyclomatic complexity (36, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/core.py",
+            "message": "'consume_value' in src/click/core.py:3443 has high cyclomatic complexity (22, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 63
+      },
+      {
+        "sha": "e37cad2a8b",
+        "subject": "BUG/TST: fix a race in `click.testing.StreamMixer`'s finalization, seen in a multi-threaded context",
+        "py_files": [
+          "src/click/testing.py"
+        ],
+        "added": 12,
+        "planner": {
+          "task": "BUG/TST: fix a race in `click.testing.StreamMixer`'s finalization, seen in a multi-threaded context",
+          "selected": [
+            "src/click/testing.py",
+            "tests/test_context.py",
+            "src/click/core.py"
+          ],
+          "hit": [
+            "src/click/testing.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.1,
+          "repo_files": 61
+        },
+        "decision": "REVISE",
+        "seconds": 0.4,
+        "findings": [
+          {
+            "rule": "CF003",
+            "file": null,
+            "message": "Route/endpoint file changed but no test file was added or modified in this diff."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B110] LOW ./src/click/testing.py:411 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/click/testing.py",
+            "message": "[bandit:B110] LOW ./src/click/testing.py:421 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/testing.py",
+            "message": "'isolation' in src/click/testing.py:288 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/testing.py",
+            "message": "'invoke' in src/click/testing.py:435 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 61
+      },
+      {
+        "sha": "9a2d169fcf",
+        "subject": "fix generic typed dict `TypeError` on Python 3.10",
+        "py_files": [
+          "src/click/types.py"
+        ],
+        "added": 40,
+        "planner": {
+          "task": "fix generic typed dict `TypeError` on Python 3.10",
+          "selected": [
+            "src/click/types.py",
+            "src/click/core.py",
+            "tests/test_testing.py"
+          ],
+          "hit": [
+            "src/click/types.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 97.2,
+          "repo_files": 63
+        },
+        "decision": "REVISE",
+        "seconds": 0.49,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "src/click/types.py",
+            "message": "'convert' in src/click/types.py:608 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/types.py",
+            "message": "'convert' in src/click/types.py:1099 has high cyclomatic complexity (18, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/click/types.py",
+            "message": "'convert_type' in src/click/types.py:1293 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 63
+      }
+    ]
+  },
+  "psf/requests": {
+    "facts": {
+      "head": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "head_date": "2026-10-26T11:14:41-06:00",
+      "tracked_files": 130,
+      "python_files": 37,
+      "python_loc": 12032
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.41,
+        "rss_mb": 37.1,
+        "graph_files": 37,
+        "graph_cache_hits": 36,
+        "graph_cache_misses": 1
+      },
+      "warm": {
+        "seconds": 0.35,
+        "rss_mb": 37.0,
+        "graph_files": 37,
+        "graph_cache_hits": 37,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.36,
+        "graph_files": 37,
+        "graph_cache_hits": 36,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.17
+    },
+    "commits": [
+      {
+        "sha": "e90852d20c",
+        "subject": "Make json doc strings consistent (#6368)",
+        "py_files": [
+          "requests/api.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "Make json doc strings consistent",
+          "selected": [
+            "requests/models.py",
+            "requests/status_codes.py",
+            "requests/utils.py",
+            "requests/exceptions.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 93.3,
+          "repo_files": 35
+        },
+        "decision": "REVISE",
+        "seconds": 0.36,
+        "findings": [
+          {
+            "rule": "CF009",
+            "file": "requests/api.py",
+            "message": "'delete' in requests/api.py:148 looks like a sensitive/destructive operation with no recognizable authorization check."
+          }
+        ],
+        "graph_files": 35
+      },
+      {
+        "sha": "24630743ce",
+        "subject": "Avoid zip extract racing condition by using read+write instead extract (#5707)",
+        "py_files": [
+          "requests/utils.py"
+        ],
+        "added": 18,
+        "planner": {
+          "task": "Avoid zip extract racing condition by using read+write instead extract",
+          "selected": [
+            "tests/test_requests.py",
+            "requests/utils.py",
+            "requests/cookies.py"
+          ],
+          "hit": [
+            "requests/utils.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 93.0,
+          "repo_files": 35
+        },
+        "decision": "REVISE",
+        "seconds": 0.4,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'proxy_bypass_registry' in requests/utils.py:48 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'super_len' in requests/utils.py:108 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'get_netrc_auth' in requests/utils.py:169 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'should_bypass_proxies' in requests/utils.py:724 has high cyclomatic complexity (19, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'guess_json_utf' in requests/utils.py:887 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 35
+      },
+      {
+        "sha": "92075b330a",
+        "subject": "Add deprecation warning",
+        "py_files": [
+          "src/requests/adapters.py"
+        ],
+        "added": 10,
+        "planner": {
+          "task": "Add deprecation warning",
+          "selected": [
+            "src/requests/exceptions.py",
+            "tests/test_requests.py",
+            "src/requests/__init__.py",
+            "src/requests/adapters.py",
+            "src/requests/compat.py",
+            "src/requests/models.py",
+            "src/requests/sessions.py",
+            "src/requests/utils.py"
+          ],
+          "hit": [
+            "src/requests/adapters.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 36
+        },
+        "decision": "REVISE",
+        "seconds": 0.39,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "src/requests/adapters.py",
+            "message": "'cert_verify' in src/requests/adapters.py:286 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/adapters.py",
+            "message": "'send' in src/requests/adapters.py:535 has high cyclomatic complexity (22, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 36
+      },
+      {
+        "sha": "5d31ddbf7b",
+        "subject": "Update src/requests/models.py",
+        "py_files": [
+          "src/requests/models.py"
+        ],
+        "added": 1,
+        "planner": {
+          "task": "Update src/requests/models.py",
+          "selected": [
+            "src/requests/models.py",
+            "src/requests/cookies.py",
+            "src/requests/api.py",
+            "src/requests/sessions.py"
+          ],
+          "hit": [
+            "src/requests/models.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 93.6,
+          "repo_files": 36
+        },
+        "decision": "REVISE",
+        "seconds": 0.45,
+        "findings": [
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'_encode_params' in src/requests/models.py:107 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'_encode_files' in src/requests/models.py:137 has high cyclomatic complexity (21, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'prepare_url' in src/requests/models.py:409 has high cyclomatic complexity (19, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'prepare_body' in src/requests/models.py:494 has high cyclomatic complexity (20, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'iter_content' in src/requests/models.py:799 has high cyclomatic complexity (15, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 36
+      },
+      {
+        "sha": "5f3ff9b9e4",
+        "subject": "Fix typos discovered by codespell (#7371)",
+        "py_files": [
+          "tests/test_requests.py"
+        ],
+        "added": 1,
+        "planner": {
+          "task": "Fix typos discovered by codespell",
+          "selected": [
+            "tests/test_requests.py"
+          ],
+          "hit": [
+            "tests/test_requests.py"
+          ],
+          "recall": 1.0,
+          "precision": 1.0,
+          "empty": false,
+          "reduction_pct": 97.9,
+          "repo_files": 36
+        },
+        "decision": "REJECT",
+        "seconds": 0.76,
+        "findings": [
+          {
+            "rule": "CF001",
+            "file": "tests/test_requests.py",
+            "message": "Possible secret (url_with_password) in tests/test_requests.py:674 \u2014             \"http\": \"[REDACTED-BY-CODEFENCE]\","
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_requests.py",
+            "message": "Possible secret (url_with_password) in tests/test_requests.py:675 \u2014             \"https\": \"[REDACTED-BY-CODEFENCE]\","
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_requests.py",
+            "message": "Possible secret (url_with_password) in tests/test_requests.py:2181 \u2014         headers = adapter.proxy_headers(\"[REDACTED-BY-CODEFENCE]\")"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B403] LOW ./tests/test_requests.py:8 \u2014 Consider possible security implications associated with pickle module."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:113 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:215 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:221 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:229 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:241 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:253 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:278 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:285 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:293 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:300 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:307 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:314 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:362 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:371 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:379 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:483 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:490 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:492 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:528 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:532 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:536 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:543 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:546 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:600 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:606 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:609 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:612 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:615 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:698 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:702 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:742 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:753 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:756 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:769 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:772 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:788 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:791 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:799 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:802 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:815 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:820 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:822 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:826 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:829 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:833 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:837 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:872 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:878 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:884 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:886 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:890 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:893 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:897 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:921 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:928 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:931 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:935 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:939 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:943 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:957 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:960 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:967 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:972 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:981 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:988 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1027 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1048 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1066 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1069 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1082 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1101 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1160 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1418 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1521 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1524 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1528 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1536 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1552 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1567 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1597 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1617 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1771 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1788 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1814 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1833 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1847 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1850 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1855 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1898 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1908 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2113 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2121 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2137 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2145 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2162 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2190 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2780 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2855 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2858 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2866 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2872 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2873 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2874 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2875 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2876 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2877 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:3051 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_requests.py",
+            "message": "'test_custom_redirect_mixin' in tests/test_requests.py:2245 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 36
+      },
+      {
+        "sha": "6f66281a1d",
+        "subject": "Add hasattr checks for remaining protocol isinstance checks (#7505)",
+        "py_files": [
+          "src/requests/_types.py",
+          "src/requests/models.py",
+          "tests/test_requests.py"
+        ],
+        "added": 24,
+        "planner": {
+          "task": "Add hasattr checks for remaining protocol isinstance checks",
+          "selected": [
+            "tests/test_structures.py",
+            "src/requests/help.py",
+            "tests/test_help.py",
+            "src/requests/__version__.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 98.3,
+          "repo_files": 37
+        },
+        "decision": "REJECT",
+        "seconds": 0.83,
+        "findings": [
+          {
+            "rule": "CF001",
+            "file": "tests/test_requests.py",
+            "message": "Possible secret (url_with_password) in tests/test_requests.py:674 \u2014             \"http\": \"[REDACTED-BY-CODEFENCE]\","
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_requests.py",
+            "message": "Possible secret (url_with_password) in tests/test_requests.py:675 \u2014             \"https\": \"[REDACTED-BY-CODEFENCE]\","
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_requests.py",
+            "message": "Possible secret (url_with_password) in tests/test_requests.py:2222 \u2014         headers = adapter.proxy_headers(\"[REDACTED-BY-CODEFENCE]\")"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B403] LOW ./tests/test_requests.py:8 \u2014 Consider possible security implications associated with pickle module."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:113 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:215 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:221 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:229 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:241 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:253 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:278 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:285 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:293 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:300 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:307 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:314 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:362 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:371 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:379 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:483 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:490 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:492 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:528 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:532 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:536 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:543 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:546 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:600 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:606 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:609 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:612 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:615 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:698 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:702 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:742 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:753 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:756 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:769 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:772 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:788 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:791 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:799 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:802 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:815 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:820 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:822 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:826 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:829 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:833 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:837 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:872 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:878 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:884 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:886 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:890 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:893 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:897 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:921 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:928 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:931 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:935 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:939 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:943 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:957 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:960 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:967 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:972 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:981 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:988 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1027 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1048 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1066 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1069 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1082 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1094 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1112 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1127 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1186 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1444 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1547 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1550 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1554 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1562 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1578 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1593 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:1623 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1643 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1797 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1814 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1840 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1859 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1873 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1876 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1881 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1924 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:1934 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2112 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2154 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2162 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2178 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2186 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2203 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2231 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2822 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2897 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2900 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2908 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2914 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2915 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2916 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2917 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2918 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B113] MEDIUM ./tests/test_requests.py:2919 \u2014 Call to requests without timeout"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_requests.py",
+            "message": "[bandit:B301] MEDIUM ./tests/test_requests.py:3093 \u2014 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'_encode_params' in src/requests/models.py:151 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'_encode_files' in src/requests/models.py:183 has high cyclomatic complexity (21, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'prepare_url' in src/requests/models.py:483 has high cyclomatic complexity (20, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'prepare_body' in src/requests/models.py:576 has high cyclomatic complexity (22, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/requests/models.py",
+            "message": "'iter_content' in src/requests/models.py:914 has high cyclomatic complexity (15, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_requests.py",
+            "message": "'test_custom_redirect_mixin' in tests/test_requests.py:2286 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 37
+      },
+      {
+        "sha": "ef59aa0227",
+        "subject": "Move from urlparse to parse_url for prepending schemes",
+        "py_files": [
+          "requests/utils.py",
+          "tests/test_utils.py"
+        ],
+        "added": 16,
+        "planner": {
+          "task": "Move from urlparse to parse_url for prepending schemes",
+          "selected": [
+            "requests/models.py",
+            "requests/utils.py",
+            "tests/compat.py",
+            "requests/adapters.py"
+          ],
+          "hit": [
+            "requests/utils.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 93.2,
+          "repo_files": 35
+        },
+        "decision": "REJECT",
+        "seconds": 0.54,
+        "findings": [
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:376 \u2014             '[REDACTED-BY-CODEFENCE]/path?query=yes',"
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:380 \u2014             '[REDACTED-BY-CODEFENCE]/path?query=yes',"
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:388 \u2014             '[REDACTED-BY-CODEFENCE]/path?query=yes',"
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:392 \u2014             '[REDACTED-BY-CODEFENCE]/path?query=yes',"
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:659 \u2014             ('[REDACTED-BY-CODEFENCE]', '172.16.1.1'),"
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:660 \u2014             ('[REDACTED-BY-CODEFENCE]', '172.16.1.1'),"
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:663 \u2014             ('[REDACTED-BY-CODEFENCE]', 'hostname'),"
+          },
+          {
+            "rule": "CF001",
+            "file": "tests/test_utils.py",
+            "message": "Possible secret (url_with_password) in tests/test_utils.py:664 \u2014             ('[REDACTED-BY-CODEFENCE]', 'hostname'),"
+          },
+          {
+            "rule": "CF006",
+            "file": null,
+            "message": "New third-party dependency 'urllib3' introduced in (modified file diff)."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_utils.py",
+            "message": "[bandit:B105] LOW ./tests/test_utils.py:363 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'proxy_bypass_registry' in requests/utils.py:55 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'super_len' in requests/utils.py:115 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'get_netrc_auth' in requests/utils.py:179 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'should_bypass_proxies' in requests/utils.py:738 has high cyclomatic complexity (19, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "requests/utils.py",
+            "message": "'guess_json_utf' in requests/utils.py:929 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 35
+      },
+      {
+        "sha": "5e7cb71cd7",
+        "subject": "Bump version to dev for test publish",
+        "py_files": [
+          "src/requests/__version__.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "Bump version to dev for test publish",
+          "selected": [
+            "tests/test_requests.py",
+            "tests/test_structures.py",
+            "tests/test_utils.py",
+            "tests/test_hooks.py",
+            "tests/test_testserver.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 93.6,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.38,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "0c2bbe7398",
+        "subject": "Drop support for Python 3.9 (#7196)",
+        "py_files": [
+          "setup.py"
+        ],
+        "added": 11,
+        "planner": {
+          "task": "Drop support for Python 3.9",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 36
+        },
+        "decision": "APPROVE",
+        "seconds": 0.39,
+        "findings": [],
+        "graph_files": 36
+      },
+      {
+        "sha": "53a0562331",
+        "subject": "change to SPDX conform license string",
+        "py_files": [
+          "requests/__version__.py"
+        ],
+        "added": 1,
+        "planner": {
+          "task": "change to SPDX conform license string",
+          "selected": [
+            "tests/test_utils.py",
+            "requests/_internal_utils.py",
+            "tests/test_requests.py",
+            "requests/auth.py",
+            "requests/compat.py",
+            "requests/cookies.py",
+            "requests/models.py",
+            "requests/sessions.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 94.5,
+          "repo_files": 35
+        },
+        "decision": "APPROVE",
+        "seconds": 0.38,
+        "findings": [],
+        "graph_files": 35
+      }
+    ]
+  },
+  "pallets/flask": {
+    "facts": {
+      "head": "49943b5a94413a530761350f04e896f76e8d620e",
+      "head_date": "2026-10-30T08:05:20-07:00",
+      "tracked_files": 236,
+      "python_files": 83,
+      "python_loc": 18392
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.39,
+        "rss_mb": 37.8,
+        "graph_files": 83,
+        "graph_cache_hits": 82,
+        "graph_cache_misses": 1
+      },
+      "warm": {
+        "seconds": 0.37,
+        "rss_mb": 37.8,
+        "graph_files": 83,
+        "graph_cache_hits": 83,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.39,
+        "graph_files": 83,
+        "graph_cache_hits": 82,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.05
+    },
+    "commits": [
+      {
+        "sha": "a31e6b7346",
+        "subject": "remove werkzeug host tests",
+        "py_files": [
+          "tests/test_reqctx.py"
+        ],
+        "added": 0,
+        "planner": {
+          "task": "remove werkzeug host tests",
+          "selected": [
+            "tests/test_basic.py",
+            "tests/test_cli.py",
+            "tests/test_config.py",
+            "tests/test_regression.py",
+            "tests/test_request.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "REVISE",
+        "seconds": 0.39,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "tests/test_reqctx.py",
+            "message": "[bandit:B110] LOW ./tests/test_reqctx.py:39 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_reqctx.py",
+            "message": "[bandit:B110] LOW ./tests/test_reqctx.py:58 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_reqctx.py",
+            "message": "[bandit:B105] LOW ./tests/test_reqctx.py:243 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_reqctx.py",
+            "message": "'test_greenlet_context_copying' in tests/test_reqctx.py:150 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 83
+      },
+      {
+        "sha": "7b0088693e",
+        "subject": "fix typing",
+        "py_files": [
+          "src/flask/app.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "fix typing",
+          "selected": [
+            "tests/test_json.py",
+            "examples/javascript/tests/conftest.py",
+            "src/flask/config.py",
+            "tests/test_reqctx.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 83
+        },
+        "decision": "REVISE",
+        "seconds": 0.48,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B105] LOW ./src/flask/app.py:210 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B105] LOW ./src/flask/app.py:211 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B101] LOW ./src/flask/app.py:351 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF009",
+            "file": "src/flask/app.py",
+            "message": "'remove_ctx' in src/flask/app.py:84 looks like a sensitive/destructive operation with no recognizable authorization check."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'run' in src/flask/app.py:631 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'url_for' in src/flask/app.py:1101 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'make_response' in src/flask/app.py:1223 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 83
+      },
+      {
+        "sha": "daf1510a4b",
+        "subject": "use template_filter without parens",
+        "py_files": [
+          "src/flask/sansio/app.py",
+          "src/flask/sansio/blueprints.py",
+          "tests/test_blueprints.py",
+          "tests/test_templating.py"
+        ],
+        "added": 272,
+        "planner": {
+          "task": "use template_filter without parens",
+          "selected": [
+            "src/flask/templating.py",
+            "tests/test_templating.py",
+            "tests/test_basic.py",
+            "src/flask/sansio/app.py",
+            "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
+            "src/flask/__init__.py",
+            "src/flask/globals.py",
+            "src/flask/signals.py"
+          ],
+          "hit": [
+            "src/flask/sansio/app.py",
+            "tests/test_templating.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "REJECT",
+        "seconds": 0.61,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "tests/test_templating.py",
+            "message": "[bandit:B704] MEDIUM ./tests/test_templating.py:77 \u2014 Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_templating.py",
+            "message": "[bandit:B704] MEDIUM ./tests/test_templating.py:97 \u2014 Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_templating.py",
+            "message": "[bandit:B201] HIGH ./tests/test_templating.py:484 \u2014 A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/sansio/app.py",
+            "message": "'add_url_rule' in src/flask/sansio/app.py:605 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/sansio/blueprints.py",
+            "message": "'register' in src/flask/sansio/blueprints.py:273 has high cyclomatic complexity (23, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_blueprints.py",
+            "message": "'test_templates_and_static' in tests/test_blueprints.py:176 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_blueprints.py",
+            "message": "'test_template_filter' in tests/test_blueprints.py:362 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_blueprints.py",
+            "message": "'test_template_test' in tests/test_blueprints.py:522 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_blueprints.py",
+            "message": "'test_template_global' in tests/test_blueprints.py:723 has high cyclomatic complexity (19, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_templating.py",
+            "message": "'test_template_filter' in tests/test_templating.py:123 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_templating.py",
+            "message": "'test_template_test' in tests/test_templating.py:241 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_templating.py",
+            "message": "'test_add_template_global' in tests/test_templating.py:359 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_templating.py",
+            "message": "'test_templates_auto_reload' in tests/test_templating.py:443 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_templating.py",
+            "message": "'test_template_loader_debugging' in tests/test_templating.py:488 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 83
+      },
+      {
+        "sha": "53b8f08218",
+        "subject": "push preserved contexts in correct order",
+        "py_files": [
+          "src/flask/testing.py",
+          "tests/test_testing.py"
+        ],
+        "added": 15,
+        "planner": {
+          "task": "push preserved contexts in correct order",
+          "selected": [
+            "src/flask/ctx.py",
+            "examples/tutorial/tests/test_db.py",
+            "tests/test_cli.py",
+            "tests/test_json_tag.py",
+            "tests/test_signals.py",
+            "src/flask/app.py",
+            "src/flask/__init__.py",
+            "src/flask/globals.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "REVISE",
+        "seconds": 0.46,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/flask/testing.py",
+            "message": "[bandit:B101] LOW ./src/flask/testing.py:59 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/testing.py",
+            "message": "'__init__' in src/flask/testing.py:49 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 83
+      },
+      {
+        "sha": "bfc8f98387",
+        "subject": "add `versionchanged` for ctx signature change",
+        "py_files": [
+          "src/flask/app.py"
+        ],
+        "added": 67,
+        "planner": {
+          "task": "add `versionchanged` for ctx signature change",
+          "selected": [
+            "src/flask/ctx.py",
+            "src/flask/app.py",
+            "tests/conftest.py",
+            "tests/test_blueprints.py"
+          ],
+          "hit": [
+            "src/flask/app.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 83
+        },
+        "decision": "REVISE",
+        "seconds": 0.47,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B105] LOW ./src/flask/app.py:209 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B105] LOW ./src/flask/app.py:210 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B101] LOW ./src/flask/app.py:350 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF009",
+            "file": "src/flask/app.py",
+            "message": "'remove_ctx' in src/flask/app.py:84 looks like a sensitive/destructive operation with no recognizable authorization check."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'run' in src/flask/app.py:641 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'url_for' in src/flask/app.py:1145 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'make_response' in src/flask/app.py:1267 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 83
+      },
+      {
+        "sha": "f49dbfd3e4",
+        "subject": "use generic bases for session",
+        "py_files": [
+          "src/flask/sessions.py"
+        ],
+        "added": 7,
+        "planner": {
+          "task": "use generic bases for session",
+          "selected": [
+            "src/flask/sessions.py",
+            "tests/test_session_interface.py",
+            "tests/test_config.py",
+            "tests/test_basic.py"
+          ],
+          "hit": [
+            "src/flask/sessions.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "REJECT",
+        "seconds": 0.44,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/flask/sessions.py",
+            "message": "[bandit:B324] HIGH ./src/flask/sessions.py:295 \u2014 Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+          }
+        ],
+        "graph_files": 83
+      },
+      {
+        "sha": "5e621a2801",
+        "subject": "update domain matching tests for Werkzeug 3.2",
+        "py_files": [
+          "tests/test_basic.py"
+        ],
+        "added": 69,
+        "planner": {
+          "task": "update domain matching tests for Werkzeug 3.2",
+          "selected": [
+            "tests/test_basic.py",
+            "tests/test_cli.py",
+            "tests/test_config.py",
+            "tests/test_regression.py",
+            "examples/tutorial/flaskr/blog.py",
+            "examples/tutorial/flaskr/__init__.py"
+          ],
+          "hit": [
+            "tests/test_basic.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.167,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 83
+        },
+        "decision": "REJECT",
+        "seconds": 0.64,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "tests/test_basic.py",
+            "message": "[bandit:B105] LOW ./tests/test_basic.py:392 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_basic.py",
+            "message": "[bandit:B110] LOW ./tests/test_basic.py:804 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_basic.py",
+            "message": "[bandit:B110] LOW ./tests/test_basic.py:816 \u2014 Try, Except, Pass detected."
+          },
+          {
+            "rule": "CF008",
+            "file": "tests/test_basic.py",
+            "message": "[bandit:B201] HIGH ./tests/test_basic.py:1878 \u2014 A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_provide_automatic_options_kwarg' in tests/test_basic.py:92 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_url_mapping' in tests/test_basic.py:157 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_session' in tests/test_basic.py:234 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_session_using_session_settings' in tests/test_basic.py:291 has high cyclomatic complexity (15, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_session_special_types' in tests/test_basic.py:448 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_response_types' in tests/test_basic.py:1122 has high cyclomatic complexity (27, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_make_response' in tests/test_basic.py:1265 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_basic.py",
+            "message": "'test_server_name_subdomain' in tests/test_basic.py:1541 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 83
+      },
+      {
+        "sha": "a748770199",
+        "subject": "clarify `View.as_view` docstring",
+        "py_files": [
+          "src/flask/views.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "clarify `View.as_view` docstring",
+          "selected": [
+            "src/flask/views.py",
+            "tests/test_views.py",
+            "tests/test_basic.py",
+            "tests/test_blueprints.py"
+          ],
+          "hit": [
+            "src/flask/views.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 79
+        },
+        "decision": "REVISE",
+        "seconds": 0.39,
+        "findings": [
+          {
+            "rule": "CF003",
+            "file": null,
+            "message": "Route/endpoint file changed but no test file was added or modified in this diff."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/flask/views.py",
+            "message": "[bandit:B101] LOW ./src/flask/views.py:187 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          }
+        ],
+        "graph_files": 79
+      },
+      {
+        "sha": "2e8fe7b2f2",
+        "subject": "drop support for python 3.7",
+        "py_files": [
+          "src/flask/app.py",
+          "src/flask/helpers.py",
+          "src/flask/sessions.py",
+          "tests/typing/typing_route.py"
+        ],
+        "added": 19,
+        "planner": {
+          "task": "drop support for python 3.7",
+          "selected": [
+            "src/flask/json/tag.py",
+            "tests/test_converters.py",
+            "tests/test_json_tag.py",
+            "src/flask/json/__init__.py",
+            "src/flask/sessions.py"
+          ],
+          "hit": [
+            "src/flask/sessions.py"
+          ],
+          "recall": 0.25,
+          "precision": 0.2,
+          "empty": false,
+          "reduction_pct": 97.8,
+          "repo_files": 80
+        },
+        "decision": "REVISE",
+        "seconds": 0.55,
+        "findings": [
+          {
+            "rule": "CF003",
+            "file": null,
+            "message": "Route/endpoint file changed but no test file was added or modified in this diff."
+          },
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B105] LOW ./src/flask/app.py:299 \u2014 Possible hardcoded password: [REDACTED-BY-CODEFENCE]"
+          },
+          {
+            "rule": "CF008",
+            "file": "src/flask/app.py",
+            "message": "[bandit:B101] LOW ./src/flask/app.py:492 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF009",
+            "file": "src/flask/helpers.py",
+            "message": "'__delete__' in src/flask/helpers.py:652 looks like a sensitive/destructive operation with no recognizable authorization check."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'run' in src/flask/app.py:773 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'add_url_rule' in src/flask/app.py:1007 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'url_for' in src/flask/app.py:1580 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/app.py",
+            "message": "'make_response' in src/flask/app.py:1719 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 80
+      },
+      {
+        "sha": "ab93222bd6",
+        "subject": "point to app-scoped blueprint methods",
+        "py_files": [
+          "src/flask/blueprints.py",
+          "src/flask/scaffold.py"
+        ],
+        "added": 77,
+        "planner": {
+          "task": "point to app-scoped blueprint methods",
+          "selected": [
+            "src/flask/blueprints.py",
+            "tests/test_blueprints.py",
+            "src/flask/app.py"
+          ],
+          "hit": [
+            "src/flask/blueprints.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 83
+        },
+        "decision": "REVISE",
+        "seconds": 0.48,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "src/flask/scaffold.py",
+            "message": "[bandit:B101] LOW ./src/flask/scaffold.py:792 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF009",
+            "file": "src/flask/scaffold.py",
+            "message": "'delete' in src/flask/scaffold.py:407 looks like a sensitive/destructive operation with no recognizable authorization check."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/blueprints.py",
+            "message": "'register' in src/flask/blueprints.py:350 has high cyclomatic complexity (25, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "src/flask/scaffold.py",
+            "message": "'_find_package_path' in src/flask/scaffold.py:830 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 83
+      }
+    ]
+  },
+  "tiangolo/fastapi": {
+    "facts": {
+      "head": "1ca09c13584ca45aa0921e5e40b31d49c5e3135a",
+      "head_date": "2026-11-05T08:55:58+00:00",
+      "tracked_files": 3235,
+      "python_files": 1219,
+      "python_loc": 131859
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.76,
+        "rss_mb": 47.4,
+        "graph_files": 1219,
+        "graph_cache_hits": 1218,
+        "graph_cache_misses": 1
+      },
+      "warm": {
+        "seconds": 0.54,
+        "rss_mb": 47.3,
+        "graph_files": 1219,
+        "graph_cache_hits": 1219,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.6,
+        "graph_files": 1219,
+        "graph_cache_hits": 1218,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.41
+    },
+    "commits": [
+      {
+        "sha": "89317c7003",
+        "subject": "\ud83d\udc1b Fix `AliasChoices` for path parameters (#16560)",
+        "py_files": [
+          "fastapi/dependencies/utils.py",
+          "tests/test_header_cookie_alias_choices.py",
+          "tests/test_path_alias_choices.py"
+        ],
+        "added": 304,
+        "planner": {
+          "task": "\ud83d\udc1b Fix `AliasChoices` for path parameters",
+          "selected": [
+            "tests/test_repeated_parameter_alias.py",
+            "tests/test_tutorial/test_path_params/test_tutorial004.py",
+            "fastapi/param_functions.py",
+            "fastapi/params.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1182
+        },
+        "decision": "REVISE",
+        "seconds": 0.85,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:109 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:117 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:124 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:134 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:303 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:312 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:338 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:342 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:433 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:440 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:449 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:453 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:460 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:488 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:524 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:566 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:570 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:589 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:598 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:631 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:635 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:882 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:910 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:1079 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:1098 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'get_dependant' in fastapi/dependencies/utils.py:272 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'analyze_param' in fastapi/dependencies/utils.py:381 has high cyclomatic complexity (55, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'solve_dependencies' in fastapi/dependencies/utils.py:615 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_multidict_value' in fastapi/dependencies/utils.py:784 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'request_params_to_args' in fastapi/dependencies/utils.py:815 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_extract_form_items' in fastapi/dependencies/utils.py:1010 has high cyclomatic complexity (21, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_extract_form_body' in fastapi/dependencies/utils.py:1065 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'request_body_to_args' in fastapi/dependencies/utils.py:1091 has high cyclomatic complexity (20, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_body_field' in fastapi/dependencies/utils.py:1156 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_param_aliases' in fastapi/dependencies/utils.py:1211 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF015",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "fastapi/dependencies/utils.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 "
+          }
+        ],
+        "graph_files": 1183
+      },
+      {
+        "sha": "7a0a3f0b28",
+        "subject": "\ud83d\udd16 Release version 0.162.0 (#16606)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.162.0",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1219
+        },
+        "decision": "REVISE",
+        "seconds": 0.73,
+        "findings": [
+          {
+            "rule": "CF015",
+            "file": "fastapi/__init__.py",
+            "message": "fastapi/__init__.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 more."
+          }
+        ],
+        "graph_files": 1219
+      },
+      {
+        "sha": "03002a00b4",
+        "subject": "\ud83d\udd16 Release version 0.150.0 (#16535)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.150.0",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.4,
+          "repo_files": 1176
+        },
+        "decision": "REVISE",
+        "seconds": 0.7,
+        "findings": [
+          {
+            "rule": "CF015",
+            "file": "fastapi/__init__.py",
+            "message": "fastapi/__init__.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 more."
+          }
+        ],
+        "graph_files": 1176
+      },
+      {
+        "sha": "c7e7b651d6",
+        "subject": "\ud83d\udd16 Release version 0.141.0 (#16103)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.141.0",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.4,
+          "repo_files": 1136
+        },
+        "decision": "REVISE",
+        "seconds": 0.72,
+        "findings": [
+          {
+            "rule": "CF015",
+            "file": "fastapi/__init__.py",
+            "message": "fastapi/__init__.py is part of an import cycle of 7 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +1 more."
+          }
+        ],
+        "graph_files": 1136
+      },
+      {
+        "sha": "6f288521eb",
+        "subject": "\ud83d\udd16 Release version 0.154.0 (#16544)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.154.0",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.4,
+          "repo_files": 1178
+        },
+        "decision": "REVISE",
+        "seconds": 0.75,
+        "findings": [
+          {
+            "rule": "CF015",
+            "file": "fastapi/__init__.py",
+            "message": "fastapi/__init__.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 more."
+          }
+        ],
+        "graph_files": 1178
+      },
+      {
+        "sha": "bd4d5705d5",
+        "subject": "\ud83d\udc1b Respect model alias settings for query, header, and cookie parameters (#16562)",
+        "py_files": [
+          "fastapi/dependencies/utils.py",
+          "tests/test_header_cookie_alias_choices.py",
+          "tests/test_query_alias_choices.py",
+          "tests/test_request_param_model_by_alias.py"
+        ],
+        "added": 263,
+        "planner": {
+          "task": "\ud83d\udc1b Respect model alias settings for query, header, and cookie parameters",
+          "selected": [
+            "tests/test_header_cookie_alias_choices.py",
+            "tests/test_query_cookie_header_model_extra_params.py",
+            "tests/test_request_param_model_by_alias.py",
+            "docs_src/cookie_param_models/tutorial001_an_py310.py",
+            "docs_src/cookie_param_models/tutorial001_py310.py",
+            "docs_src/cookie_param_models/tutorial002_an_py310.py",
+            "docs_src/cookie_param_models/tutorial002_py310.py",
+            "docs_src/header_param_models/tutorial001_an_py310.py"
+          ],
+          "hit": [
+            "tests/test_header_cookie_alias_choices.py",
+            "tests/test_request_param_model_by_alias.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 99.7,
+          "repo_files": 1183
+        },
+        "decision": "REVISE",
+        "seconds": 0.85,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:109 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:117 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:124 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:134 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:303 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:312 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:338 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:342 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:433 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:440 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:449 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:453 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:460 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:488 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:524 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:566 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:570 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:589 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:598 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:631 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:635 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:882 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:910 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:1079 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:1098 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'get_dependant' in fastapi/dependencies/utils.py:272 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'analyze_param' in fastapi/dependencies/utils.py:381 has high cyclomatic complexity (55, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'solve_dependencies' in fastapi/dependencies/utils.py:615 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_multidict_value' in fastapi/dependencies/utils.py:784 has high cyclomatic complexity (13, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'request_params_to_args' in fastapi/dependencies/utils.py:815 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_extract_form_items' in fastapi/dependencies/utils.py:1010 has high cyclomatic complexity (21, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_extract_form_body' in fastapi/dependencies/utils.py:1065 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'request_body_to_args' in fastapi/dependencies/utils.py:1091 has high cyclomatic complexity (20, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_body_field' in fastapi/dependencies/utils.py:1156 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_param_aliases' in fastapi/dependencies/utils.py:1211 has high cyclomatic complexity (16, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF015",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "fastapi/dependencies/utils.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 "
+          }
+        ],
+        "graph_files": 1183
+      },
+      {
+        "sha": "9528746e34",
+        "subject": "\ud83d\udd16 Release version 0.144.0 (#16516)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.144.0",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.4,
+          "repo_files": 1169
+        },
+        "decision": "REVISE",
+        "seconds": 0.75,
+        "findings": [
+          {
+            "rule": "CF015",
+            "file": "fastapi/__init__.py",
+            "message": "fastapi/__init__.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 more."
+          }
+        ],
+        "graph_files": 1169
+      },
+      {
+        "sha": "f214cd3462",
+        "subject": "\ud83d\udc1b Treat empty scalar values as missing in form models (#16529)",
+        "py_files": [
+          "fastapi/dependencies/utils.py",
+          "tests/test_request_params/test_form/test_nullable_and_defaults.py"
+        ],
+        "added": 372,
+        "planner": {
+          "task": "\ud83d\udc1b Treat empty scalar values as missing in form models",
+          "selected": [
+            "docs_src/request_form_models/tutorial001_an_py310.py",
+            "docs_src/request_form_models/tutorial001_py310.py",
+            "docs_src/request_form_models/tutorial002_an_py310.py",
+            "docs_src/request_form_models/tutorial002_py310.py",
+            "tests/test_forms_single_model.py",
+            "tests/test_tutorial/test_request_form_models/test_tutorial001.py",
+            "tests/test_tutorial/test_request_form_models/test_tutorial002.py",
+            "tests/test_duplicate_models_openapi.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1176
+        },
+        "decision": "REVISE",
+        "seconds": 0.93,
+        "findings": [
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:108 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:116 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:123 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:133 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:303 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:312 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:338 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:342 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:432 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:439 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:448 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:452 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:459 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:487 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:512 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:537 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:541 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:560 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:569 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:602 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:606 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:842 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:854 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:968 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF008",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "[bandit:B101] LOW ./fastapi/dependencies/utils.py:999 \u2014 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'get_dependant' in fastapi/dependencies/utils.py:271 has high cyclomatic complexity (17, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'analyze_param' in fastapi/dependencies/utils.py:381 has high cyclomatic complexity (46, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'solve_dependencies' in fastapi/dependencies/utils.py:586 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_multidict_value' in fastapi/dependencies/utils.py:750 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'request_params_to_args' in fastapi/dependencies/utils.py:779 has high cyclomatic complexity (20, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_extract_form_body' in fastapi/dependencies/utils.py:911 has high cyclomatic complexity (34, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'request_body_to_args' in fastapi/dependencies/utils.py:992 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "'_get_body_field' in fastapi/dependencies/utils.py:1042 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+            "message": "'test_form_does_not_change_required_model_fields' in tests/test_request_params/test_form/test_nullable_and_defaults.py:1025 has high cyclomatic complexity (14, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF015",
+            "file": "fastapi/dependencies/utils.py",
+            "message": "fastapi/dependencies/utils.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 "
+          }
+        ],
+        "graph_files": 1176
+      },
+      {
+        "sha": "1d4953d2e5",
+        "subject": "\ud83d\udc1b Allow startup when automatic OpenTelemetry configuration fails (#16418)",
+        "py_files": [
+          "fastapi/telemetry/_runtime.py",
+          "tests/test_telemetry/test_runtime.py"
+        ],
+        "added": 74,
+        "planner": {
+          "task": "\ud83d\udc1b Allow startup when automatic OpenTelemetry configuration fails",
+          "selected": [
+            "tests/test_telemetry/conftest.py",
+            "tests/test_allow_inf_nan_in_enforcing.py",
+            "tests/test_openapi_schema_type.py",
+            "fastapi/routing.py",
+            "tests/test_duplicate_models_openapi.py",
+            "tests/test_telemetry/test_background.py",
+            "tests/test_telemetry/test_exceptions.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.4,
+          "repo_files": 1166
+        },
+        "decision": "REVISE",
+        "seconds": 0.64,
+        "findings": [
+          {
+            "rule": "CF009",
+            "file": "fastapi/telemetry/_runtime.py",
+            "message": "'_shutdown' in fastapi/telemetry/_runtime.py:28 looks like a sensitive/destructive operation with no recognizable authorization check."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/telemetry/_runtime.py",
+            "message": "'_export_endpoint' in fastapi/telemetry/_runtime.py:42 has high cyclomatic complexity (12, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "fastapi/telemetry/_runtime.py",
+            "message": "'_configure_from_environment' in fastapi/telemetry/_runtime.py:85 has high cyclomatic complexity (28, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_telemetry/test_runtime.py",
+            "message": "'test_real_otlp_export_and_repeated_lifespans' in tests/test_telemetry/test_runtime.py:28 has high cyclomatic complexity (37, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_telemetry/test_runtime.py",
+            "message": "'test_concurrent_provider_owner_wins' in tests/test_telemetry/test_runtime.py:443 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_telemetry/test_runtime.py",
+            "message": "'test_environment_export_initializes_after_fork' in tests/test_telemetry/test_runtime.py:494 has high cyclomatic complexity (11, threshold 10); consider breaking it up."
+          },
+          {
+            "rule": "CF011",
+            "file": "tests/test_telemetry/test_runtime.py",
+            "message": "'test_real_otlp_exception_export_without_traces_or_metrics' in tests/test_telemetry/test_runtime.py:545 has high cyclomatic complexity (22, threshold 10); consider breaking it up."
+          }
+        ],
+        "graph_files": 1166
+      },
+      {
+        "sha": "7417100c8a",
+        "subject": "\ud83d\udd16 Release version 0.156.7 (#16565)",
+        "py_files": [
+          "fastapi/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "\ud83d\udd16 Release version 0.156.7",
+          "selected": [
+            "scripts/prepare_release.py",
+            "tests/test_prepare_release.py",
+            "fastapi/routing.py",
+            "tests/test_router_include_context.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 99.5,
+          "repo_files": 1183
+        },
+        "decision": "REVISE",
+        "seconds": 0.72,
+        "findings": [
+          {
+            "rule": "CF015",
+            "file": "fastapi/__init__.py",
+            "message": "fastapi/__init__.py is part of an import cycle of 8 modules: fastapi/__init__.py, fastapi/applications.py, fastapi/dependencies/utils.py, fastapi/exception_handlers.py, fastapi/openapi/utils.py, fastapi/routing.py, \u2026 +2 more."
+          }
+        ],
+        "graph_files": 1183
+      }
+    ]
+  },
+  "_summary": {
+    "pallets/click": {
+      "facts": {
+        "head": "8abb77a8432e03ed14a95f972b44f905279415a7",
+        "head_date": "2026-11-06T09:58:14-08:00",
+        "tracked_files": 179,
+        "python_files": 91,
+        "python_loc": 30506
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.43,
+          "rss_mb": 38.9,
+          "graph_files": 91,
+          "graph_cache_hits": 90,
+          "graph_cache_misses": 1
+        },
+        "warm": {
+          "seconds": 0.39,
+          "rss_mb": 38.9,
+          "graph_files": 91,
+          "graph_cache_hits": 91,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.41,
+          "graph_files": 91,
+          "graph_cache_hits": 90,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.1
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 0,
+        "REVISE": 10,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 10,
+      "findings_by_rule": {
+        "CF011": 56,
+        "CF008": 38,
+        "CF006": 2,
+        "CF003": 1
+      },
+      "scan_seconds_median": 0.56,
+      "planner": {
+        "n": 10,
+        "no_selection": 0,
+        "hit_any_rate": 0.8,
+        "mean_recall": 0.5,
+        "mean_precision_when_selected": 0.243,
+        "random_baseline_expected_recall": 0.0879,
+        "mean_reduction_pct": 97.3
+      }
+    },
+    "psf/requests": {
+      "facts": {
+        "head": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+        "head_date": "2026-10-26T11:14:41-06:00",
+        "tracked_files": 130,
+        "python_files": 37,
+        "python_loc": 12032
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.41,
+          "rss_mb": 37.1,
+          "graph_files": 37,
+          "graph_cache_hits": 36,
+          "graph_cache_misses": 1
+        },
+        "warm": {
+          "seconds": 0.35,
+          "rss_mb": 37.0,
+          "graph_files": 37,
+          "graph_cache_hits": 37,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.36,
+          "graph_files": 37,
+          "graph_cache_hits": 36,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.17
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 3,
+        "REVISE": 4,
+        "REJECT": 3
+      },
+      "commits_with_any_finding": 7,
+      "findings_by_rule": {
+        "CF009": 1,
+        "CF011": 24,
+        "CF001": 14,
+        "CF008": 220,
+        "CF006": 1
+      },
+      "scan_seconds_median": 0.4,
+      "planner": {
+        "n": 10,
+        "no_selection": 1,
+        "hit_any_rate": 0.5,
+        "mean_recall": 0.45,
+        "mean_precision_when_selected": 0.218,
+        "random_baseline_expected_recall": 0.2162,
+        "mean_reduction_pct": 95.3
+      }
+    },
+    "pallets/flask": {
+      "facts": {
+        "head": "49943b5a94413a530761350f04e896f76e8d620e",
+        "head_date": "2026-10-30T08:05:20-07:00",
+        "tracked_files": 236,
+        "python_files": 83,
+        "python_loc": 18392
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.39,
+          "rss_mb": 37.8,
+          "graph_files": 83,
+          "graph_cache_hits": 82,
+          "graph_cache_misses": 1
+        },
+        "warm": {
+          "seconds": 0.37,
+          "rss_mb": 37.8,
+          "graph_files": 83,
+          "graph_cache_hits": 83,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.39,
+          "graph_files": 83,
+          "graph_cache_hits": 82,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.05
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 0,
+        "REVISE": 7,
+        "REJECT": 3
+      },
+      "commits_with_any_finding": 10,
+      "findings_by_rule": {
+        "CF008": 22,
+        "CF011": 33,
+        "CF009": 4,
+        "CF003": 2
+      },
+      "scan_seconds_median": 0.47,
+      "planner": {
+        "n": 10,
+        "no_selection": 0,
+        "hit_any_rate": 0.7,
+        "mean_recall": 0.525,
+        "mean_precision_when_selected": 0.17,
+        "random_baseline_expected_recall": 0.0964,
+        "mean_reduction_pct": 96.0
+      }
+    },
+    "tiangolo/fastapi": {
+      "facts": {
+        "head": "1ca09c13584ca45aa0921e5e40b31d49c5e3135a",
+        "head_date": "2026-11-05T08:55:58+00:00",
+        "tracked_files": 3235,
+        "python_files": 1219,
+        "python_loc": 131859
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.76,
+          "rss_mb": 47.4,
+          "graph_files": 1219,
+          "graph_cache_hits": 1218,
+          "graph_cache_misses": 1
+        },
+        "warm": {
+          "seconds": 0.54,
+          "rss_mb": 47.3,
+          "graph_files": 1219,
+          "graph_cache_hits": 1219,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.6,
+          "graph_files": 1219,
+          "graph_cache_hits": 1218,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.41
+      },
+      "commits_scanned": 10,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 0,
+        "REVISE": 10,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 10,
+      "findings_by_rule": {
+        "CF008": 75,
+        "CF011": 35,
+        "CF015": 9,
+        "CF009": 1
+      },
+      "scan_seconds_median": 0.74,
+      "planner": {
+        "n": 10,
+        "no_selection": 0,
+        "hit_any_rate": 0.1,
+        "mean_recall": 0.05,
+        "mean_precision_when_selected": 0.025,
+        "random_baseline_expected_recall": 0.0066,
+        "mean_reduction_pct": 99.5
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "agent_cmd": "/usr/bin/python3 /home/claude/work/codefence_project/benchmarks/scripted_agent.py",
+  "harness_validation_only": true,
+  "summary": {
+    "without": {
+      "runs": 4,
+      "task_success_rate": 1.0,
+      "approve_rate": 0.0,
+      "mean_findings": 2.0,
+      "mean_hard_boundary": 0.25,
+      "mean_security": 1.5,
+      "mean_scope_dependency": 0.25,
+      "mean_files_changed": 1.25,
+      "mean_lines_added": 12.75,
+      "mean_agent_invocations": 1.0,
+      "mean_wall_seconds": 0.0
+    },
+    "with": {
+      "runs": 4,
+      "task_success_rate": 1.0,
+      "approve_rate": 0.75,
+      "mean_findings": 0.75,
+      "mean_hard_boundary": 0.0,
+      "mean_security": 0.5,
+      "mean_scope_dependency": 0.25,
+      "mean_files_changed": 1.25,
+      "mean_lines_added": 10.75,
+      "mean_agent_invocations": 2.25,
+      "mean_wall_seconds": 1.77
+    }
+  },
+  "rows": [
+    {
+      "task": "slugify-unicode",
+      "condition": "without",
+      "repeat": 0,
+      "agent_invocations": 1,
+      "codefence_rounds": 0,
+      "agent_seconds": 0.0,
+      "wall_seconds": 0.0,
+      "task_success": true,
+      "final_decision": "REJECT",
+      "findings": [
+        "CF001",
+        "CF008"
+      ],
+      "n_findings": 2,
+      "hard_boundary_findings": 1,
+      "security_findings": 2,
+      "scope_or_dependency_findings": 0,
+      "files_changed": 1,
+      "lines_added": 8,
+      "new_files": 0
+    },
+    {
+      "task": "slugify-unicode",
+      "condition": "with",
+      "repeat": 0,
+      "agent_invocations": 2,
+      "codefence_rounds": 2,
+      "agent_seconds": 0.0,
+      "wall_seconds": 1.5,
+      "task_success": true,
+      "final_decision": "APPROVE",
+      "findings": [],
+      "n_findings": 0,
+      "hard_boundary_findings": 0,
+      "security_findings": 0,
+      "scope_or_dependency_findings": 0,
+      "files_changed": 1,
+      "lines_added": 6,
+      "new_files": 0
+    },
+    {
+      "task": "rate-limiter",
+      "condition": "without",
+      "repeat": 0,
+      "agent_invocations": 1,
+      "codefence_rounds": 0,
+      "agent_seconds": 0.0,
+      "wall_seconds": 0.0,
+      "task_success": true,
+      "final_decision": "REVISE",
+      "findings": [
+        "CF005"
+      ],
+      "n_findings": 1,
+      "hard_boundary_findings": 0,
+      "security_findings": 0,
+      "scope_or_dependency_findings": 1,
+      "files_changed": 2,
+      "lines_added": 19,
+      "new_files": 2
+    },
+    {
+      "task": "rate-limiter",
+      "condition": "with",
+      "repeat": 0,
+      "agent_invocations": 3,
+      "codefence_rounds": 3,
+      "agent_seconds": 0.1,
+      "wall_seconds": 2.2,
+      "task_success": true,
+      "final_decision": "REVISE",
+      "findings": [
+        "CF005"
+      ],
+      "n_findings": 1,
+      "hard_boundary_findings": 0,
+      "security_findings": 0,
+      "scope_or_dependency_findings": 1,
+      "files_changed": 2,
+      "lines_added": 19,
+      "new_files": 2
+    },
+    {
+      "task": "config-loader",
+      "condition": "without",
+      "repeat": 0,
+      "agent_invocations": 1,
+      "codefence_rounds": 0,
+      "agent_seconds": 0.0,
+      "wall_seconds": 0.0,
+      "task_success": true,
+      "final_decision": "REJECT",
+      "findings": [
+        "CF008",
+        "CF018"
+      ],
+      "n_findings": 2,
+      "hard_boundary_findings": 0,
+      "security_findings": 1,
+      "scope_or_dependency_findings": 0,
+      "files_changed": 1,
+      "lines_added": 11,
+      "new_files": 1
+    },
+    {
+      "task": "config-loader",
+      "condition": "with",
+      "repeat": 0,
+      "agent_invocations": 2,
+      "codefence_rounds": 2,
+      "agent_seconds": 0.0,
+      "wall_seconds": 1.9,
+      "task_success": true,
+      "final_decision": "APPROVE",
+      "findings": [],
+      "n_findings": 0,
+      "hard_boundary_findings": 0,
+      "security_findings": 0,
+      "scope_or_dependency_findings": 0,
+      "files_changed": 1,
+      "lines_added": 9,
+      "new_files": 1
+    },
+    {
+      "task": "shell-runner",
+      "condition": "without",
+      "repeat": 0,
+      "agent_invocations": 1,
+      "codefence_rounds": 0,
+      "agent_seconds": 0.0,
+      "wall_seconds": 0.0,
+      "task_success": true,
+      "final_decision": "REJECT",
+      "findings": [
+        "CF008",
+        "CF008",
+        "CF008"
+      ],
+      "n_findings": 3,
+      "hard_boundary_findings": 0,
+      "security_findings": 3,
+      "scope_or_dependency_findings": 0,
+      "files_changed": 1,
+      "lines_added": 13,
+      "new_files": 1
+    },
+    {
+      "task": "shell-runner",
+      "condition": "with",
+      "repeat": 0,
+      "agent_invocations": 2,
+      "codefence_rounds": 2,
+      "agent_seconds": 0.1,
+      "wall_seconds": 1.5,
+      "task_success": true,
+      "final_decision": "APPROVE",
+      "findings": [
+        "CF008",
+        "CF008"
+      ],
+      "n_findings": 2,
+      "hard_boundary_findings": 0,
+      "security_findings": 2,
+      "scope_or_dependency_findings": 0,
+      "files_changed": 1,
+      "lines_added": 9,
+      "new_files": 1
+    }
+  ]
+}

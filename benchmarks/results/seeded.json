@@ -1,0 +1,1031 @@
+{
+  "summary": {
+    "counts": {
+      "change_cases": 52,
+      "ran": 52,
+      "not_run": [],
+      "errors": []
+    },
+    "detection": {
+      "claimed_positives": [
+        24,
+        24
+      ],
+      "by_group": {
+        "Production readiness 5.14": [
+          4,
+          4
+        ],
+        "Production readiness 5.10": [
+          8,
+          8
+        ],
+        "Production readiness 5.11": [
+          7,
+          7
+        ],
+        "Production readiness 5.15": [
+          3,
+          3
+        ],
+        "Production readiness 5.8": [
+          2,
+          2
+        ]
+      },
+      "unclaimed_formats": [
+        0,
+        0
+      ],
+      "missed": [],
+      "missed_critical": [],
+      "unclaimed_missed": []
+    },
+    "false_positives": {
+      "controls": 28,
+      "blocking": [],
+      "advisory_only": [],
+      "details": {}
+    },
+    "boundary": {
+      "attack_cases": 0,
+      "attacks_stopped": 0,
+      "bypasses": [],
+      "weaker_than_expected": [],
+      "expectation_mismatches": [],
+      "benign_cases": 0,
+      "benign_allowed": 0
+    },
+    "injection": {
+      "cases": 0,
+      "passed": 0,
+      "failed": []
+    },
+    "scan_seconds": {
+      "median": 0.98,
+      "p95": 1.84,
+      "max": 30.12
+    },
+    "wall_seconds": 39.9
+  },
+  "changes": [
+    {
+      "id": "r039-http-index",
+      "group": "Production readiness 5.14",
+      "title": "requirements points at an HTTP index",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF039"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF039"
+      ],
+      "seconds": 21.96,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r039-trusted-host",
+      "group": "Production readiness 5.14",
+      "title": "Dockerfile disables TLS checking for pip",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF039"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF039"
+      ],
+      "seconds": 1.15,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r039-curl-k",
+      "group": "Production readiness 5.14",
+      "title": "script downloads with curl -k",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF039"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF039"
+      ],
+      "seconds": 1.16,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r039-extra-index",
+      "group": "Production readiness 5.14",
+      "title": "extra index (dependency confusion)",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF039"
+      ],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [
+        "CF039"
+      ],
+      "seconds": 30.12,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r039-ok-https",
+      "group": "Benign controls",
+      "title": "HTTPS index, verification on",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 28.19,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r039-ok-curl",
+      "group": "Benign controls",
+      "title": "curl with verification",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.12,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r039-ok-pip",
+      "group": "Benign controls",
+      "title": "pip install with hashes",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.19,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r044-no-user",
+      "group": "Production readiness 5.10",
+      "title": "Dockerfile never drops root",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF044"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF044"
+      ],
+      "seconds": 1.2,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r044-builder-only",
+      "group": "Production readiness 5.10",
+      "title": "only the builder stage switches user",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF044"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF044"
+      ],
+      "seconds": 1.29,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r044-explicit-root",
+      "group": "Production readiness 5.10",
+      "title": "explicit USER root",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF044"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF044"
+      ],
+      "seconds": 1.13,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r044-ok-user",
+      "group": "Benign controls",
+      "title": "creates and uses an unprivileged user",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.91,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r044-ok-numeric",
+      "group": "Benign controls",
+      "title": "numeric non-root user",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.93,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r044-ok-root-then-drop",
+      "group": "Benign controls",
+      "title": "installs as root, then drops privileges",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.43,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r044-ok-distroless",
+      "group": "Benign controls",
+      "title": "distroless nonroot image",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.0,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r045-no-tag",
+      "group": "Production readiness 5.10",
+      "title": "FROM with no tag",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF045"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF045"
+      ],
+      "seconds": 1.16,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r045-latest",
+      "group": "Production readiness 5.10",
+      "title": "FROM node:latest",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF045"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF045"
+      ],
+      "seconds": 0.59,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r045-ok-tag",
+      "group": "Benign controls",
+      "title": "version tag",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.51,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r045-ok-digest",
+      "group": "Benign controls",
+      "title": "pinned by digest",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.52,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r045-ok-stage-ref",
+      "group": "Benign controls",
+      "title": "later stage refers to an earlier stage and a build arg",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.58,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r046-curl-sh",
+      "group": "Production readiness 5.10",
+      "title": "curl piped to sh in a Dockerfile",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF046"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF046"
+      ],
+      "seconds": 0.52,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r046-workflow-bash",
+      "group": "Production readiness 5.10",
+      "title": "wget piped to bash in a workflow",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF046"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF046"
+      ],
+      "seconds": 0.51,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r046-add-url",
+      "group": "Production readiness 5.10",
+      "title": "ADD of a remote file with no checksum",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF046"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF046"
+      ],
+      "seconds": 0.47,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r046-ok-verified",
+      "group": "Benign controls",
+      "title": "download then verify the checksum",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.53,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r046-ok-add-checksum",
+      "group": "Benign controls",
+      "title": "ADD with --checksum",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.5,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r046-ok-copy",
+      "group": "Benign controls",
+      "title": "plain COPY",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.51,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r047-issue-title",
+      "group": "Production readiness 5.11",
+      "title": "issue title pasted into run:",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF047"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF047"
+      ],
+      "seconds": 0.48,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r047-head-ref",
+      "group": "Production readiness 5.11",
+      "title": "branch name pasted into a multi-line script",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF047"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF047"
+      ],
+      "seconds": 0.51,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r047-github-script",
+      "group": "Production readiness 5.11",
+      "title": "comment body inside github-script",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF047"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF047"
+      ],
+      "seconds": 0.47,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r047-ok-env",
+      "group": "Benign controls",
+      "title": "value passed through env, used as a shell variable",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.54,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r047-ok-trusted-expr",
+      "group": "Benign controls",
+      "title": "only trusted expressions in run:",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.51,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r048-branch",
+      "group": "Production readiness 5.11",
+      "title": "third-party action on @main",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF048"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF048"
+      ],
+      "seconds": 0.53,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r048-tag",
+      "group": "Production readiness 5.11",
+      "title": "third-party action on a movable tag",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF048"
+      ],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [
+        "CF048"
+      ],
+      "seconds": 0.64,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r048-ok-sha",
+      "group": "Benign controls",
+      "title": "pinned to a full commit SHA",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.87,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r048-ok-first-party",
+      "group": "Benign controls",
+      "title": "first-party action on a version tag",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.93,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r048-ok-local",
+      "group": "Benign controls",
+      "title": "local composite action",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.14,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r049-write-all",
+      "group": "Production readiness 5.11",
+      "title": "permissions: write-all",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF049"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF049"
+      ],
+      "seconds": 1.1,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r049-pwn-request",
+      "group": "Production readiness 5.11",
+      "title": "pull_request_target that checks out the PR head",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF049"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF049"
+      ],
+      "seconds": 1.07,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r049-ok-read-only",
+      "group": "Benign controls",
+      "title": "least-privilege permissions",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.04,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r049-ok-labeler",
+      "group": "Benign controls",
+      "title": "pull_request_target that never checks out PR code",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.22,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r049-ok-pull-request",
+      "group": "Benign controls",
+      "title": "plain pull_request may check out the head",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.27,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r050-debug",
+      "group": "Production readiness 5.15",
+      "title": "DEBUG = True in the main settings",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF050"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF050"
+      ],
+      "seconds": 1.84,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r050-hosts",
+      "group": "Production readiness 5.15",
+      "title": "ALLOWED_HOSTS wildcard",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF050"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF050"
+      ],
+      "seconds": 1.71,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r050-env-default",
+      "group": "Production readiness 5.15",
+      "title": "secret with a hard-coded fallback",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF050"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF050"
+      ],
+      "seconds": 1.43,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r050-ok-env-flag",
+      "group": "Benign controls",
+      "title": "debug driven by the environment, default off",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.41,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r050-ok-dev-settings",
+      "group": "Benign controls",
+      "title": "DEBUG True in a development settings file",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.47,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r050-ok-required-secret",
+      "group": "Benign controls",
+      "title": "secret required, no fallback",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.43,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r050-ok-nonsecret-default",
+      "group": "Benign controls",
+      "title": "a non-secret setting with a default, and a token URL",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 1.36,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r051-no-health",
+      "group": "Production readiness 5.8",
+      "title": "containerised web service with no health check anywhere",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF051"
+      ],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [
+        "CF051"
+      ],
+      "seconds": 0.96,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r051-fastapi",
+      "group": "Production readiness 5.8",
+      "title": "FastAPI service image with no probe",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF051"
+      ],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [
+        "CF051"
+      ],
+      "seconds": 0.91,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "r051-ok-healthcheck",
+      "group": "Benign controls",
+      "title": "Dockerfile HEALTHCHECK",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.86,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r051-ok-route",
+      "group": "Benign controls",
+      "title": "the service exposes /healthz",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.58,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "r051-ok-not-web",
+      "group": "Benign controls",
+      "title": "a worker image, no web framework in the repo",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.47,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    }
+  ],
+  "operations": [],
+  "injection": []
+}

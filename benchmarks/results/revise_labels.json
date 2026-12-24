@@ -1,0 +1,18 @@
+{
+  "what": "Hand labels for every REVISE verdict in benchmarks/results/real_repos_after_structural_dup.json (6 repos x 10 commits = 60 commits; 10 REVISE, 18 findings), made by reading each commit's actual diff.",
+  "labeller": "the tool's author (not blinded, not independent). Criteria fixed before inspecting: TP = factually right AND attributable to this change; LOW_VALUE = factually right and attributable but a reviewer would reasonably dismiss it; FP = factually wrong, or blames the change for something it did not introduce.",
+  "commits": [
+    {"repo": "pallets/click", "sha": "bb0cd175d5", "findings": ["CF006 typing_extensions"], "labels": ["FP"], "why": "import is under `if t.TYPE_CHECKING:` (type-only) and typing_extensions is already imported in several other click files"},
+    {"repo": "pallets/click", "sha": "7eb57cff7c", "findings": ["CF015 _compat <-> _winconsole"], "labels": ["FP"], "why": "cycle exists at the parent commit; the change only deleted an unrelated constant. Real in the import graph but not introduced by this change"},
+    {"repo": "pallets/click", "sha": "f58ca3e814", "findings": ["CF008 B301 x2"], "labels": ["LOW_VALUE", "LOW_VALUE"], "why": "pickle round-trip of the object under test in a test file; bandit is right that pickle.loads is unsafe in general"},
+    {"repo": "tiangolo/fastapi", "sha": "c059fbf0f2", "findings": ["CF011 _get_body_field 22->25"], "labels": ["LOW_VALUE"], "why": "accurate: the change added branches; function was already 2.2x the threshold"},
+    {"repo": "tiangolo/fastapi", "sha": "f5a439d59b", "findings": ["CF011 analyze_param 47->49"], "labels": ["LOW_VALUE"], "why": "accurate: +2 on a function at 4.7x the threshold"},
+    {"repo": "tiangolo/fastapi", "sha": "2792134bf4", "findings": ["CF011 _configure_from_environment 28->30"], "labels": ["LOW_VALUE"], "why": "accurate: +2 on a function at 2.8x the threshold"},
+    {"repo": "encode/httpx", "sha": "c6907c2203", "findings": ["CF010 pymdown-extensions x2"], "labels": ["FP", "FP"], "why": "the diff touches only mypy==1.5.1->1.8.0; pymdown-extensions is a transitive dependency resolved against today's index, not named by the change"},
+    {"repo": "encode/httpx", "sha": "69e13cbc39", "findings": ["CF011 load_ssl_context_verify 13->14"], "labels": ["LOW_VALUE"], "why": "accurate: the change added two `if sys.version_info` branches"},
+    {"repo": "encode/httpx", "sha": "344e01e98a", "findings": ["CF006 typing_extensions", "CF010 anyio", "CF010 h11", "CF010 anyio"], "labels": ["FP", "FP", "FP", "FP"], "why": "typing_extensions is under TYPE_CHECKING; the diff touches only mypy, anyio/h11 are transitive (and anyio 3.7.1 post-dates this 2022 commit)"},
+    {"repo": "encode/httpx", "sha": "7354ed70ce", "findings": ["CF010 pytest", "CF010 mkdocs-material", "CF010 pymdown-extensions x2"], "labels": ["TP", "TP", "FP", "FP"], "why": "pytest and mkdocs-material pins were bumped by this commit and the advisory database lists the new versions as vulnerable; pymdown-extensions is transitive"}
+  ],
+  "tally_before_fixes": {"findings": 18, "TP": 2, "LOW_VALUE": 6, "FP": 10},
+  "commit_level_before_fixes": {"purely_false_positive": 4, "only_low_value": 5, "contains_a_warranted_finding": 1}
+}

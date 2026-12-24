@@ -1,0 +1,1913 @@
+{
+  "encode/httpx": {
+    "facts": {
+      "head": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "head_date": "2026-02-23T10:40:42+00:00",
+      "tracked_files": 125,
+      "python_files": 60,
+      "python_loc": 17753
+    },
+    "cache": {
+      "cold": {
+        "seconds": 15.73,
+        "rss_mb": 87.6,
+        "graph_files": 60,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 60
+      },
+      "warm": {
+        "seconds": 9.25,
+        "rss_mb": 86.0,
+        "graph_files": 60,
+        "graph_cache_hits": 60,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 8.61,
+        "graph_files": 60,
+        "graph_cache_hits": 59,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.7
+    },
+    "commits": [
+      {
+        "sha": "ca51b4532a",
+        "subject": "Keep clients in sync (#3042)",
+        "py_files": [
+          "httpx/_client.py"
+        ],
+        "added": 14,
+        "planner": {
+          "task": "Keep clients in sync",
+          "selected": [
+            "httpx/_client.py",
+            "tests/client/test_auth.py",
+            "tests/client/test_proxies.py"
+          ],
+          "hit": [
+            "httpx/_client.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 60
+        },
+        "decision": "REVISE",
+        "seconds": 9.89,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2024-225); upgrade to 42.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.4.4 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.5.3 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          }
+        ],
+        "graph_files": 60
+      },
+      {
+        "sha": "1bf1ba5124",
+        "subject": "Version 0.27.1 (#3275)",
+        "py_files": [
+          "httpx/__version__.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "Version 0.27.1",
+          "selected": [
+            "httpx/_models.py",
+            "httpx/_compat.py",
+            "httpx/__version__.py",
+            "httpx/__init__.py",
+            "httpx/_api.py",
+            "httpx/_auth.py",
+            "httpx/_client.py",
+            "httpx/_config.py"
+          ],
+          "hit": [
+            "httpx/__version__.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 97.9,
+          "repo_files": 61
+        },
+        "decision": "REVISE",
+        "seconds": 9.95,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.0 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.0 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.0 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.0 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.0 has a known vulnerability (PYSEC-2026-1284); upgrade to 44.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.0 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==8.3.1 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.5.30 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.0 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          }
+        ],
+        "graph_files": 61
+      },
+      {
+        "sha": "78d381fc7d",
+        "subject": "Drop private imports from test_main.py (#2574)",
+        "py_files": [
+          "tests/test_main.py"
+        ],
+        "added": 11,
+        "planner": {
+          "task": "Drop private imports from test_main.py",
+          "selected": [
+            "tests/test_main.py",
+            "httpx/_main.py",
+            "tests/client/test_async_client.py",
+            "tests/client/test_client.py"
+          ],
+          "hit": [
+            "tests/test_main.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.7,
+          "repo_files": 62
+        },
+        "decision": "REVISE",
+        "seconds": 14.81,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (GHSA-5cpq-8wj7-hf2v); upgrade to 41.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "markdown==3.3.7 has a known vulnerability (PYSEC-2026-89); upgrade to 3.8.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (GHSA-v8gr-m533-ghj9); upgrade to 41.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "h11==0.14.0 has a known vulnerability (PYSEC-2026-348); upgrade to 0.16.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (CVE-2026-114134); upgrade to 26.10.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (GHSA-jm77-qphf-c4w8); upgrade to 41.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2023-254); upgrade to 41.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2024-225); upgrade to 42.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.2.0 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (PYSEC-2024-48); upgrade to 24.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-1825); upgrade to 10.16.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==8.5.11 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-2999); upgrade to 10.21.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (PYSEC-2026-2121); upgrade to 26.3.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==39.0.1 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (PYSEC-2026-2120); upgrade to 26.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          }
+        ],
+        "graph_files": 62
+      },
+      {
+        "sha": "83a85189c7",
+        "subject": "Move normalize header functions from _utils.py to _models.py (#3382)",
+        "py_files": [
+          "httpx/_models.py",
+          "httpx/_utils.py"
+        ],
+        "added": 30,
+        "planner": {
+          "task": "Move normalize header functions from _utils.py to _models.py",
+          "selected": [
+            "tests/models/test_headers.py",
+            "httpx/_models.py",
+            "tests/client/test_headers.py",
+            "tests/models/test_requests.py"
+          ],
+          "hit": [
+            "httpx/_models.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.25,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 60
+        },
+        "decision": "REVISE",
+        "seconds": 10.89,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-1284); upgrade to 44.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==8.3.3 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.5.39 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          }
+        ],
+        "graph_files": 60
+      },
+      {
+        "sha": "99cba6ac64",
+        "subject": "Fix RFC 2069 mode digest authentication (#3045)",
+        "py_files": [
+          "httpx/_auth.py",
+          "tests/test_auth.py"
+        ],
+        "added": 170,
+        "planner": {
+          "task": "Fix RFC 2069 mode digest authentication",
+          "selected": [
+            "httpx/_auth.py",
+            "tests/client/test_auth.py",
+            "tests/test_auth.py",
+            "tests/models/test_url.py"
+          ],
+          "hit": [
+            "httpx/_auth.py",
+            "tests/test_auth.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.5,
+          "empty": false,
+          "reduction_pct": 95.8,
+          "repo_files": 60
+        },
+        "decision": "REVISE",
+        "seconds": 9.54,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2024-225); upgrade to 42.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.4.4 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.5.3 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          },
+          {
+            "rule": "CF018",
+            "file": "tests/test_auth.py",
+            "message": "Possible hard-coded credential (generic_password_assignment, heuristic) in tests/test_auth.py:149 \u2014     auth = httpx.DigestAuth(username=\"Mufasa\", [REDACTED-BY-CODEFENCE])"
+          }
+        ],
+        "graph_files": 60
+      },
+      {
+        "sha": "1a660147ed",
+        "subject": "Add missing argument (#3023)",
+        "py_files": [
+          "httpx/_client.py"
+        ],
+        "added": 7,
+        "planner": {
+          "task": "Add missing argument",
+          "selected": [
+            "tests/test_content.py",
+            "tests/test_config.py",
+            "httpx/_urls.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.1,
+          "repo_files": 60
+        },
+        "decision": "REVISE",
+        "seconds": 9.53,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2024-225); upgrade to 42.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.4.3 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.4.14 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.7 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          }
+        ],
+        "graph_files": 60
+      },
+      {
+        "sha": "1ba3e2ad4c",
+        "subject": "Switch `extensions` from `Dict` to `Mapping`. (#2465)",
+        "py_files": [
+          "httpx/_client.py",
+          "httpx/_types.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "Switch `extensions` from `Dict` to `Mapping`.",
+          "selected": [
+            "httpx/_config.py",
+            "tests/client/test_async_client.py",
+            "tests/client/test_client.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.5,
+          "repo_files": 61
+        },
+        "decision": "REVISE",
+        "seconds": 12.53,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (GHSA-5cpq-8wj7-hf2v); upgrade to 41.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "markdown==3.3.7 has a known vulnerability (PYSEC-2026-89); upgrade to 3.8.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (GHSA-v8gr-m533-ghj9); upgrade to 41.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "h11==0.14.0 has a known vulnerability (PYSEC-2026-348); upgrade to 0.16.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (CVE-2026-114134); upgrade to 26.10.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (GHSA-jm77-qphf-c4w8); upgrade to 41.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2023-254); upgrade to 41.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2024-225); upgrade to 42.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.1.2 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (PYSEC-2024-48); upgrade to 24.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-1825); upgrade to 10.16.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==8.5.5 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-2999); upgrade to 10.21.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2023-11); upgrade to 39.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2026-800); upgrade to 39.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (PYSEC-2026-2121); upgrade to 26.3.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==38.0.3 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.10.0 has a known vulnerability (PYSEC-2026-2120); upgrade to 26.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          }
+        ],
+        "graph_files": 61
+      },
+      {
+        "sha": "9baf3a6cd2",
+        "subject": "Drop RawURL (#2241)",
+        "py_files": [
+          "httpx/_models.py",
+          "httpx/_types.py",
+          "httpx/_urls.py",
+          "tests/client/test_proxies.py",
+          "tests/models/test_url.py"
+        ],
+        "added": 8,
+        "planner": {
+          "task": "Drop RawURL",
+          "selected": [
+            "httpx/_models.py",
+            "httpx/_urls.py",
+            "tests/conftest.py"
+          ],
+          "hit": [
+            "httpx/_models.py",
+            "httpx/_urls.py"
+          ],
+          "recall": 0.4,
+          "precision": 0.667,
+          "empty": false,
+          "reduction_pct": 95.5,
+          "repo_files": 61
+        },
+        "decision": "REVISE",
+        "seconds": 14.79,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "anyio==3.7.1 has a known vulnerability (PYSEC-2026-4024); upgrade to 4.14.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (GHSA-5cpq-8wj7-hf2v); upgrade to 41.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (GHSA-v8gr-m533-ghj9); upgrade to 41.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "h11==0.12.0 has a known vulnerability (PYSEC-2026-348); upgrade to 0.16.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.3.0 has a known vulnerability (CVE-2026-114134); upgrade to 26.10.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (GHSA-jm77-qphf-c4w8); upgrade to 41.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2023-254); upgrade to 41.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.1.2 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "anyio==3.7.1 has a known vulnerability (PYSEC-2026-4025); upgrade to 4.14.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.3.0 has a known vulnerability (PYSEC-2024-48); upgrade to 24.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "wheel==0.37.1 has a known vulnerability (PYSEC-2022-43017); upgrade to 0.38.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==8.2.14 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2023-11); upgrade to 39.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2026-800); upgrade to 39.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.3.0 has a known vulnerability (PYSEC-2026-2121); upgrade to 26.3.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==22.3.0 has a known vulnerability (PYSEC-2026-2120); upgrade to 26.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==37.0.2 has a known vulnerability (GHSA-39hc-v87j-747x); upgrade to 38.0.3."
+          }
+        ],
+        "graph_files": 61
+      },
+      {
+        "sha": "adbcd0e0e7",
+        "subject": "Change extensions type (#2803)",
+        "py_files": [
+          "httpx/_types.py"
+        ],
+        "added": 5,
+        "planner": {
+          "task": "Change extensions type",
+          "selected": [
+            "tests/client/test_async_client.py",
+            "tests/client/test_client.py",
+            "httpx/_config.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 95.7,
+          "repo_files": 61
+        },
+        "decision": "REVISE",
+        "seconds": 12.65,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (GHSA-v8gr-m533-ghj9); upgrade to 41.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "h11==0.14.0 has a known vulnerability (PYSEC-2026-348); upgrade to 0.16.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.7.0 has a known vulnerability (CVE-2026-114134); upgrade to 26.10.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2023-254); upgrade to 41.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2024-225); upgrade to 42.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.4.0 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.7.0 has a known vulnerability (PYSEC-2024-48); upgrade to 24.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.2.6 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.7.0 has a known vulnerability (PYSEC-2026-2121); upgrade to 26.3.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.3 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.7.0 has a known vulnerability (PYSEC-2026-2120); upgrade to 26.3.0."
+          }
+        ],
+        "graph_files": 61
+      },
+      {
+        "sha": "f3eb3c90fd",
+        "subject": "Keep clients in sync (#3120)",
+        "py_files": [
+          "httpx/_client.py"
+        ],
+        "added": 4,
+        "planner": {
+          "task": "Keep clients in sync",
+          "selected": [
+            "httpx/_client.py",
+            "tests/client/test_auth.py",
+            "tests/client/test_proxies.py"
+          ],
+          "hit": [
+            "httpx/_client.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 60
+        },
+        "decision": "REVISE",
+        "seconds": 10.18,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==42.0.4 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==42.0.4 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==42.0.4 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==42.0.4 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==42.0.4 has a known vulnerability (PYSEC-2026-1284); upgrade to 44.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==42.0.4 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==8.0.0 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.5.6 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==42.0.4 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          },
+          {
+            "rule": "CF011",
+            "file": "httpx/_client.py",
+            "message": "'__init__' in httpx/_client.py:1376 has high cyclomatic complexity (14, threshold 10; it was 13 before this change); consider breaking it up."
+          }
+        ],
+        "graph_files": 60
+      },
+      {
+        "sha": "2ea2286db4",
+        "subject": "Import ssl on demand (#3401)",
+        "py_files": [
+          "httpx/_config.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "Import ssl on demand",
+          "selected": [
+            "httpx/_urls.py",
+            "tests/test_exported_members.py",
+            "httpx/_config.py",
+            "tests/test_config.py",
+            "httpx/__init__.py",
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_models.py"
+          ],
+          "hit": [
+            "httpx/_config.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 95.9,
+          "repo_files": 60
+        },
+        "decision": "REVISE",
+        "seconds": 9.86,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-1284); upgrade to 44.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==43.0.1 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==8.3.3 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.5.39 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.21.3 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          }
+        ],
+        "graph_files": 60
+      },
+      {
+        "sha": "920333ea98",
+        "subject": "Always encode forward slashes as `%2F` in query parameters (#2723)",
+        "py_files": [
+          "httpx/_urlparse.py",
+          "tests/models/test_url.py",
+          "tests/test_urlparse.py"
+        ],
+        "added": 15,
+        "planner": {
+          "task": "Always encode forward slashes as `%2F` in query parameters",
+          "selected": [
+            "tests/models/test_queryparams.py",
+            "tests/client/test_queryparams.py",
+            "httpx/_urls.py",
+            "httpx/_urlparse.py",
+            "httpx/_content.py"
+          ],
+          "hit": [
+            "httpx/_urlparse.py"
+          ],
+          "recall": 0.333,
+          "precision": 0.2,
+          "empty": false,
+          "reduction_pct": 95.7,
+          "repo_files": 61
+        },
+        "decision": "REVISE",
+        "seconds": 11.49,
+        "findings": [
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (GHSA-537c-gmf6-5ccf); upgrade to 48.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2026-3553); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "markdown==3.3.7 has a known vulnerability (PYSEC-2026-89); upgrade to 3.8.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (GHSA-v8gr-m533-ghj9); upgrade to 41.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2026-35); upgrade to 46.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "h11==0.14.0 has a known vulnerability (PYSEC-2026-348); upgrade to 0.16.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2026-3554); upgrade to 49.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.3.0 has a known vulnerability (CVE-2026-114134); upgrade to 26.10.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (GHSA-jm77-qphf-c4w8); upgrade to 41.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2026-1283); upgrade to 42.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2023-254); upgrade to 41.0.6."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2026-2141); upgrade to 46.0.5."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2024-225); upgrade to 42.0.4."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pytest==7.3.1 has a known vulnerability (PYSEC-2026-1845); upgrade to 9.0.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.3.0 has a known vulnerability (PYSEC-2024-48); upgrade to 24.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-1825); upgrade to 10.16.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "mkdocs-material==9.1.15 has a known vulnerability (PYSEC-2026-3864); upgrade to 9.7.7."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-3654); upgrade to 11.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (GHSA-h4gh-qq45-vh27); upgrade to 43.0.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-2999); upgrade to 10.21.3."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.3.0 has a known vulnerability (PYSEC-2026-2121); upgrade to 26.3.1."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2026-1285); upgrade to 42.0.2."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "black==23.3.0 has a known vulnerability (PYSEC-2026-2120); upgrade to 26.3.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "pymdown-extensions==10.4 has a known vulnerability (PYSEC-2026-3609); upgrade to 11.0.0."
+          },
+          {
+            "rule": "CF010",
+            "file": "requirements.txt",
+            "message": "cryptography==41.0.0 has a known vulnerability (PYSEC-2023-112); upgrade to 41.0.2."
+          }
+        ],
+        "graph_files": 61
+      }
+    ]
+  },
+  "pallets/jinja": {
+    "facts": {
+      "head": "5ef70112a1ff19c05324ff889dd30405b1002044",
+      "head_date": "2025-06-14T13:34:58-07:00",
+      "tracked_files": 107,
+      "python_files": 60,
+      "python_loc": 22875
+    },
+    "cache": {
+      "cold": {
+        "seconds": 0.69,
+        "rss_mb": 43.6,
+        "graph_files": 60,
+        "graph_cache_hits": 0,
+        "graph_cache_misses": 60
+      },
+      "warm": {
+        "seconds": 0.35,
+        "rss_mb": 38.5,
+        "graph_files": 60,
+        "graph_cache_hits": 60,
+        "graph_cache_misses": 0
+      },
+      "incremental_one_file_changed": {
+        "seconds": 0.4,
+        "graph_files": 60,
+        "graph_cache_hits": 59,
+        "graph_cache_misses": 1
+      },
+      "warm_hit_rate_pct": 100.0,
+      "speedup_cold_to_warm": 1.97
+    },
+    "commits": [
+      {
+        "sha": "76c9cf832a",
+        "subject": "release version 3.0.2",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "release version 3.0.2",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.38,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "e802be7520",
+        "subject": "fix Markup subclass",
+        "py_files": [
+          "src/jinja2/utils.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "fix Markup subclass",
+          "selected": [
+            "src/jinja2/utils.py",
+            "tests/test_api.py",
+            "src/jinja2/runtime.py"
+          ],
+          "hit": [
+            "src/jinja2/utils.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.7,
+          "repo_files": 59
+        },
+        "decision": "APPROVE",
+        "seconds": 0.45,
+        "findings": [],
+        "graph_files": 59
+      },
+      {
+        "sha": "0547cd6c58",
+        "subject": "add Python version comment",
+        "py_files": [
+          "scripts/generate_identifier_pattern.py"
+        ],
+        "added": 3,
+        "planner": {
+          "task": "add Python version comment",
+          "selected": [
+            "src/jinja2/ext.py",
+            "tests/test_lexnparse.py",
+            "tests/test_ext.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.4,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "d5edb25f55",
+        "subject": "update pre-commit hooks",
+        "py_files": [
+          "src/jinja2/filters.py",
+          "src/jinja2/lexer.py",
+          "src/jinja2/parser.py"
+        ],
+        "added": 29,
+        "planner": {
+          "task": "update pre-commit hooks",
+          "selected": [
+            "src/jinja2/idtracking.py",
+            "src/jinja2/runtime.py",
+            "src/jinja2/environment.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 61
+        },
+        "decision": "APPROVE",
+        "seconds": 0.62,
+        "findings": [],
+        "graph_files": 61
+      },
+      {
+        "sha": "db5fb7971f",
+        "subject": "mark top-level names as exported",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 34,
+        "planner": {
+          "task": "mark top-level names as exported",
+          "selected": [
+            "src/jinja2/nodes.py",
+            "src/jinja2/runtime.py",
+            "src/jinja2/utils.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 59
+        },
+        "decision": "APPROVE",
+        "seconds": 0.38,
+        "findings": [],
+        "graph_files": 59
+      },
+      {
+        "sha": "9dae67bcc8",
+        "subject": "Split lines in lexer only by \\r\\n, \\r and \\n",
+        "py_files": [
+          "src/jinja2/lexer.py",
+          "tests/test_regression.py"
+        ],
+        "added": 19,
+        "planner": {
+          "task": "Split lines in lexer only by \\r\\n, \\r and \\n",
+          "selected": [
+            "src/jinja2/lexer.py",
+            "src/jinja2/environment.py",
+            "tests/test_lexnparse.py"
+          ],
+          "hit": [
+            "src/jinja2/lexer.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.333,
+          "empty": false,
+          "reduction_pct": 96.7,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.51,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "b756b1924a",
+        "subject": "Reduce async overhead due to auto_await",
+        "py_files": [
+          "src/jinja2/async_utils.py"
+        ],
+        "added": 9,
+        "planner": {
+          "task": "Reduce async overhead due to auto_await",
+          "selected": [
+            "src/jinja2/async_utils.py",
+            "tests/test_async_filters.py",
+            "tests/test_async.py",
+            "src/jinja2/exceptions.py",
+            "src/jinja2/runtime.py"
+          ],
+          "hit": [
+            "src/jinja2/async_utils.py"
+          ],
+          "recall": 1.0,
+          "precision": 0.2,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.42,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "033c20015c",
+        "subject": "start version 3.1.6",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 6,
+        "planner": {
+          "task": "start version 3.1.6",
+          "selected": [
+            "src/jinja2/compiler.py",
+            "tests/test_lexnparse.py",
+            "tests/test_ext.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.37,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "738644d816",
+        "subject": "start version 3.0.2.dev0",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 7,
+        "planner": {
+          "task": "start version 3.0.2.dev0",
+          "selected": [
+            "src/jinja2/compiler.py",
+            "tests/test_lexnparse.py",
+            "src/jinja2/visitor.py",
+            "tests/test_ext.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.8,
+          "repo_files": 59
+        },
+        "decision": "APPROVE",
+        "seconds": 0.37,
+        "findings": [],
+        "graph_files": 59
+      },
+      {
+        "sha": "d3a0b1a4ab",
+        "subject": "use env.concat when calling block reference",
+        "py_files": [
+          "src/jinja2/runtime.py",
+          "tests/test_nativetypes.py"
+        ],
+        "added": 16,
+        "planner": {
+          "task": "use env.concat when calling block reference",
+          "selected": [
+            "src/jinja2/nodes.py",
+            "tests/conftest.py",
+            "tests/test_bytecode_cache.py",
+            "tests/test_inheritance.py",
+            "tests/test_nativetypes.py",
+            "tests/test_debug.py",
+            "src/jinja2/visitor.py",
+            "tests/test_pickle.py"
+          ],
+          "hit": [
+            "tests/test_nativetypes.py"
+          ],
+          "recall": 0.5,
+          "precision": 0.125,
+          "empty": false,
+          "reduction_pct": 96.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.44,
+        "findings": [],
+        "graph_files": 60
+      },
+      {
+        "sha": "b15fd1c94c",
+        "subject": "release version 3.0.0",
+        "py_files": [
+          "src/jinja2/__init__.py"
+        ],
+        "added": 2,
+        "planner": {
+          "task": "release version 3.0.0",
+          "selected": [],
+          "hit": [],
+          "recall": 0.0,
+          "precision": null,
+          "empty": true,
+          "reduction_pct": 100.0,
+          "repo_files": 59
+        },
+        "decision": "APPROVE",
+        "seconds": 0.47,
+        "findings": [],
+        "graph_files": 59
+      },
+      {
+        "sha": "004476c22b",
+        "subject": "test on python 3.13",
+        "py_files": [
+          "src/jinja2/compiler.py",
+          "tests/test_loader.py"
+        ],
+        "added": 236,
+        "planner": {
+          "task": "test on python 3.13",
+          "selected": [
+            "tests/test_api.py",
+            "tests/test_async.py",
+            "tests/test_async_filters.py"
+          ],
+          "hit": [],
+          "recall": 0.0,
+          "precision": 0.0,
+          "empty": false,
+          "reduction_pct": 96.9,
+          "repo_files": 60
+        },
+        "decision": "APPROVE",
+        "seconds": 0.62,
+        "findings": [],
+        "graph_files": 60
+      }
+    ]
+  },
+  "_summary": {
+    "encode/httpx": {
+      "facts": {
+        "head": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+        "head_date": "2026-02-23T10:40:42+00:00",
+        "tracked_files": 125,
+        "python_files": 60,
+        "python_loc": 17753
+      },
+      "cache": {
+        "cold": {
+          "seconds": 15.73,
+          "rss_mb": 87.6,
+          "graph_files": 60,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 60
+        },
+        "warm": {
+          "seconds": 9.25,
+          "rss_mb": 86.0,
+          "graph_files": 60,
+          "graph_cache_hits": 60,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 8.61,
+          "graph_files": 60,
+          "graph_cache_hits": 59,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.7
+      },
+      "commits_scanned": 12,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 0,
+        "REVISE": 12,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 12,
+      "findings_by_rule": {
+        "CF010": 201,
+        "CF018": 1,
+        "CF011": 1
+      },
+      "scan_seconds_median": 10.54,
+      "planner": {
+        "n": 12,
+        "no_selection": 0,
+        "hit_any_rate": 0.75,
+        "mean_recall": 0.603,
+        "mean_precision_when_selected": 0.232,
+        "random_baseline_expected_recall": 0.1333,
+        "mean_reduction_pct": 95.9
+      }
+    },
+    "pallets/jinja": {
+      "facts": {
+        "head": "5ef70112a1ff19c05324ff889dd30405b1002044",
+        "head_date": "2025-06-14T13:34:58-07:00",
+        "tracked_files": 107,
+        "python_files": 60,
+        "python_loc": 22875
+      },
+      "cache": {
+        "cold": {
+          "seconds": 0.69,
+          "rss_mb": 43.6,
+          "graph_files": 60,
+          "graph_cache_hits": 0,
+          "graph_cache_misses": 60
+        },
+        "warm": {
+          "seconds": 0.35,
+          "rss_mb": 38.5,
+          "graph_files": 60,
+          "graph_cache_hits": 60,
+          "graph_cache_misses": 0
+        },
+        "incremental_one_file_changed": {
+          "seconds": 0.4,
+          "graph_files": 60,
+          "graph_cache_hits": 59,
+          "graph_cache_misses": 1
+        },
+        "warm_hit_rate_pct": 100.0,
+        "speedup_cold_to_warm": 1.97
+      },
+      "commits_scanned": 12,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 12,
+        "REVISE": 0,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 0,
+      "findings_by_rule": {},
+      "scan_seconds_median": 0.43,
+      "planner": {
+        "n": 12,
+        "no_selection": 2,
+        "hit_any_rate": 0.333,
+        "mean_recall": 0.25,
+        "mean_precision_when_selected": 0.099,
+        "random_baseline_expected_recall": 0.1333,
+        "mean_reduction_pct": 97.3
+      }
+    },
+    "_summary": {
+      "facts": null,
+      "cache": null,
+      "commits_scanned": 0,
+      "commit_errors": [],
+      "decisions": {
+        "APPROVE": 0,
+        "REVISE": 0,
+        "REJECT": 0
+      },
+      "commits_with_any_finding": 0,
+      "findings_by_rule": {},
+      "scan_seconds_median": null,
+      "planner": {
+        "n": 0,
+        "no_selection": 0,
+        "hit_any_rate": null,
+        "mean_recall": null,
+        "mean_precision_when_selected": null,
+        "random_baseline_expected_recall": null,
+        "mean_reduction_pct": null
+      }
+    }
+  }
+}

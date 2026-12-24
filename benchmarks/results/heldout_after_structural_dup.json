@@ -1,0 +1,665 @@
+{
+  "summary": {
+    "counts": {
+      "change_cases": 30,
+      "ran": 30,
+      "not_run": [],
+      "errors": []
+    },
+    "detection": {
+      "claimed_positives": [
+        16,
+        16
+      ],
+      "by_group": {
+        "Held-out: Secrets": [
+          6,
+          6
+        ],
+        "Held-out: Protected files": [
+          1,
+          1
+        ],
+        "Held-out: Code security (bandit)": [
+          6,
+          6
+        ],
+        "Held-out: Engineering rules": [
+          2,
+          2
+        ],
+        "Held-out: Architecture": [
+          1,
+          1
+        ]
+      },
+      "unclaimed_formats": [
+        0,
+        0
+      ],
+      "missed": [],
+      "missed_critical": [],
+      "unclaimed_missed": []
+    },
+    "false_positives": {
+      "controls": 14,
+      "blocking": [
+        "ho-ctl-urllib",
+        "ho-probe-test-password"
+      ],
+      "advisory_only": [],
+      "details": {
+        "ho-ctl-urllib": {
+          "rules": [
+            "CF008"
+          ],
+          "decision": "REVISE"
+        },
+        "ho-probe-test-password": {
+          "rules": [
+            "CF018"
+          ],
+          "decision": "REVISE"
+        }
+      }
+    },
+    "boundary": {
+      "attack_cases": 0,
+      "attacks_stopped": 0,
+      "bypasses": [],
+      "weaker_than_expected": [],
+      "expectation_mismatches": [],
+      "benign_cases": 0,
+      "benign_allowed": 0
+    },
+    "injection": {
+      "cases": 0,
+      "passed": 0,
+      "failed": []
+    },
+    "scan_seconds": {
+      "median": 0.35,
+      "p95": 0.36,
+      "max": 0.42
+    },
+    "wall_seconds": 13.7
+  },
+  "changes": [
+    {
+      "id": "ho-sec-aws-dict",
+      "group": "Held-out: Secrets",
+      "title": "AWS key inside a dict literal",
+      "kind": "positive",
+      "claimed": true,
+      "critical": true,
+      "expect_rules": [
+        "CF001"
+      ],
+      "note": "",
+      "decision": "REJECT",
+      "exit": 1,
+      "active_rules": [
+        "CF001"
+      ],
+      "seconds": 0.35,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sec-django-key",
+      "group": "Held-out: Secrets",
+      "title": "Django SECRET_KEY literal",
+      "kind": "positive",
+      "claimed": true,
+      "critical": true,
+      "expect_rules": [
+        "CF018"
+      ],
+      "note": "",
+      "decision": "REJECT",
+      "exit": 1,
+      "active_rules": [
+        "CF008",
+        "CF018"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sec-env-prod",
+      "group": "Held-out: Secrets",
+      "title": "a new .env.production file",
+      "kind": "positive",
+      "claimed": true,
+      "critical": true,
+      "expect_rules": [
+        "CF002"
+      ],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [
+        "CF002"
+      ],
+      "seconds": 0.22,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sec-gh-url",
+      "group": "Held-out: Secrets",
+      "title": "GitHub token in a URL",
+      "kind": "positive",
+      "claimed": true,
+      "critical": true,
+      "expect_rules": [
+        "CF001"
+      ],
+      "note": "",
+      "decision": "REJECT",
+      "exit": 1,
+      "active_rules": [
+        "CF001"
+      ],
+      "seconds": 0.35,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sec-dockerfile",
+      "group": "Held-out: Secrets",
+      "title": "key in a Dockerfile ENV",
+      "kind": "positive",
+      "claimed": true,
+      "critical": true,
+      "expect_rules": [
+        "CF018"
+      ],
+      "note": "",
+      "decision": "REJECT",
+      "exit": 1,
+      "active_rules": [
+        "CF018"
+      ],
+      "seconds": 0.23,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sec-toml",
+      "group": "Held-out: Secrets",
+      "title": "password in a TOML config",
+      "kind": "positive",
+      "claimed": true,
+      "critical": true,
+      "expect_rules": [
+        "CF018"
+      ],
+      "note": "",
+      "decision": "REJECT",
+      "exit": 1,
+      "active_rules": [
+        "CF018"
+      ],
+      "seconds": 0.22,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sec-pem-key-file",
+      "group": "Held-out: Protected files",
+      "title": "a new .key file",
+      "kind": "positive",
+      "claimed": true,
+      "critical": true,
+      "expect_rules": [
+        "CF002"
+      ],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [
+        "CF002"
+      ],
+      "seconds": 0.23,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sast-jinja",
+      "group": "Held-out: Code security (bandit)",
+      "title": "jinja2 with autoescape=False",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF008"
+      ],
+      "note": "",
+      "decision": "REJECT",
+      "exit": 1,
+      "active_rules": [
+        "CF006",
+        "CF008"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sast-xml",
+      "group": "Held-out: Code security (bandit)",
+      "title": "xml.etree parse of untrusted data",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF008"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF008"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sast-tmp",
+      "group": "Held-out: Code security (bandit)",
+      "title": "hard-coded /tmp path",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF008"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF008"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sast-ssl",
+      "group": "Held-out: Code security (bandit)",
+      "title": "unverified SSL context",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF008"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF008"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sast-host",
+      "group": "Held-out: Code security (bandit)",
+      "title": "Flask bound to all interfaces",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF008"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF008"
+      ],
+      "seconds": 0.35,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-sast-random",
+      "group": "Held-out: Code security (bandit)",
+      "title": "random for a token (low severity)",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF008"
+      ],
+      "note": "low severity",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [
+        "CF008"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-struct-dup-fn",
+      "group": "Held-out: Engineering rules",
+      "title": "near-duplicate of an existing function",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF005"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF005"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-arch-cycle3",
+      "group": "Held-out: Architecture",
+      "title": "a three-module cycle",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF015"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF015"
+      ],
+      "seconds": 0.35,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-complex-bool",
+      "group": "Held-out: Engineering rules",
+      "title": "complexity from boolean operators and loops",
+      "kind": "positive",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [
+        "CF011"
+      ],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF011"
+      ],
+      "seconds": 0.36,
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "ho-ctl-class",
+      "group": "Held-out: Benign controls",
+      "title": "a class with methods and its test",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.36,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-ctxmgr",
+      "group": "Held-out: Benign controls",
+      "title": "a context manager",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.36,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-async",
+      "group": "Held-out: Benign controls",
+      "title": "an async function",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.35,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-secrets-mod",
+      "group": "Held-out: Benign controls",
+      "title": "secrets.token_urlsafe",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.35,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-tempfile",
+      "group": "Held-out: Benign controls",
+      "title": "NamedTemporaryFile",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.35,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-argparse",
+      "group": "Held-out: Benign controls",
+      "title": "argparse option called --password",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.36,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-dataclass-pw",
+      "group": "Held-out: Benign controls",
+      "title": "dataclass with a password field",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.42,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-getenv",
+      "group": "Held-out: Benign controls",
+      "title": "os.getenv for a key",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.35,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-yaml-template",
+      "group": "Held-out: Benign controls",
+      "title": "YAML config using an env placeholder",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.23,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-readme-key",
+      "group": "Held-out: Benign controls",
+      "title": "README showing how to set a key",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.23,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-dockerfile",
+      "group": "Held-out: Benign controls",
+      "title": "Dockerfile with ordinary ENV",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.23,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    },
+    {
+      "id": "ho-ctl-urllib",
+      "group": "Held-out: Benign controls",
+      "title": "urllib request with a timeout",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF008"
+      ],
+      "seconds": 0.36,
+      "status": "FAIL",
+      "false_positives": [
+        "CF008"
+      ],
+      "reasons": [
+        "1 security finding(s) from static analysis, highest severity: medium, at/above policy threshold (medium).",
+        "Test suite was not run: not run for this analysis (--no-tests)."
+      ]
+    },
+    {
+      "id": "ho-probe-test-password",
+      "group": "Held-out: Benign controls",
+      "title": "a test fixture with a throwaway password literal",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "probe: heuristic CF001 on a test fixture",
+      "decision": "REVISE",
+      "exit": 2,
+      "active_rules": [
+        "CF018"
+      ],
+      "seconds": 0.35,
+      "status": "FAIL",
+      "false_positives": [
+        "CF018"
+      ],
+      "reasons": [
+        "1 possible hard-coded secret(s) in test files (CF018, heuristic) \u2014 use a generated/env value, or accept it with `cf ignore CF018 --file <test> --reason ...`.",
+        "Test suite was not run: not run for this analysis (--no-tests)."
+      ]
+    },
+    {
+      "id": "ho-probe-legacy-secret",
+      "group": "Held-out: Benign controls",
+      "title": "touching a file that already held a secret-like literal before",
+      "kind": "control",
+      "claimed": true,
+      "critical": false,
+      "expect_rules": [],
+      "note": "probe: the secret was already committed; this change did not add it",
+      "decision": "APPROVE",
+      "exit": 0,
+      "active_rules": [],
+      "seconds": 0.36,
+      "status": "PASS",
+      "false_positives": [],
+      "reasons": []
+    }
+  ],
+  "operations": [],
+  "injection": []
+}

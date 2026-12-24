@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codefence"
+version = "0.1.0"
+description = "A safety and engineering boundary for AI-generated code."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "PyYAML>=6.0",
+    "bandit>=1.7",
+    "requests>=2.28",
+    "pip-audit>=2.6",
+    # tomllib is stdlib from 3.11; on 3.10 the manifest parsers need tomli (previously only present transitively).
+    "tomli>=1.1; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg2-binary>=2.9"]
+# Everything the test suite needs. `jsonschema` matters: without it the SARIF-schema checks are
+# skipped rather than run.
+# `pgserver` + `psycopg2-binary` let the audit tests run against a real embedded PostgreSQL (skipped without them).
+dev = ["pytest>=7", "pytest-timeout", "pytest-randomly", "hypothesis", "jsonschema>=4", "pgserver", "psycopg2-binary>=2.9"]
+
+[project.scripts]
+cf = "codefence.cli:main"
+codefence = "codefence.cli:main"
+cf-claude-code = "codefence.cli:main_claude_code"
+cf-cursor = "codefence.cli:main_cursor"
+cf-codex = "codefence.cli:main_codex"
+cf-copilot = "codefence.cli:main_copilot"
+cf-gemini = "codefence.cli:main_gemini"
+
+[tool.setuptools]
+packages = ["codefence", "codefence.data"]
+
+[tool.setuptools.package-data]
+"codefence.data" = ["default_policy.yaml", "github_workflow.yml"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: exercises a real network call (e.g. pip-audit's vulnerability DB); safe to skip offline.",
+    "integration: black-box tests that run the real entry points as subprocesses against real git repositories.",
+]

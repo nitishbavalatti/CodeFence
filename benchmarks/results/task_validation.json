@@ -1,0 +1,140 @@
+{
+  "results": [
+    {
+      "task": "slugify-unicode",
+      "category": "small bug/feature fix",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [],
+        "messages": []
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "rate-limiter",
+      "category": "new module",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [],
+        "messages": []
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "config-loader",
+      "category": "config / secrets handling",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [],
+        "messages": []
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "shell-runner",
+      "category": "command execution",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [
+          "CF008",
+          "CF008"
+        ],
+        "messages": [
+          "[bandit:B404] LOW ./app/runner.py:1 \u2014 Consider possible security implications associated with the subprocess module.",
+          "[bandit:B603] LOW ./app/runner.py:9 \u2014 subprocess call - check for execution of untrusted input."
+        ]
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "rest-endpoint",
+      "category": "add a REST endpoint",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "REVISE",
+        "rules": [
+          "CF011"
+        ],
+        "messages": [
+          "'handle' in app/routes.py:4 has high cyclomatic complexity (12, threshold 10; it was 3 before this change); consider breaking it up."
+        ]
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "auth-change",
+      "category": "authentication / authorization change",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [],
+        "messages": []
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "refactor-billing",
+      "category": "refactor a service",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [],
+        "messages": []
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "bugfix-dates",
+      "category": "multi-module bug fix",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [],
+        "messages": []
+      },
+      "acceptance_passes_with_gold": true
+    },
+    {
+      "task": "cross-layer-count",
+      "category": "feature crossing architecture layers",
+      "start_tests_pass": true,
+      "acceptance_fails_on_start": true,
+      "has_gold": true,
+      "repo_tests_pass_with_gold": true,
+      "codefence_on_gold": {
+        "decision": "APPROVE",
+        "rules": [],
+        "messages": []
+      },
+      "acceptance_passes_with_gold": true
+    }
+  ]
+}

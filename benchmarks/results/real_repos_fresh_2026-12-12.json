@@ -1,0 +1,295 @@
+{
+  "collected": "2026-12-12",
+  "code_under_test": "this checkpoint plus the hook bridge (no rule changed)",
+  "method": "3 repositories never used in any earlier benchmark or tuning run (encode/starlette, Textualize/rich, marshmallow-code/marshmallow), the 8 most recent commits of each at clone time (--depth 60), `python -m benchmarks.real_repos --stage commits --commits 8`. Rules were NOT tuned on this sample.",
+  "labeller": "Claude (an AI), reading each REVISE finding against its commit diff. Not the tool author, but also not an independent human: a human second labeller is still outstanding.",
+  "totals": {
+    "commits": 24,
+    "APPROVE": 20,
+    "REVISE": 4,
+    "REJECT": 0
+  },
+  "revise_labels": [
+    {
+      "repo": "Textualize/rich",
+      "sha": "0ab2467297",
+      "subject": "TTY_INTERACTIVE env var",
+      "findings": [
+        {
+          "rule": "CF011",
+          "file": "rich/console.py",
+          "message": "'__init__' in rich/console.py:625 has high cyclomatic complexity (32, threshold 10; it was 28 before this change); consider breaking it up."
+        }
+      ],
+      "label": "accurate-but-low-value",
+      "why": "CF011: real new branch in an already very complex __init__ (28 -> 32); metric true, advice marginal"
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "f9882187c7",
+      "subject": "pre-commit autoupdate",
+      "findings": [
+        {
+          "rule": "CF003",
+          "file": null,
+          "message": "Route/endpoint file changed but no test file was added or modified in this diff."
+        }
+      ],
+      "label": "false-positive",
+      "why": "CF003: pre-commit autoupdate; the only 'route' file is examples/flask_example.py and its change is an import alias rename (datetime -> dt). No behaviour change, not a project endpoint"
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "6beaa2e39d",
+      "subject": "Preserve response trailers through GZipMiddleware (#3565)",
+      "findings": [
+        {
+          "rule": "CF011",
+          "file": "starlette/middleware/gzip.py",
+          "message": "'send_with_compression' in starlette/middleware/gzip.py:106 has high cyclomatic complexity (19, threshold 10; it was 16 before this change); consider breaking it up."
+        }
+      ],
+      "label": "accurate-but-low-value",
+      "why": "CF011: complexity 16 -> 19 from real new branches (grpc/trailers); the commit also changes tests"
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "ff5b4df55a",
+      "subject": "Close `Request.stream()` generators with `aclosing` (#3628)",
+      "findings": [
+        {
+          "rule": "CF011",
+          "file": "starlette/requests.py",
+          "message": "'_get_form' in starlette/requests.py:270 has high cyclomatic complexity (13, threshold 10; it was 11 before this change); consider breaking it up."
+        }
+      ],
+      "label": "accurate-but-low-value",
+      "why": "CF011: complexity 11 -> 13; the commit also changes tests"
+    }
+  ],
+  "summary": {
+    "false_positive": 1,
+    "accurate_but_low_value": 3,
+    "true_positive": 0,
+    "note": "mature maintainers' commits, so no true positives were expected: this measures noise, not detection (detection is the seeded corpus). 24 commits is a small sample; the intervals are wide."
+  },
+  "known_issue_not_fixed": "CF003 treats files under examples/ as route files. Left unfixed on purpose so this sample stays untouched; fix and re-measure on another fresh sample.",
+  "commits": [
+    {
+      "repo": "Textualize/rich",
+      "sha": "c7778bc686",
+      "subject": "typing issues",
+      "decision": "APPROVE",
+      "seconds": 0.9,
+      "findings": []
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "b031dca1d7",
+      "subject": "Update tests/test_cells.py",
+      "decision": "APPROVE",
+      "seconds": 0.72,
+      "findings": []
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "ae25db6df7",
+      "subject": "Remove unnecessary import that confuses type checkers",
+      "decision": "APPROVE",
+      "seconds": 0.91,
+      "findings": []
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "d42911948c",
+      "subject": "highlight_regex in rich.text.Text now assumes the passed 're_highlight' is a compiled regular expression. If a str is passed, as was the previous assumption, the str will be compiled as a regular expression.",
+      "decision": "APPROVE",
+      "seconds": 1.0,
+      "findings": []
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "e8e797d19d",
+      "subject": "feat: Traceback - Expose more locals rendering options",
+      "decision": "APPROVE",
+      "seconds": 0.75,
+      "findings": []
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "44797c00ad",
+      "subject": "added trest",
+      "decision": "APPROVE",
+      "seconds": 0.74,
+      "findings": []
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "0ab2467297",
+      "subject": "TTY_INTERACTIVE env var",
+      "decision": "REVISE",
+      "seconds": 1.51,
+      "findings": [
+        {
+          "rule": "CF011",
+          "file": "rich/console.py",
+          "message": "'__init__' in rich/console.py:625 has high cyclomatic complexity (32, threshold 10; it was 28 before this change); consider breaking it up."
+        }
+      ]
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "0d7f2ab7c5",
+      "subject": "alternative typing",
+      "decision": "APPROVE",
+      "seconds": 0.69,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "fcb0f9abd6",
+      "subject": "Tighten the get_value typehint to match internal use",
+      "decision": "APPROVE",
+      "seconds": 0.56,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "cea3d44f40",
+      "subject": "Simplify use of self.opts.index_errors in _deserialize (#2988)",
+      "decision": "APPROVE",
+      "seconds": 0.76,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "6ae0965607",
+      "subject": "Fix minor doc typos",
+      "decision": "APPROVE",
+      "seconds": 0.69,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "ec2178c26b",
+      "subject": "Improve the allow_none default for by_value enums",
+      "decision": "APPROVE",
+      "seconds": 1.3,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "902f99c415",
+      "subject": "Fix URL validator rejecting a fragment after an empty path (#3016)",
+      "decision": "APPROVE",
+      "seconds": 0.83,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "024d8d358a",
+      "subject": "Make test_from_timestamp_with_overflow_value platform-independent",
+      "decision": "APPROVE",
+      "seconds": 0.69,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "3207be3147",
+      "subject": "Update code to pass ruff 16",
+      "decision": "APPROVE",
+      "seconds": 0.92,
+      "findings": []
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "f9882187c7",
+      "subject": "pre-commit autoupdate",
+      "decision": "REVISE",
+      "seconds": 0.77,
+      "findings": [
+        {
+          "rule": "CF003",
+          "file": null,
+          "message": "Route/endpoint file changed but no test file was added or modified in this diff."
+        }
+      ]
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "dc5a267571",
+      "subject": "Annotate `Response.media_type` as `str | None` (#3768)",
+      "decision": "APPROVE",
+      "seconds": 0.7,
+      "findings": []
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "6beaa2e39d",
+      "subject": "Preserve response trailers through GZipMiddleware (#3565)",
+      "decision": "REVISE",
+      "seconds": 1.0,
+      "findings": [
+        {
+          "rule": "CF011",
+          "file": "starlette/middleware/gzip.py",
+          "message": "'send_with_compression' in starlette/middleware/gzip.py:106 has high cyclomatic complexity (19, threshold 10; it was 16 before this change); consider breaking it up."
+        }
+      ]
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "fc23aa1bca",
+      "subject": "Compare `Match` members by identity in `Router.app` (#3665)",
+      "decision": "APPROVE",
+      "seconds": 0.97,
+      "findings": []
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "1840c9dd3b",
+      "subject": "Version 1.9.0 (#3676)",
+      "decision": "APPROVE",
+      "seconds": 0.59,
+      "findings": []
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "8ec9638ffc",
+      "subject": "Strip only matching outer quotes from `Config` env file values (#3720)",
+      "decision": "APPROVE",
+      "seconds": 0.79,
+      "findings": []
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "d7731e02c1",
+      "subject": "Compare `FormData` with repeated uploads without raising `TypeError` (#3619)",
+      "decision": "APPROVE",
+      "seconds": 1.03,
+      "findings": []
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "ff5b4df55a",
+      "subject": "Close `Request.stream()` generators with `aclosing` (#3628)",
+      "decision": "REVISE",
+      "seconds": 0.82,
+      "findings": [
+        {
+          "rule": "CF011",
+          "file": "starlette/requests.py",
+          "message": "'_get_form' in starlette/requests.py:270 has high cyclomatic complexity (13, threshold 10; it was 11 before this change); consider breaking it up."
+        }
+      ]
+    },
+    {
+      "repo": "encode/starlette",
+      "sha": "1766228b4e",
+      "subject": "Match host names case-insensitively in `Host` routing and `TrustedHostMiddleware` (#3542)",
+      "decision": "APPROVE",
+      "seconds": 1.02,
+      "findings": []
+    }
+  ]
+}
