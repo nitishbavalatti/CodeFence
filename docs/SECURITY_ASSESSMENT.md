@@ -15,9 +15,9 @@ double replaced a dependency. **Unverified** = not exercised.
 | PostgreSQL audit log | Measured (local only) | real PostgreSQL 16 started with `pgserver`; **not** a managed/remote service |
 | Anthropic provider, unauthenticated path | Measured | live endpoint returns 401 -> `ProviderError`, key not in message, scan shows `llm_review.status=failed` |
 | Anthropic provider, authenticated path | **Unverified** | no API key; response parsing is tested only against local fakes |
-| Agent adapters (Claude Code, Cursor, Codex, Copilot) | **Simulated** | made-up hook payloads; real agents' enforcement and hook formats are unverified |
+| Agent adapters (Claude Code, Cursor, Codex, Copilot) | **Partial** | [Four live Windows Codex CLI 0.180.0 checks at `e610858`](AGENT_MEDIATION.md). Other agents remain unverified. |
 | GitHub Actions workflow | Measured (lint only) | actionlint 1.7.12 clean; never run on GitHub |
-| Windows, macOS | **Unverified** | not tested |
+| Windows, macOS | **Partial** | See [platform test scope](RELEASE_READINESS.md). The four Codex checks cover Windows only. |
 | Before/after effect on AI-written code | **Unverified** | experiment blocked; see `docs/EVALUATION.md` |
 | `FakeProvider` / fake PG driver unit tests | Mocked | exist alongside, and never stand in for, the measured rows above |
 
@@ -46,7 +46,7 @@ double replaced a dependency. **Unverified** = not exercised.
 3. **Command policy is pattern-based.** Anything the parser cannot resolve is *opaque* and goes to REVIEW; a human must
    decide. It is not a sandbox: it cannot stop a command an operator approves, nor a process an agent starts outside CodeFence.
 4. **Agent adapters give partial mediation.** CodeFence only governs operations an agent routes through its hooks or `cf
-   check-*`. What each real agent exposes is unverified (section 1).
+   check-*`. Live evidence is limited to the four checks linked in section 1.
 5. **Python only.** Bandit, the architecture graph and structural duplicate detection do not analyse other languages.
 6. **Heuristic detectors are heuristics:** CF018 (guessed credentials), CF005 (duplicates), CF011 (complexity).
 7. **CF010 does not report transitive dependencies** a new direct pin pulls in (pip-audit resolves them against today's index, so

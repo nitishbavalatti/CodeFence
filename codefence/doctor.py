@@ -262,7 +262,7 @@ def run_checks(repo_root: str) -> list[Check]:
                   fix="Check PATH and the shell. Review and reinstall with cf install-agent-hooks AGENT, then re-trust."))
     elif agents:
         add(Check("agent-hooks", WARN if os.name == "nt" else OK, f"agent hooks configured: {', '.join(agents)}",
-                  detail="Windows hook protection is NOT WORKING pending real Codex retest." if os.name == "nt"
+                  detail=agent_hooks.WINDOWS_CODEX_STATUS if os.name == "nt" and "codex" in agents
                          else "Check trust, loading and enforcement inside the client."))
     else:
         add(Check("agent-hooks", INFO, "no agent hooks installed",

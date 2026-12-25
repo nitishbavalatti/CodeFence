@@ -9,7 +9,6 @@ Rules (each has a test):
   * Idempotent: installing twice leaves one entry. Uninstall removes only entries carrying the marker
     command, and leaves the rest of the file (and the file, if anything else is in it) alone.
   * Shell-specific wrappers propagate stdin and normalize failures to exit 2.
-    Windows client enforcement remains unverified after a confirmed fail-open.
   * Hook configuration is user-controlled. An agent run with hooks disabled, or on a surface that does not
     load them, is not mediated. `cf doctor` reports whether the config is present; it cannot report that
     the agent is actually loading it.
@@ -29,6 +28,14 @@ from dataclasses import dataclass
 from codefence.hook_bridge import AGENTS
 
 TIMEOUT_SECONDS = 30
+WINDOWS_CODEX_STATUS = (
+    "Windows Codex CLI 0.180.0 (CodeFence e610858), four live checks only. "
+    "git status was allowed. Get-Content .env was blocked before execution. "
+    "apply_patch on .env was blocked. apply_patch creating notes.txt was allowed. "
+    "The desktop app, other versions, other tools and other agents remain unverified. "
+    "CodeFence cannot tell whether your hook is trusted or working. "
+    "Check /hooks and verify these four actions in a disposable repository with a dummy .env."
+)
 
 # agent -> repo-relative config file
 CONFIG_PATHS = {

@@ -1,8 +1,12 @@
 # CodeFence v1 release audit
 
-**Windows hook protection is NOT WORKING pending a successful retest in real Codex.**
-A trusted Codex CLI 0.180.0 hook returned 1 and both actions ran, including a secret-file read.
-The replacement has shell-level tests only. Do not rely on it to protect sensitive data.
+**Windows Codex CLI 0.180.0 at CodeFence commit `e610858`** passed four live checks.
+The hook allowed `git status` and blocked `Get-Content .env` before execution.
+It blocked `apply_patch` on `.env` and allowed `apply_patch` creating `notes.txt`.
+
+These results cover only those four actions. The desktop app, other Codex versions, other tools
+and other agents remain unverified. CodeFence cannot tell whether your hook is trusted or working.
+Check `/hooks` and verify the four actions in a disposable repository with a dummy `.env`.
 
 **Release candidate. Further validation required.** The following results supersede
 earlier checkpoints. The real-agent before/after study remains open. No live model
@@ -62,7 +66,7 @@ Partial means that a material part of the criterion lacks evidence.
 |---|---|---|
 | Fresh environment install | Verified | New uv venv on 3.12.16, `uv pip install -e '.[dev]' pytest-xdist`, `uv pip check`, all seven entry points with --help from outside the source tree. Local editable installation only. |
 | Documented CLI behavior | Verified | tests/test_docs.py, tests/integration/test_v1_doctor_explain.py, docs/05_API.md and local init, doctor, policy validate and explain calls. All 73 rule explanations checked in both forms. |
-| Enforced boundaries within a documented threat model | Partially verified | tests/integration/test_session.py, test_injection_origins.py and test_external_scanners.py. See [isolation](ISOLATED_SESSIONS.md) and [adapter limits](AGENT_MEDIATION.md). Filesystem isolation requires strict mode. Vendor delivery remains unverified. |
+| Enforced boundaries within a documented threat model | Partially verified | tests/integration/test_session.py, test_injection_origins.py and test_external_scanners.py. See [isolation](ISOLATED_SESSIONS.md) and [adapter limits](AGENT_MEDIATION.md). Filesystem isolation requires strict mode. Live hook evidence covers only the four Windows Codex CLI checks above. |
 | Explainable constitution defaults | Verified | tests/test_constitution.py, tests/test_stage36_policy_trust.py, tests/test_profile_facts.py, docs/SCORING.md and codefence/data/default_policy.yaml. Evidence and committed defaults drive decisions. Weights are judgment calls without outcome calibration. |
 | Stable IDs, fingerprints, baseline and auditable suppressions | Verified | tests/test_stage32_rule_ids.py, tests/test_stage33_suppression.py, tests/integration/test_v1_baseline.py and tests/test_v1_audit_integrity.py. Architecture baselines remain separate. |
 | Machine JSON, exit codes and valid SARIF | Verified | tests/integration/test_v1_check_exit_codes.py and tests/test_stage34_sarif.py validate CLI behavior and the SARIF 2.1.0 schema. Local fixture emitted CF044 and CF045 on line 1. Hosted ingestion is separate. |
@@ -110,7 +114,7 @@ The before/after scan now excludes evaluator-owned acceptance tests.
 * The three original Windows errors were fixed by using binary file opens with
   regular-file checks, the active interpreter for internal pytest runs and Git-style
   graph paths. No full native Windows or macOS run, managed PostgreSQL verification,
-  authenticated Anthropic or Gemini call, live vendor agent, hosted workflow or
+  authenticated Anthropic or Gemini call, broader live agent coverage, hosted workflow or
   independent human review is claimed. WSL2 results count as Linux only.
 * License choice, package publishing, the GitHub App and hosted product features
   remain outside this work. The original local audit database is omitted from the

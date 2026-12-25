@@ -34,14 +34,29 @@ def test_readme_links_to_the_disclosure():
     assert "docs/AGENT_MEDIATION.md" in readme
 
 
-def test_the_doc_does_not_claim_real_agent_verification_the_project_has_not_done():
-    """The bridge is tested with simulated payloads only. Flip this deliberately, with evidence, when that changes."""
-    assert "not verified against any real agent" in DOC
+def test_live_evidence_is_limited_to_four_windows_codex_checks():
+    from codefence.agent_hooks import WINDOWS_CODEX_STATUS
+
+    root = pathlib.Path(__file__).resolve().parents[1]
+    for text in (DOC, (root / "README.md").read_text(encoding="utf-8"),
+                 (root / "docs/RELEASE_READINESS.md").read_text(encoding="utf-8"), WINDOWS_CODEX_STATUS):
+        plain = " ".join(text.replace("`", "").split())
+        for phrase in ("Windows Codex CLI 0.180.0", "e610858", "git status", "Get-Content .env",
+                       "before execution", "apply_patch on .env", "apply_patch creating notes.txt",
+                       "desktop app", "other tools", "other agents remain unverified",
+                       "cannot tell whether your hook is trusted or working", "/hooks"):
+            assert phrase in plain
+        assert "NOT WORKING" not in plain
     assert "simulated" in DOC
     rows = [ln for ln in DOC.splitlines() if ln.startswith("| Claude Code |") or ln.startswith("| Cursor |")
             or ln.startswith("| Codex CLI |") or ln.startswith("| GitHub Copilot |")
             or ln.startswith("| Gemini CLI |")]
-    assert len(rows) == 5 and all(r.rstrip().endswith("**no** |") for r in rows)
+    assert len(rows) == 5
+    for row in rows:
+        if row.startswith("| Codex CLI |"):
+            assert "Four checks only" in row and "e610858" in row
+        else:
+            assert row.rstrip().endswith("**no** |")
 
 
 def test_doctor_disclosure_matches_every_bridge_and_operation():

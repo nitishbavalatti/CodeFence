@@ -835,11 +835,10 @@ def _build_cli(agent_name: str) -> click.Group:
             click.echo(f"  {notes[name]}")
         if os.name == "nt" and agent in ("codex", "all"):
             click.echo("Warning: .codex/hooks.json contains a machine-specific cf.exe path. Do not commit it.")
+            click.echo(agent_hooks.WINDOWS_CODEX_STATUS)
         if os.name != "nt" or agent != "codex":
             click.echo("Other agents and POSIX hooks require cf on the agent's PATH.")
         click.echo("Run cf doctor and verify both allow and deny inside the client.")
-        if os.name == "nt":
-            click.echo("Windows hook protection is NOT WORKING pending a real Codex retest.")
         click.echo("Not mediated: tools with no file/command/URL argument (and MCP tools). `cf scan` still judges the resulting diff.")
 
     @cli.command("uninstall-agent-hooks")
@@ -1162,7 +1161,7 @@ def _build_cli(agent_name: str) -> click.Group:
                     click.echo(f"    {c.detail}")
                 if c.fix and c.status != "ok":
                     click.echo(f"    → {c.fix}")
-            click.echo("\nAdapter capabilities (simulated hooks only, installation and delivery unverified)")
+            click.echo("\nAdapter capabilities (verify hook delivery in your client)")
             click.echo(doctor.mediation_table())
             click.echo("Partial requires recognized pre-action events. Shell commands do not imply install or network coverage.")
             n_fail = sum(c.status == "fail" for c in checks)

@@ -23,8 +23,8 @@ Design rules (each has a test in tests/test_hook_bridge.py):
   * What is not mediated is stated, not hidden: tools with no file / command / URL argument (and MCP tools)
     pass through un-judged. `cf scan` still judges the resulting diff.
 
-Payload shapes come from each vendor's public documentation (read 2026-12-12). They have NOT been exercised
-against the real tools by this project; see docs/AGENT_MEDIATION.md for the verification status.
+Payload shapes come from vendor documentation. See docs/AGENT_MEDIATION.md for the four
+live Windows Codex CLI checks and the limits of that evidence.
 """
 
 from __future__ import annotations

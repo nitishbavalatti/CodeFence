@@ -134,9 +134,13 @@ def test_codex_literal_path_and_missing_launcher(tmp_path, monkeypatch):
 def test_doctor_checks_real_windows_commands_and_rejects_legacy(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(["cf.exe", "init"], cwd=tmp_path, input=b"", check=True, timeout=60)
-    for agent in agent_hooks.AGENTS:
-        agent_hooks.install(str(tmp_path), agent)
-    assert agent_hooks.command_issues(str(tmp_path)) == []
+    install = subprocess.run(["cf.exe", "install-agent-hooks", "all"], cwd=tmp_path,
+                             capture_output=True, check=True, timeout=60)
+    doctor = subprocess.run(["cf.exe", "doctor"], cwd=tmp_path, capture_output=True, timeout=90)
+    for output in (install.stdout, doctor.stdout):
+        assert agent_hooks.WINDOWS_CODEX_STATUS.encode() in output
+        assert b"NOT WORKING" not in output and b"simulated hooks only" not in output
+    assert b"agent hooks configured:" in doctor.stdout
     path = tmp_path / ".codex/hooks.json"
     data = json.loads(path.read_text())
     entry = data["hooks"]["PreToolUse"][0]["hooks"][0]
