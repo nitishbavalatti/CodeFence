@@ -296,8 +296,8 @@ def make_decision(
     if tests.inconclusive_reason:
         # Fail safe: a run that never finished says nothing about the change. Never an APPROVE.
         revise_triggers.append(
-            f"The test suite did not complete ({tests.inconclusive_reason}), so the change was NOT verified. "
-            f"Raise `timeouts.tests_seconds` in the policy if the suite is legitimately slow."
+            f"The test suite did not complete ({tests.inconclusive_reason}), so the change was NOT verified."
+            + (" Raise `timeouts.tests_seconds` if the suite is legitimately slow." if tests.timed_out else "")
         )
         risk.testing += w["test_unfinished"]
     elif tests.ran and not tests.all_passed:
@@ -354,7 +354,7 @@ def make_decision(
             "ran": tests.ran, "passed": tests.passed, "failed": tests.failed,
             "errored": tests.errors, "skipped_reason": tests.skipped_reason,
             "timed_out": tests.timed_out, "inconclusive_reason": tests.inconclusive_reason,
-            "isolation": tests.isolation,
+            "isolation": tests.isolation, "interpreter": tests.interpreter,
         },
     }
 

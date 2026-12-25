@@ -22,6 +22,19 @@ from dataclasses import dataclass
 from typing import Mapping, Sequence
 
 
+def project_python() -> str:
+    """Use the activated environment, otherwise the interpreter running CodeFence.
+
+    Keep venv symlinks intact. Never search a checkout or PATH for a Python launcher.
+    """
+    env = os.environ.get("VIRTUAL_ENV")
+    if env and os.path.isabs(env):
+        if os.path.normcase(os.path.normpath(env)) == os.path.normcase(sys.prefix):
+            return sys.executable
+        return os.path.join(env, "Scripts", "python.exe") if os.name == "nt" else os.path.join(env, "bin", "python")
+    return sys.executable
+
+
 def find_tool(name: str) -> str | None:
     """Locate an external scanner (bandit, pip-audit) and return an absolute path, or None.
 

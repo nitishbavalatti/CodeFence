@@ -3,6 +3,9 @@
 from codefence.exitcodes import JSON_SCHEMA_VERSION
 import os
 import sqlite3
+import subprocess
+import venv
+from pathlib import Path
 
 import pytest
 import yaml
@@ -14,6 +17,36 @@ from .test_v1_failsafe import set_policy
 
 def checks(proc):
     return {c["id"]: c for c in proc.json()["checks"]}
+
+
+def test_project_venv_with_spaces(h, repo, tmp_path):
+    root = tmp_path / "project venv with spaces"
+    venv.EnvBuilder(with_pip=False).create(root)
+    python = root / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    env = {"VIRTUAL_ENV": str(root), "PYTHONPATH": None}
+    (repo / "test_runtime.py").write_text(
+        "import sys\nfrom pathlib import Path\n\ndef test_runtime():\n"
+        "    Path('ran.txt').write_text(sys.executable, encoding='utf-8')\n")
+
+    # The new environment lacks pytest, even though CodeFence's own Python has it.
+    doctor = h.cf("doctor", "--json", cwd=repo, env=env)
+    check = checks(doctor)["pytest"]
+    assert doctor.code == 3 and check["status"] == "fail" and str(python) in check["detail"]
+    scan = h.cf("scan", "--json", "--no-llm", cwd=repo, env=env)
+    findings = scan.json()["findings"]
+    result = findings["structured_findings"]["test_result"]
+    assert scan.code == 2 and result["interpreter"] == str(python) and not result["ran"]
+    assert "pytest is not installed" in result["inconclusive_reason"]
+    assert any(f["rule_id"] == "CF017" for f in findings["rule_findings"])
+
+    # Reuse the test runner's installed packages offline, keeping the new interpreter.
+    site = subprocess.check_output([python, "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"], text=True)
+    (Path(site.strip()) / "test-deps.pth").write_text(str(Path(pytest.__file__).parents[1]) + "\n")
+    check = checks(h.cf("doctor", "--json", cwd=repo, env=env))["pytest"]
+    assert check["status"] == "ok" and str(python) in check["detail"]
+    scan = h.cf("scan", "--no-llm", cwd=repo, env=env)
+    assert scan.code == 0 and f"Test interpreter: {python}" in scan.stdout, scan.out
+    assert (repo / "ran.txt").read_text(encoding="utf-8") == str(python)
 
 
 def test_a_healthy_repository_passes(h, repo):

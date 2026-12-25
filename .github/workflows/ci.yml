@@ -61,6 +61,7 @@ jobs:
         run: >-
           python -m pytest -q -rs -p no:randomly -n 4 --timeout=200
           tests/test_platform_io.py
+          tests/integration/test_v1_doctor_explain.py::test_project_venv_with_spaces
           tests/test_docs.py
           tests/test_readiness_cases.py
           tests/test_stage32_rule_ids.py

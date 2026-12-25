@@ -891,6 +891,10 @@ def network_isolation_available() -> bool:
     return _NETNS_AVAILABLE
 
 
+# Policy checks use this fixed command. The executable is bound only after authorization.
+PYTEST_COMMAND = "python3 -m pytest -q"
+
+
 def run_in_sandbox(
     command: str,
     cwd: str,
@@ -910,13 +914,11 @@ def run_in_sandbox(
     if decision.decision == Decision.REVIEW and not force:
         return result
 
-    from codefence.procutil import run_bounded
+    from codefence.procutil import project_python, run_bounded
 
     argv = shlex.split(command)
-    # The trusted test engine checks this exact command against policy. Windows
-    # venvs provide python.exe, while python3 may be a Store launcher alias.
-    if os.name == "nt" and force and argv == ["python3", "-m", "pytest", "-q"]:
-        argv[0] = sys.executable
+    if force and command == PYTEST_COMMAND:
+        argv[0] = project_python()
     if isolate_network and network_isolation_available():
         argv = ["unshare", "--user", "--map-root-user", "--net", sys.executable, "-m", "codefence._isolated_exec", "--", *argv]
         result.isolation = "network-namespace"

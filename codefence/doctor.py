@@ -19,7 +19,7 @@ import sys
 from dataclasses import dataclass
 from typing import Any
 
-from codefence.procutil import find_tool, run_bounded
+from codefence.procutil import find_tool, project_python, run_bounded
 
 OK, INFO, WARN, FAIL = "ok", "info", "warn", "fail"
 
@@ -145,10 +145,15 @@ def run_checks(repo_root: str) -> list[Check]:
         add(Check("pip-audit", OK if ok else WARN, f"pip-audit: {ver}" if ok else f"pip-audit unavailable ({ver})",
                   detail="" if ok else "Known-vulnerable dependencies cannot be detected; scans say so but do not block.",
                   fix="" if ok else "`pip install pip-audit` (it needs network access to a vulnerability database)."))
-    ok, ver = _probe(["python3", "-m", "pytest", "--version"], repo_root)
-    add(Check("pytest", OK if ok else WARN, f"pytest: {ver}" if ok else "pytest is not available to python3",
-              detail="" if ok else "The repository's test suite cannot be run by `cf scan`.",
-              fix="" if ok else "`pip install pytest` in the environment `python3` resolves to."))
+    python = project_python()
+    if cfg.get("security.test_isolation", "auto") == "strict" and python != sys.executable:
+        add(Check("pytest", FAIL, "Strict isolation requires running CodeFence from the selected test interpreter",
+                  detail=f"Test interpreter: {python}", fix="Install CodeFence in the active environment."))
+    else:
+        ok, ver = _probe([python, "-m", "pytest", "--version"], repo_root)
+        add(Check("pytest", OK if ok else FAIL, f"pytest: {ver}" if ok else "Cannot run pytest",
+                  detail=f"Test interpreter: {python}",
+                  fix="" if ok else "Activate the project's Python environment and install pytest there."))
 
     # ---- LLM reviewer
     if cfg.get("llm_reviewer.enabled", True):

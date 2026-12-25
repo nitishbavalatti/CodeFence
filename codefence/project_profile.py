@@ -281,7 +281,7 @@ def build_profile(repo_root: str, cfg: Any | None = None) -> ProjectProfile:
         ev = [f"pytest in {deps['pytest']}"] if "pytest" in deps else ["pytest.ini / conftest.py present"]
         prof.test_runner = Detection("pytest", "high", ev)
     elif has_tests_dir:
-        prof.test_runner = Detection("pytest (assumed)", "low", ["test files exist but no runner is declared; CodeFence runs `python3 -m pytest`"])
+        prof.test_runner = Detection("pytest (assumed)", "low", ["test files exist but no runner is declared; CodeFence runs pytest with the selected Python"])
         prof.assumptions.append("Test files were found but no test runner is declared: pytest is assumed (it also runs unittest-style tests).")
     else:
         prof.assumptions.append("No tests were found: CodeFence will report 'no tests collected', not a pass.")

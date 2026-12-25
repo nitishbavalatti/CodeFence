@@ -10,12 +10,14 @@ without adding or updating any test file, per policy.
 from __future__ import annotations
 
 import re
+import sys
 from dataclasses import dataclass
 
 from codefence.change_engine import _in_example_dir
 from codefence.config import CodeFenceConfig
 from codefence.git_integration import Diff
-from codefence.sandbox import PermissionEngine, run_in_sandbox
+from codefence.procutil import project_python
+from codefence.sandbox import PYTEST_COMMAND, Decision, PermissionEngine, run_in_sandbox
 
 _SUMMARY_RE = re.compile(
     r"(?P<passed>\d+) passed|(?P<failed>\d+) failed|(?P<errors>\d+) error"
@@ -37,6 +39,8 @@ class TestRunReport:
     isolation: str = "none"
     # Set when isolation was REQUIRED by policy but unavailable, so the suite was deliberately not run.
     isolation_blocked: str | None = None
+    interpreter: str | None = None
+    launch_error: str | None = None
 
     @property
     def inconclusive_reason(self) -> str | None:
@@ -45,16 +49,18 @@ class TestRunReport:
         A run that was killed by the time budget, or that pytest itself aborted
         (exit 2 interrupted, 3 internal error, 4 usage error) without reporting any
         result, is NOT a pass: 'zero failures' only counts when the suite finished."""
+        if self.launch_error:
+            return self.launch_error
         if self.isolation_blocked:
             return self.isolation_blocked
         if not self.ran:
             return None
         if self.timed_out:
             return "the test run exceeded its time budget and was killed"
-        if self.returncode not in (0, 1, 5) and self.failed == 0 and self.errors == 0:
-            return f"pytest aborted with exit code {self.returncode} before reporting results"
         if self.returncode is None:
             return "the test run produced no exit status"
+        if self.returncode not in (0, 5) and self.failed == 0 and self.errors == 0:
+            return f"pytest exited with code {self.returncode} without reporting a failure or error count"
         return None
 
     @property
@@ -89,30 +95,44 @@ def run_tests(
     from codefence.sandbox import network_isolation_available
 
     engine = engine or PermissionEngine()
+    python = project_python()
     if isolation == "required" and not network_isolation_available():
         return TestRunReport(
-            ran=False, isolation_blocked=(
+            ran=False, interpreter=python, isolation_blocked=(
                 "`security.test_isolation: required` but no network isolation is available on this platform, so the test "
                 "suite was deliberately NOT run (repository code would have had network access)"))
     if isolation == "strict":
         from codefence.isolation import isolated_tests
         from codefence.sandbox import SandboxResult
+        decision = engine.evaluate_command(PYTEST_COMMAND)
+        if decision.decision == Decision.BLOCK:
+            return TestRunReport(False, interpreter=python, launch_error=f"pytest blocked: {decision.reason}")
+        if python != sys.executable:
+            return TestRunReport(False, interpreter=python, isolation_blocked=(
+                "Strict isolation requires running CodeFence from the selected test interpreter"))
         try:
             run = isolated_tests(cfg or CodeFenceConfig.load(repo_root), timeout)
-            if not run.timed_out and (run.returncode not in (0, 1, 5) or
-                                      (run.returncode != 5 and not _SUMMARY_RE.search(run.stdout))):
-                raise RuntimeError("sandbox setup or test collection failed")
-            result = SandboxResult("pytest", engine.evaluate_command("python3 -m pytest -q"), executed=True,
+            result = SandboxResult("pytest", decision, executed=True,
                                    timed_out=run.timed_out, isolation="filesystem-and-network",
                                    returncode=run.returncode, stdout=run.stdout, stderr=run.stderr)
         except Exception as exc:
-            return TestRunReport(ran=False, isolation_blocked=f"Strict test isolation failed ({type(exc).__name__})")
+            return TestRunReport(False, interpreter=python,
+                                 isolation_blocked=f"Strict test isolation or pytest startup failed ({type(exc).__name__})")
     else:
-        result = run_in_sandbox("python3 -m pytest -q", cwd=repo_root, engine=engine, timeout=timeout, force=True,
+        result = run_in_sandbox(PYTEST_COMMAND, cwd=repo_root, engine=engine, timeout=timeout, force=True,
                                 isolate_network=isolation in ("auto", "required"))
 
     if not result.executed:
-        return TestRunReport(ran=False, skipped_reason=result.decision.reason or result.stderr)
+        reason = result.stderr or result.decision.reason
+        return TestRunReport(False, interpreter=python, launch_error=f"Could not start pytest: {reason}")
+
+    if result.returncode == 1 and not result.stdout and "No module named pytest" in result.stderr:
+        return TestRunReport(False, interpreter=python, returncode=1, isolation=result.isolation,
+                             launch_error="pytest is not installed in the selected Python environment")
+    if isolation == "strict" and not result.timed_out and (
+        result.returncode not in (0, 1, 5) or (result.returncode != 5 and not _SUMMARY_RE.search(result.stdout))
+    ):
+        return TestRunReport(False, interpreter=python, isolation_blocked="Strict sandbox setup or pytest collection failed")
 
     output = result.stdout + "\n" + result.stderr
     passed = failed = errors = 0
@@ -125,7 +145,7 @@ def run_tests(
             errors = int(match.group("errors"))
 
     return TestRunReport(
-        ran=True, returncode=result.returncode, passed=passed, failed=failed,
+        ran=True, interpreter=python, returncode=result.returncode, passed=passed, failed=failed,
         errors=errors, raw_output=output, timed_out=result.timed_out, isolation=result.isolation,
     )
 

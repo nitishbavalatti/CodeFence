@@ -101,6 +101,9 @@ class ValidationResult:
             kind = f" ({status})" if status and status != "failed" else ""
             review = f"failed{kind}: {reason}"
         lines = [f"CodeFence decision: {self.decision}", f"AI review (advisory): {review}", ""]
+        tests = self.findings.get("structured_findings", {}).get("test_result", {})
+        if tests.get("interpreter"):
+            lines.append(f"Test interpreter: {tests['interpreter']}")
         if self.reasons:
             lines.append("Reasons:")
             for r in self.reasons:

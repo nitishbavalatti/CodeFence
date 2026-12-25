@@ -448,8 +448,12 @@ reading other files itself (that is `check-read`, in agents whose hooks support 
   vulnerability scanning against `requirements.txt` (degrades gracefully,
   never blocks the pipeline, if pip-audit isn't installed or has no
   network access to its vulnerability database).
-- **Test Engine** — runs the repo's own `pytest` suite and flags new
-  route/endpoint files with no accompanying test.
+- **Test Engine** — `cf scan` and `cf doctor` show the Python selected for pytest.
+  They prefer the activated virtual environment (`VIRTUAL_ENV`), then the Python running CodeFence.
+  Activate the project environment before running either command. Strict isolation requires running
+  CodeFence from that environment. If pytest cannot start, the scan reports an incomplete check
+  (CF017). Explicit `--no-tests` and an empty suite remain distinct from a startup failure.
+  CodeFence also flags new route files with no accompanying test.
 - **LLM Reviewer** *(optional, advisory)* — uses the configured provider for a second opinion.
   A missing API key skips the review.
   Repository content sent to it is wrapped and explicitly marked as
