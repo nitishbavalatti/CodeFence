@@ -1,9 +1,38 @@
 """The reviewer through the real CLI: advisory only, failures visible, provider chosen by policy."""
 
 import yaml
+from click.testing import CliRunner
+
+from codefence.cli import main
+from codefence.llm_provider import PROVIDERS, FakeProvider, ProviderTimeoutError
 
 from .harness import SECRET_LINE
 from .test_v1_failsafe import set_policy
+
+
+def test_plain_scan_reports_review_without_changing_approval(h, repo, monkeypatch):
+    assert yaml.safe_load((repo / ".codefence/policy.yaml").read_text())["timeouts"]["llm_seconds"] == 90
+    set_policy(h, repo, {"llm_reviewer": {"provider": "fake"}})
+    (repo / "app/ok.py").write_text("def fine():\n    return 1\n")
+    fake = FakeProvider(replies=["Needs work. REJECT."])
+    monkeypatch.setitem(PROVIDERS, "fake", lambda: fake)
+    monkeypatch.setenv("CODEFENCE_CACHE_DIR", str(h.cache_dir))
+
+    def scan(*args):
+        result = CliRunner().invoke(main, ["scan", "--no-tests", "--path", str(repo), *args])
+        assert result.exit_code == 0 and "CodeFence decision: APPROVE" in result.output, result.output
+        return result.output
+
+    assert "AI review (advisory): skipped" in scan("--no-llm")
+    assert not fake.calls
+    report = scan()
+    assert "AI review (advisory): ran (fake, suggested decision: REJECT)" in report
+    assert "Needs work. REJECT." in report and fake.calls[0]["timeout"] == 90
+    fake.replies = ["No opinion."]
+    assert "ran (fake, suggested decision: none)" in scan()
+    fake.fail_with = ProviderTimeoutError("HTTP request timed out")
+    report = scan()
+    assert "AI review (advisory): failed (timeout)" in report and "HTTP request timed out" in report
 
 
 def test_fake_provider_via_policy_runs_offline_and_is_reported(h, repo):

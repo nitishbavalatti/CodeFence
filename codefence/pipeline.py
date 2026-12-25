@@ -23,7 +23,7 @@ from codefence.audit import get_audit_log
 from codefence.baseline import BASELINE_REL, apply_baseline, load_baseline
 from codefence.change_engine import run_minimal_change_engine
 from codefence.confidentiality import ConfidentialityBoundary
-from codefence.config import CodeFenceConfig
+from codefence.config import DEFAULT_LLM_SECONDS, CodeFenceConfig
 from codefence.decision_engine import Decision, make_decision, render_feedback  # noqa: F401  (re-exported)
 from codefence.findings import build_findings
 from codefence.git_integration import build_llm_safe_patch, get_diff, has_commits, is_git_repo, ref_exists
@@ -87,7 +87,20 @@ class ValidationResult:
         return exitcodes.DECISION_EXIT.get(self.decision, exitcodes.REJECT)
 
     def render_text(self) -> str:
-        lines = [f"CodeFence decision: {self.decision}", ""]
+        llm = self.findings.get("llm_review") or {}
+        status = llm.get("status")
+        if llm.get("ran"):
+            suggestion = llm.get("suggested_decision") or "none"
+            review = f"ran ({llm.get('provider') or 'unknown provider'}, suggested decision: {suggestion})"
+        elif not llm or status in ("disabled", "unconfigured"):
+            review = "skipped"
+            if llm.get("skipped_reason"):
+                review += f" ({llm['skipped_reason']})"
+        else:
+            reason = llm.get("skipped_reason") or "no reason provided"
+            kind = f" ({status})" if status and status != "failed" else ""
+            review = f"failed{kind}: {reason}"
+        lines = [f"CodeFence decision: {self.decision}", f"AI review (advisory): {review}", ""]
         if self.reasons:
             lines.append("Reasons:")
             for r in self.reasons:
@@ -134,8 +147,7 @@ class ValidationResult:
             lines.append("Blocked from agent context (never read):")
             for b in blocked:
                 lines.append(f"  - {b['path']}")
-        llm = self.findings.get("llm_review")
-        if llm and llm.get("ran"):
+        if llm.get("ran") and llm.get("comments"):
             lines.append("")
             lines.append("LLM Reviewer (advisory):")
             lines.append(f"  {llm.get('comments', '')}")
@@ -362,7 +374,7 @@ def run_validation(
             findings_summary="\n".join(findings_summary_lines) or "(none)",
             enabled=cfg.get("llm_reviewer.enabled", True),
             model=cfg.get("llm_reviewer.model", "claude-sonnet-4-6"),
-            timeout=cfg.get("timeouts.llm_seconds", 30),
+            timeout=cfg.get("timeouts.llm_seconds", DEFAULT_LLM_SECONDS),
             provider=cfg.get("llm_reviewer.provider", "anthropic"),
         )
 

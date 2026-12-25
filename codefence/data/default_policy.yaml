@@ -136,9 +136,9 @@ performance:
 timeouts:                   # time budgets, in seconds (> 0, and capped: tests 3600, bandit 1800, pip_audit 600, llm 300; larger is an error). A check that exceeds its budget is killed and reported
   external_seconds: 60
   tests_seconds: 120        # as INCOMPLETE (never as a pass): tests -> CF017 (REVISE), bandit -> CF013 (REVISE).
-  bandit_seconds: 60        # pip-audit and the LLM reviewer are optional/network-bound: on timeout they are
-  pip_audit_seconds: 30     # reported as skipped (visibly) rather than blocking.
-  llm_seconds: 30
+  bandit_seconds: 60
+  pip_audit_seconds: 30     # A pip-audit timeout is reported as skipped.
+  llm_seconds: 90           # A review timeout is reported as failed and stays advisory.
 
 permissions:
   # Writing these files needs a human (`cf check-write` answers REVIEW, not ALLOW): their content EXECUTES in CI

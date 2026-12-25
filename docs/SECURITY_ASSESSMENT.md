@@ -14,6 +14,7 @@ double replaced a dependency. **Unverified** = not exercised.
 | SQLite audit log and hash chain | Measured | tests, incl. concurrent writers |
 | PostgreSQL audit log | Measured (local only) | real PostgreSQL 16 started with `pgserver`; **not** a managed/remote service |
 | Anthropic provider, unauthenticated path | Measured | live endpoint returns 401 -> `ProviderError`, key not in message, scan shows `llm_review.status=failed` |
+| Gemini reviewer | One successful live call | Windows, `gemini-3.8-flash`, 90-second budget after a 30-second timeout |
 | Anthropic provider, authenticated path | **Unverified** | no API key; response parsing is tested only against local fakes |
 | Agent adapters (Claude Code, Cursor, Codex, Copilot) | **Partial** | [Four live Windows Codex CLI 0.180.0 checks at `e610858`](AGENT_MEDIATION.md). Other agents remain unverified. |
 | GitHub Actions workflow | Measured (lint only) | actionlint 1.7.12 clean; never run on GitHub |

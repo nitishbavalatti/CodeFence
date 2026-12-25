@@ -89,7 +89,9 @@ Scanner availability mocks now target procutil.shutil.which after removal of an
 unused import. Missing-tool assertions are unchanged. Policy version tests now
 require v2 for new policies, keep legacy v1 handling and reject future v3.
 A 12.9 CPU-second similarity regression triggered the existing 10 second limit. A character-count prefilter now skips impossible comparisons while preserving the original budget and threshold. Unicode and threshold ties have a separate equivalence test.
-The mock provider timeout is distinguished from other HTTP failures.
+One real Gemini reviewer call succeeded on Windows with `gemini-3.8-flash` and a 90-second
+budget after a 30-second timeout. The default is now 90 seconds. Anthropic review remains
+unverified against the real API. Automated tests use mocked HTTP for both providers.
 The before/after scan now excludes evaluator-owned acceptance tests.
 
 ## Remaining limits
@@ -114,7 +116,7 @@ The before/after scan now excludes evaluator-owned acceptance tests.
 * The three original Windows errors were fixed by using binary file opens with
   regular-file checks, the active interpreter for internal pytest runs and Git-style
   graph paths. No full native Windows or macOS run, managed PostgreSQL verification,
-  authenticated Anthropic or Gemini call, broader live agent coverage, hosted workflow or
+  authenticated Anthropic call, broader live agent coverage, hosted workflow or
   independent human review is claimed. WSL2 results count as Linux only.
 * License choice, package publishing, the GitHub App and hosted product features
   remain outside this work. The original local audit database is omitted from the

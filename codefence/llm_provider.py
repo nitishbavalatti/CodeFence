@@ -9,7 +9,7 @@ Providers:
   * `anthropic`  the Anthropic Messages API over HTTPS (needs ANTHROPIC_API_KEY).
   * `gemini`     the Gemini Developer API (`generateContent`, key in the `x-goog-api-key` HEADER, from GEMINI_API_KEY or
                  GOOGLE_API_KEY). There is deliberately NO default model: Gemini model names change quickly, so the
-                 policy must name one (`llm_reviewer.model`). Never exercised against the real service.
+                 policy must name one (`llm_reviewer.model`).
   * `fake`       a deterministic, offline test double: scripted replies, optional delay/failure.
                  For tests and demos; it proves the abstraction without a network. It can also be
                  selected in policy (`llm_reviewer.provider: fake`) with the reply taken from the

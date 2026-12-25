@@ -24,6 +24,19 @@ def test_ok_path_records_provider_and_parses_the_advisory_suggestion():
     assert (v.ran, v.status, v.provider, v.suggested_decision) == (True, "ok", "fake", "REVISE")
     assert v.latency_ms is not None and v.skipped_reason is None
     assert len(fake.calls) == 1 and fake.calls[0]["system"] == SYSTEM_PROMPT and fake.calls[0]["max_tokens"] == 500
+    assert fake.calls[0]["timeout"] == 90
+
+
+@pytest.mark.parametrize("status,expected", [
+    ("disabled", "skipped"), ("unconfigured", "skipped"),
+    ("malformed", "failed (malformed)"), ("failed", "failed: example reason"),
+])
+def test_plain_review_status_includes_reason(status, expected):
+    from codefence.pipeline import ValidationResult
+
+    review_data = {"ran": False, "status": status, "skipped_reason": "example reason"}
+    report = ValidationResult("APPROVE", findings={"llm_review": review_data}).render_text()
+    assert f"AI review (advisory): {expected}" in report and "example reason" in report
 
 
 def test_the_prompt_sent_to_any_provider_keeps_repo_content_inside_untrusted_tags():

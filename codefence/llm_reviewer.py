@@ -34,6 +34,7 @@ from dataclasses import dataclass
 
 import requests  # noqa: F401  (kept importable here: tests patch `codefence.llm_reviewer.requests.post`)
 
+from codefence.config import DEFAULT_LLM_SECONDS
 from codefence.llm_provider import (
     ANTHROPIC_API_URL, DEFAULT_MODEL, LLMProvider, ProviderError, get_provider,   # noqa: F401  (ANTHROPIC_API_URL: kept importable from here)
 )
@@ -150,7 +151,7 @@ def review_with_llm(
     api_key: str | None = None,
     model: str = DEFAULT_MODEL,
     enabled: bool = True,
-    timeout: float = 30,
+    timeout: float = DEFAULT_LLM_SECONDS,
     provider: "LLMProvider | str | None" = "anthropic",
 ) -> ReviewVerdict:
     """Advisory review through a provider. Never raises: every failure becomes a ReviewVerdict whose

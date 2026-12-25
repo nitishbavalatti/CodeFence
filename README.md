@@ -176,8 +176,8 @@ Recent audit events (2 shown):
 
 ## What leaves your machine
 
-The only outbound call is the optional LLM Reviewer (set `ANTHROPIC_API_KEY`;
-disable with `llm_reviewer.enabled: false`). It is sent: the task text, symbol
+The optional LLM Reviewer can call Anthropic or Gemini. Disable it with
+`llm_reviewer.enabled: false`. It is sent: the task text, symbol
 names from the (boundary-filtered) architecture graph, CodeFence's own finding
 messages, and a **sanitised patch**: diffs of protected files are withheld
 (listed by name only), symlinks are judged by where they actually resolve,
@@ -386,12 +386,18 @@ chain does not stop an attacker who recomputes it, and a key readable by the aud
 
 ## LLM reviewer and providers
 
-Advisory only: shown beside the verdict, never changing it. `llm_reviewer.provider`: `anthropic` (needs
-`ANTHROPIC_API_KEY`), `fake` (deterministic and offline, reply from `CODEFENCE_FAKE_LLM_REPLY`: for tests and demos),
-or `none`. Each review carries a `status`: `ok`, `disabled`, `unconfigured`, `failed`, `timeout` or `malformed`, so
-a failed review is never mistaken for a clean one. The call has a wall-clock budget (`timeouts.llm_seconds`).
-To add a provider implement `LLMProvider` in `codefence/llm_provider.py`. Only the Anthropic provider talks to a real
-service, and the automated tests mock its HTTP; treat it as unverified against the live API.
+Plain-text `cf scan` prints the advisory AI review status directly below the CodeFence decision.
+A completed review shows the provider and suggested decision (or `none`). Disabled or unconfigured
+reviews show `skipped`. A timeout, provider error or malformed reply shows `failed` with the reason.
+The review never changes the scan decision or exit code.
+
+The default budget for the whole review is **90 seconds**. Existing policies that explicitly set
+`timeouts.llm_seconds` to 30 keep that limit. To adopt the new budget, change `llm_seconds` to
+`90` under `timeouts` in `.codefence/policy.yaml` and commit the reviewed policy.
+
+Set `llm_reviewer.provider` to `anthropic`, `gemini`, `fake` (offline, uses `CODEFENCE_FAKE_LLM_REPLY`),
+or `none`. In one Windows test, `gemini-3.8-flash` timed out at 30 seconds and one real Gemini
+review succeeded with the 90-second budget. Anthropic review remains unverified against the real API.
 
 ## Context manager
 
@@ -444,8 +450,8 @@ reading other files itself (that is `check-read`, in agents whose hooks support 
   network access to its vulnerability database).
 - **Test Engine** — runs the repo's own `pytest` suite and flags new
   route/endpoint files with no accompanying test.
-- **LLM Reviewer** *(optional, advisory)* — if `ANTHROPIC_API_KEY` is set,
-  asks Claude for a second opinion; degrades gracefully (no-op) if unset.
+- **LLM Reviewer** *(optional, advisory)* — uses the configured provider for a second opinion.
+  A missing API key skips the review.
   Repository content sent to it is wrapped and explicitly marked as
   untrusted, so nothing in the repo (comments, README, docstrings) can
   override CodeFence's own instructions to the reviewer.
@@ -524,7 +530,7 @@ Without `jsonschema` the SARIF schema checks are skipped rather than run, so ins
   vulnerable *transitive* dependency pulled in by a new direct pin is **not** reported (run `pip-audit` on a real lockfile in CI). On a whole-repo self-comparison it
   still reports some genuine-but-harmless near-copies (e.g. thin wrapper methods); see `docs/EVALUATION.md`.
 * **Agent mediation depends on which actions reach the hook.** Five agents are wired: Claude Code, Cursor, Codex CLI, GitHub Copilot and **Gemini CLI** (`cf-gemini`, `cf install-agent-hooks gemini`). `cf install-agent-hooks <agent>` installs a shell-specific hook. Reinstall after upgrading and review trust again. Live evidence is limited to the four Windows Codex CLI checks above. See `docs/AGENT_MEDIATION.md` for what each agent documents, what is not mediated (MCP tools, edits on Cursor, anything with hooks disabled), the Gemini-specific handling (glob expansion for `read_many_files`, URLs inside `web_fetch` prompts, millisecond timeouts), and why `cf check-*` must not be used directly as a hook command.
-* **LLM reviewer providers: `anthropic` and `gemini`** (plus `fake` for tests). `gemini` needs `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and an explicit `llm_reviewer.model`: there is deliberately no default, because Gemini model names change quickly and the default Claude name is refused rather than sent to Google. It has been tested with mocked HTTP only, never against the real service. Selecting it sends the (confidentiality-filtered) diff context to Google: a data-egress decision for you to make. Gemini as the reviewer and Gemini CLI as a governed agent are separate integrations: either, both or neither can be used.
+* **LLM reviewer providers: `anthropic` and `gemini`** (plus `fake` for tests). `gemini` needs `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and an explicit `llm_reviewer.model`: there is deliberately no default, because Gemini model names change quickly and the default Claude name is refused rather than sent to Google. Selecting it sends the (confidentiality-filtered) diff context to Google: a data-egress decision for you to make. Gemini as the reviewer and Gemini CLI as a governed agent are separate integrations: either, both or neither can be used.
 * **Platform coverage.** [CodeFence CI](.github/workflows/ci.yml) runs the full Linux suite and a portable set of unit and integration tests on Windows and macOS. All three jobs require GitHub CLI, run Ruff and mypy, build the distribution and check the wheel in a clean environment. Native Windows has passed the portable selection locally. macOS and hosted runs are pending. Strict isolation requires Linux.
 * **Agent mediation is per-agent.** `check-*` are the seam an agent's hook must call; CodeFence cannot stop an agent
   that does not call them. Adapter coverage is only as complete as each agent's hooks.

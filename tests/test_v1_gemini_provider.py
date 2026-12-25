@@ -1,4 +1,4 @@
-"""The Gemini provider (HTTP mocked: never exercised against the real service). What is pinned here:
+"""The Gemini provider (HTTP mocked in this suite). What is pinned here:
 the request shape, that the key stays in a header, that no other provider's key can reach Google, and that every odd reply is a
 classified failure rather than an approval."""
 

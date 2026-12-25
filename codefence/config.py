@@ -22,6 +22,7 @@ CODEFENCE_DIR = ".codefence"
 POLICY_FILENAME = "policy.yaml"
 AUDIT_DB_FILENAME = "audit.sqlite3"
 EXCEPTIONS_FILENAME = "exceptions.yaml"
+DEFAULT_LLM_SECONDS = 90
 
 # CodeFence's own state (policy, exceptions, audit DB) is never something an
 # AI agent should read or write. These patterns are appended to the
@@ -111,7 +112,7 @@ _BUILTIN_DEFAULTS: dict[str, Any] = {
         "setup.py", "noxfile.py", "tox.ini", "Makefile"]},
     "ci": {"fail_on": "reject"},
     "performance": {"graph_cache": True},
-    "timeouts": {"tests_seconds": 120, "bandit_seconds": 60, "pip_audit_seconds": 30, "llm_seconds": 30},
+    "timeouts": {"tests_seconds": 120, "bandit_seconds": 60, "pip_audit_seconds": 30, "llm_seconds": DEFAULT_LLM_SECONDS},
     "exceptions": [],
 }
 
