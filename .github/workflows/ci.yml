@@ -53,6 +53,9 @@ jobs:
       - name: Linux unit and integration suites
         if: runner.os == 'Linux'
         run: python -m pytest tests -q -rs -p no:randomly -n 4 --timeout=200 --ignore=tests/integration/test_v1_pr_comment_real_gh.py
+      - name: Native Windows installed hook commands
+        if: runner.os == 'Windows'
+        run: python -m pytest -q -rs -p no:randomly --timeout=200 tests/integration/test_windows_hooks.py
       - name: Windows and macOS portable unit and integration tests
         if: runner.os != 'Linux'
         run: >-

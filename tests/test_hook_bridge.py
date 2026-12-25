@@ -54,7 +54,7 @@ def test_absolute_paths_inside_the_repo_become_relative_and_outside_stay_absolut
     ev = fake_eval()
     run("claude-code", {"tool_name": "Write", "tool_input": {"file_path": "/repo/../etc/passwd"}}, ev)
     run("claude-code", {"tool_name": "Write", "tool_input": {"file_path": "docs/../x.py"}, "cwd": "/repo"}, ev)
-    assert ev.seen[0] == (OperationType.WRITE, "/etc/passwd")      # `..` cannot smuggle a path into the repo
+    assert ev.seen[0] == (OperationType.WRITE, os.path.normpath("/etc/passwd"))      # `..` cannot smuggle a path into the repo
     assert ev.seen[1] == (OperationType.WRITE, "x.py")
 
 
@@ -240,7 +240,7 @@ def test_install_registers_a_fail_closed_command_and_is_idempotent(tmp_path, age
     first = agent_hooks.install(str(tmp_path), agent)
     assert first.created and first.changed
     text = open(first.path).read()
-    assert f"cf hook {agent} || exit 2" in text
+    assert agent_hooks.hook_command(agent) in text
     snapshot = read(first.path)
     again = agent_hooks.install(str(tmp_path), agent)
     assert not again.changed and read(first.path) == snapshot       # a second install adds nothing
@@ -300,3 +300,22 @@ def test_installing_for_one_agent_leaves_the_others_untouched(tmp_path):
 
 def test_the_timeout_is_set_and_below_what_the_agents_allow_by_default():
     assert 0 < agent_hooks.TIMEOUT_SECONDS <= 30
+
+
+def test_upgrade_legacy_codex_hook_preserves_sibling_and_refuses_unknown_code(tmp_path):
+    path = tmp_path / ".codex/hooks.json"
+    path.parent.mkdir()
+    mine = {"type": "command", "command": "./mine"}
+    old = {"type": "command", "command": "cf hook codex || exit 2"}
+    path.write_text(json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [mine, old]}]}}))
+    assert agent_hooks.command_issues(str(tmp_path))
+    agent_hooks.install(str(tmp_path), "codex")
+    data = read(path)
+    groups = data["hooks"]["PreToolUse"]
+    assert groups[0]["hooks"] == [mine]
+    hook = groups[1]["hooks"][0]
+    assert hook["command"] == "cf hook codex || exit 2"
+    assert "||" not in hook["commandWindows"] and hook["onFailure"] == "block"
+    hook["commandWindows"] = "exit 0"
+    path.write_text(json.dumps(data))
+    assert "incompatible" in agent_hooks.command_issues(str(tmp_path))[0]

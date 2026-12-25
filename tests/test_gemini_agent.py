@@ -81,11 +81,11 @@ def test_operations_are_attributed_to_gemini(tmp_path):
 
 @pytest.mark.parametrize("tool,tool_input,expected", [
     ("run_shell_command", {"command": "git status", "dir_path": "src"}, (OperationType.RUN_COMMAND, "git status")),
-    ("read_file", {"file_path": "src/a.py", "start_line": 1}, (OperationType.READ, "src/a.py")),
-    ("read_file", {"absolute_path": "{root}/src/a.py"}, (OperationType.READ, "src/a.py")),          # older argument name
-    ("read_file", {"path": "src/a.py"}, (OperationType.READ, "src/a.py")),
+    ("read_file", {"file_path": "src/a.py", "start_line": 1}, (OperationType.READ, os.path.join("src", "a.py"))),
+    ("read_file", {"absolute_path": "{root}/src/a.py"}, (OperationType.READ, os.path.join("src", "a.py"))),          # older argument name
+    ("read_file", {"path": "src/a.py"}, (OperationType.READ, os.path.join("src", "a.py"))),
     ("write_file", {"file_path": "{root}/new.py", "content": "x"}, (OperationType.WRITE, "new.py")),
-    ("replace", {"file_path": "src/a.py", "old_string": "a", "new_string": "b"}, (OperationType.WRITE, "src/a.py")),
+    ("replace", {"file_path": "src/a.py", "old_string": "a", "new_string": "b"}, (OperationType.WRITE, os.path.join("src", "a.py"))),
     ("list_directory", {"dir_path": "src"}, (OperationType.READ, "src")),
     ("glob", {"pattern": "*.py", "dir_path": "src"}, (OperationType.READ, "src")),
     ("grep_search", {"pattern": "x", "dir_path": "src"}, (OperationType.READ, "src")),
@@ -210,7 +210,7 @@ def test_glob_forms_select_the_right_files(tmp_path):
     r, seen = reads(tmp_path / "c", ["src/*.PY"])                          # below the literal prefix, globs match case-insensitively: over-matching is the safe side
     assert seen == [os.path.join("src", "a.py")]
     r, seen = reads(tmp_path / "d", ["SRC/A.PY"])                          # a plain path is judged exactly as given
-    assert seen == ["SRC/A.PY"]
+    assert seen == [os.path.join("SRC", "A.PY")]
 
 
 def test_a_bare_secret_name_is_judged_at_every_depth_not_just_the_root(tmp_path):
@@ -345,7 +345,7 @@ def test_install_writes_a_fail_closed_beforetool_hook_with_a_millisecond_timeout
     cfg = read(res.path)
     (entry,) = cfg["hooks"]["BeforeTool"]
     (hook,) = entry["hooks"]
-    assert hook["command"] == "cf hook gemini || exit 2" and hook["type"] == "command" and hook["name"] == "codefence"
+    assert hook["command"] == agent_hooks.hook_command("gemini") and hook["type"] == "command" and hook["name"] == "codefence"
     assert hook["timeout"] == 30_000                      # Gemini reads milliseconds; 30 would mean 30 ms
     assert res.path.endswith(os.path.join(".gemini", "settings.json"))
 

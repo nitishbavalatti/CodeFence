@@ -253,20 +253,17 @@ def run_checks(repo_root: str) -> list[Check]:
               {"installed": "pre-commit hook installed", "none": "no pre-commit hook",
                "foreign": "a different pre-commit hook is installed"}[hs],
               fix="" if hs == "installed" else "`cf install-hook` (optional)."))
-    # Agent pre-action hooks (`cf install-agent-hooks`). Presence of the CONFIG is all this can see: whether the
-    # agent actually loads it (hooks disabled, a surface without hooks, an untrusted Codex hook) is not observable.
     from codefence import agent_hooks
 
     agents = agent_hooks.installed_agents(repo_root)
-    if agents:
-        if shutil.which("cf") is None:
-            add(Check("agent-hooks", WARN, f"agent hooks configured ({', '.join(agents)}) but `cf` is not on PATH",
-                      detail="The hooks fail CLOSED: with no `cf` every action the agent attempts is blocked.",
-                      fix="Install CodeFence where the agent runs (`pip install codefence`) or remove the hooks "
-                          "(`cf uninstall-agent-hooks all`)."))
-        else:
-            add(Check("agent-hooks", OK, f"agent hooks configured: {', '.join(agents)}",
-                      detail="Config present. CodeFence cannot see whether the agent is loading it; verify inside the agent."))
+    problems = agent_hooks.command_issues(repo_root)
+    if problems:
+        add(Check("agent-hooks", FAIL, "Hook validation failed: " + ", ".join(problems),
+                  fix="Check PATH and the shell. Review and reinstall with cf install-agent-hooks AGENT, then re-trust."))
+    elif agents:
+        add(Check("agent-hooks", WARN if os.name == "nt" else OK, f"agent hooks configured: {', '.join(agents)}",
+                  detail="Windows hook protection is NOT WORKING pending real Codex retest." if os.name == "nt"
+                         else "Check trust, loading and enforcement inside the client."))
     else:
         add(Check("agent-hooks", INFO, "no agent hooks installed",
                   detail="Agent actions are judged only after the fact (`cf scan` on the diff), not before they happen.",

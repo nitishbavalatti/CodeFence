@@ -788,7 +788,7 @@ def _build_cli(agent_name: str) -> click.Group:
         from codefence import hook_bridge
 
         try:
-            stdin_text = sys.stdin.read()
+            stdin_text = sys.stdin.buffer.read().decode("utf-8") if hasattr(sys.stdin, "buffer") else sys.stdin.read()
             repo_root = os.path.abspath(repo_path)
             try:
                 repo_root = _find_repo_root(repo_path)
@@ -833,8 +833,9 @@ def _build_cli(agent_name: str) -> click.Group:
             state = "created" if res.created else ("updated" if res.changed else "already installed")
             click.echo(f"{name}: hook {state}: {os.path.relpath(res.path, repo_root)}")
             click.echo(f"  {notes[name]}")
-        click.echo("The hook runs `cf hook ... || exit 2`: `cf` must be on the agent's PATH, otherwise every action is blocked "
-                   "(by design: a missing control must not read as an allow).")
+        click.echo("Ensure cf is on the agent's PATH. Run cf doctor and verify both allow and deny inside the client.")
+        if os.name == "nt":
+            click.echo("Windows hook protection is NOT WORKING pending a real Codex retest.")
         click.echo("Not mediated: tools with no file/command/URL argument (and MCP tools). `cf scan` still judges the resulting diff.")
 
     @cli.command("uninstall-agent-hooks")

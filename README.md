@@ -1,5 +1,9 @@
 # CodeFence
 
+**Windows hook protection is NOT WORKING pending a successful retest in real Codex.**
+A trusted Codex CLI 0.180.0 hook returned 1 and both actions ran, including a secret-file read.
+The replacement has shell-level tests only. Do not rely on it to protect sensitive data.
+
 *A safety and engineering boundary for AI-generated code.*
 
 Let AI write the code, but don't let AI decide the engineering standards,
@@ -515,7 +519,7 @@ Without `jsonschema` the SARIF schema checks are skipped rather than run, so ins
   reports only cycles the change introduced (pre-existing ones are noted); CF010 reports only pins the change touched, so a
   vulnerable *transitive* dependency pulled in by a new direct pin is **not** reported (run `pip-audit` on a real lockfile in CI). On a whole-repo self-comparison it
   still reports some genuine-but-harmless near-copies (e.g. thin wrapper methods); see `docs/EVALUATION.md`.
-* **Agent mediation is per-agent and unverified against the real tools.** Five agents are wired: Claude Code, Cursor, Codex CLI, GitHub Copilot and **Gemini CLI** (`cf-gemini`, `cf install-agent-hooks gemini`). `cf install-agent-hooks <agent>` registers a fail-closed hook (`cf hook <agent> || exit 2`) that parses the agent's documented payload and answers in its own block signal; it is tested with simulated payloads only, never against a live session of any of the five. See `docs/AGENT_MEDIATION.md` for what each agent documents, what is not mediated (MCP tools, edits on Cursor, anything with hooks disabled), the Gemini-specific handling (glob expansion for `read_many_files`, URLs inside `web_fetch` prompts, millisecond timeouts), and why `cf check-*` must not be used directly as a hook command.
+* **Agent mediation is per-agent and unverified against the real tools.** Five agents are wired: Claude Code, Cursor, Codex CLI, GitHub Copilot and **Gemini CLI** (`cf-gemini`, `cf install-agent-hooks gemini`). `cf install-agent-hooks <agent>` installs a shell-specific hook. Reinstall after upgrading and review trust again. Only simulated requests have exercised the revised commands. See `docs/AGENT_MEDIATION.md` for what each agent documents, what is not mediated (MCP tools, edits on Cursor, anything with hooks disabled), the Gemini-specific handling (glob expansion for `read_many_files`, URLs inside `web_fetch` prompts, millisecond timeouts), and why `cf check-*` must not be used directly as a hook command.
 * **LLM reviewer providers: `anthropic` and `gemini`** (plus `fake` for tests). `gemini` needs `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and an explicit `llm_reviewer.model`: there is deliberately no default, because Gemini model names change quickly and the default Claude name is refused rather than sent to Google. It has been tested with mocked HTTP only, never against the real service. Selecting it sends the (confidentiality-filtered) diff context to Google: a data-egress decision for you to make. Gemini as the reviewer and Gemini CLI as a governed agent are separate integrations: either, both or neither can be used.
 * **Platform coverage.** [CodeFence CI](.github/workflows/ci.yml) runs the full Linux suite and a portable set of unit and integration tests on Windows and macOS. All three jobs require GitHub CLI, run Ruff and mypy, build the distribution and check the wheel in a clean environment. Native Windows has passed the portable selection locally. macOS and hosted runs are pending. Strict isolation requires Linux.
 * **Agent mediation is per-agent.** `check-*` are the seam an agent's hook must call; CodeFence cannot stop an agent

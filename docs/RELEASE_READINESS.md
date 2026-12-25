@@ -1,5 +1,9 @@
 # CodeFence v1 release audit
 
+**Windows hook protection is NOT WORKING pending a successful retest in real Codex.**
+A trusted Codex CLI 0.180.0 hook returned 1 and both actions ran, including a secret-file read.
+The replacement has shell-level tests only. Do not rely on it to protect sensitive data.
+
 **Release candidate. Further validation required.** The following results supersede
 earlier checkpoints. The real-agent before/after study remains open. No live model
 or vendor hook effectiveness is established by local simulation.

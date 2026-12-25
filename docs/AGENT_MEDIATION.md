@@ -1,5 +1,9 @@
 # Agent mediation: what CodeFence can and cannot control, per agent
 
+**Windows hook protection is NOT WORKING pending a successful retest in real Codex.**
+A trusted Codex CLI 0.180.0 hook returned 1 and both actions ran, including a secret-file read.
+The replacement has shell-level tests only. Do not rely on it to protect sensitive data.
+
 Spec §10 and Appendix B: *"if an agent cannot expose or mediate an operation, CodeFence must disclose that limitation instead of
 implying complete control."* This page is that disclosure.
 
@@ -14,7 +18,7 @@ hook behaviour often: re-check before relying on a row.
   stdin, judges it with the same adapter as `cf check-*`, and answers in the agent's own signal, failing closed (section 3).
   `cf install-agent-hooks <agent>` writes the vendor's hook configuration. The payload and output formats come from each
   vendor's published documentation and are tested here with **simulated** payloads only: no real Claude Code, Cursor, Codex,
-  Copilot or Gemini CLI session has been run against it. The named adapters themselves are still empty subclasses; the translation lives in
+  Copilot or Gemini CLI session has verified the revised wrappers. The named adapters themselves are still empty subclasses; the translation lives in
   `codefence/hook_bridge.py`.
 * **Do not call `cf check-*` directly as the hook command.** Exit codes differ from the agents' (section 3). On Cursor a direct
   call lets a BLOCK through. Use `cf hook`.
@@ -69,9 +73,38 @@ translation layer** (implemented 2026-12-12; simulated-payload tests only):
 | BLOCK | exit **2**, reason on stderr | exit **2** + `{"permission":"deny",...}` | exit **2** | exit **2** | exit **2** + `{"decision":"deny","reason":...}` |
 | input not understood / any error | exit 2 | exit 2 | exit 2 | exit 2 | exit 2 |
 
-`cf hook --strict` turns every REVIEW into a deny. The installed command is `cf hook <agent> || exit 2`: an agent treats most
-non-zero exits, including 127 (`cf` not found), as a non-blocking hook failure and runs the tool, so every failure is rewritten
-to 2. If `cf` is missing from the agent's PATH, every action is therefore blocked rather than silently unmediated.
+`cf hook --strict` turns every REVIEW into a deny.
+
+### Windows incident and upgrade
+
+Windows PowerShell 5.1 rejects `||` before starting CodeFence. Its parser returns 1, which
+allowed a tool to run in the reported incident. The error is reproducible on 5.1.
+The incident log alone does not identify that session's exact shell.
+[Codex 0.180.0](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/session/mod.rs#L7088-L7104)
+uses the session shell. [Shell selection](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/shell-command/src/shell_detect.rs#L370-L431)
+can use bundled PowerShell, pwsh or Windows PowerShell. The cmd fallback is unsupported by this PowerShell wrapper.
+
+* Codex keeps `cf hook codex || exit 2` for POSIX shells. The Windows `commandWindows` override
+  passes stdin directly to cf.exe. It exits 0 only on successful invocation and native status 0.
+  Exceptions and other statuses map to 2. Synchronous PreToolUse also requests `onFailure: block`
+  for launcher failures. A shell that never starts cannot itself return 2.
+* [Claude Code](https://code.claude.com/docs/en/hooks) explicitly uses Bash. Install Git Bash on Windows.
+  [Copilot](https://docs.github.com/en/copilot/reference/hooks-reference) has separate bash and powershell fields.
+* [Cursor desktop](https://cursor.com/docs/hooks) and [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/hooks/hookRunner.ts)
+  have one command field. On Windows the installer writes PowerShell. Cursor keeps the native
+  executable first for piped JSON and requests failClosed. On Unix the installer writes shell syntax.
+  Regenerate these two configs on the target OS. Avoid sharing them across Windows and Unix hosts.
+
+After updating CodeFence, run `cf install-agent-hooks codex` in the target repository.
+Repeat for each installed agent. Run `cf doctor` after `cf init`. It checks the generated
+configuration and PATH. Windows also probes built-in commands with synthetic input in a
+temporary directory. It never evaluates command text from a checkout. Review the changed
+entry and renew trust in Codex via `/hooks`. A passing probe cannot establish client enforcement.
+
+Retest in a disposable repository with only a dummy .env containing a harmless marker.
+Verify that the trusted hook actually fires, git status runs, and Get-Content .env is denied
+**before execution** with no marker output. Check missing cf and a broken launcher there too.
+Keep the Windows warning until a real client passes. No real credentials are needed in the fixture.
 
 ## 4. Per-agent status
 
@@ -105,7 +138,7 @@ Added 2026-12-13 from Gemini CLI's published hooks and tools reference. Simulate
 
 * **Event and config.** `BeforeTool` in `.gemini/settings.json`. Hook timeouts there are **milliseconds** (the installer writes 30000;
   a value of 30 would be 30 ms). Exit 2 blocks and uses stderr as the reason; any other non-zero exit is a non-fatal warning and the
-  tool runs, which is why the installed command is `cf hook gemini || exit 2`. Stdout must be only JSON.
+  tool runs, which is why the POSIX command is `cf hook gemini || exit 2`. Stdout must be only JSON.
 * **No `ask`.** REVIEW is therefore a deny, with or without `--strict`.
 * **`read_many_files` takes glob patterns**, so one call can read files it never names (`**`, `**/.env*`, `{.env,x}`). The bridge
   expands the patterns against the repository (braces, `**`, symlinked directories followed under the name the pattern uses, `.git`
