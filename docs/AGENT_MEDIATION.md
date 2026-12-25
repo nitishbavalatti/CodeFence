@@ -95,9 +95,11 @@ can use bundled PowerShell, pwsh or Windows PowerShell. The cmd fallback is unsu
   executable first for piped JSON and requests failClosed. On Unix the installer writes shell syntax.
   Regenerate these two configs on the target OS. Avoid sharing them across Windows and Unix hosts.
 
-After updating CodeFence, run `cf install-agent-hooks codex` in the target repository.
-Repeat for each installed agent. Run `cf doctor` after `cf init`. It checks the generated
-configuration and PATH. Windows also probes built-in commands with synthetic input in a
+On Windows, run `cf install-agent-hooks codex` from the intended installation. Repeat after
+moving or replacing it. **Do not commit the generated .codex/hooks.json** with its local
+absolute cf.exe path. The other four agents still require cf on their own PATH.
+Run `cf doctor` after `cf init`. It compares the Codex path with the current installation.
+Windows also probes built-in commands with synthetic input in a
 temporary directory. It never evaluates command text from a checkout. Review the changed
 entry and renew trust in Codex via `/hooks`. A passing probe cannot establish client enforcement.
 

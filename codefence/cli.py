@@ -833,7 +833,11 @@ def _build_cli(agent_name: str) -> click.Group:
             state = "created" if res.created else ("updated" if res.changed else "already installed")
             click.echo(f"{name}: hook {state}: {os.path.relpath(res.path, repo_root)}")
             click.echo(f"  {notes[name]}")
-        click.echo("Ensure cf is on the agent's PATH. Run cf doctor and verify both allow and deny inside the client.")
+        if os.name == "nt" and agent in ("codex", "all"):
+            click.echo("Warning: .codex/hooks.json contains a machine-specific cf.exe path. Do not commit it.")
+        if os.name != "nt" or agent != "codex":
+            click.echo("Other agents and POSIX hooks require cf on the agent's PATH.")
+        click.echo("Run cf doctor and verify both allow and deny inside the client.")
         if os.name == "nt":
             click.echo("Windows hook protection is NOT WORKING pending a real Codex retest.")
         click.echo("Not mediated: tools with no file/command/URL argument (and MCP tools). `cf scan` still judges the resulting diff.")

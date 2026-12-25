@@ -21,6 +21,8 @@ import json
 import os
 import shutil
 import subprocess
+import sys
+import sysconfig
 import tempfile
 from dataclasses import dataclass
 
@@ -54,7 +56,26 @@ def hook_command(agent: str) -> str:
     return f"cf hook {agent} || exit 2"
 
 
+def _current_cf_exe() -> str:
+    """Prefer the running console script, including user installs. Never search PATH."""
+    path = sys.argv[0] if sys.argv else ""
+    if not os.path.isabs(path) or os.path.basename(path).lower() != "cf.exe":
+        path = os.path.join(sysconfig.get_path("scripts"), "cf.exe")
+    if not os.path.isabs(path) or not os.path.isfile(path):
+        raise AgentHookError(f"Cannot find cf.exe for this installation at {path}. Reinstall CodeFence and retry.")
+    return path
+
+
 def powershell_command(agent: str) -> str:
+    if agent == "codex" and os.name == "nt":
+        exe = _current_cf_exe().replace("'", "''")
+        return (
+            "$ErrorActionPreference = 'Stop'; try { "
+            f"& '{exe}' hook codex; "
+            "if ($? -and $LASTEXITCODE -eq 0) { exit 0 }; "
+            "[Console]::Error.WriteLine('CodeFence: cf.exe exited with code ' + $LASTEXITCODE) "
+            "} catch { [Console]::Error.WriteLine('CodeFence: cannot start cf.exe. Run cf doctor.') }; exit 2"
+        )
     # A native process inherits the JSON pipe. Keep the native call first for
     # Cursor, which can prepend a PowerShell pipeline to the command.
     call = f"cf.exe hook {agent}; if ($? -and $LASTEXITCODE -eq 0) {{ exit 0 }}"
@@ -232,16 +253,22 @@ def command_issues(repo_root: str) -> list[str]:
             continue
         if not _is_ours(data, agent):
             continue
-        desired = _desired(agent)
+        try:
+            desired = _desired(agent)
+        except AgentHookError as exc:
+            issues.append(f"{agent}: {exc}")
+            continue
+        pinned = os.name == "nt" and agent == "codex"
         hooks = data.get("hooks")
         if not isinstance(hooks, dict) or any(
             [e for e in entries if _is_ours(e, agent)] != desired["hooks"].get(event, [])
             for event, entries in hooks.items() if isinstance(entries, list)
         ) or any(event not in hooks or not isinstance(hooks[event], list) for event in desired["hooks"]):
-            issues.append(f"{agent}: stale or incompatible hook command for this system")
+            detail = "cf.exe path or hook command" if pinned else "hook command"
+            issues.append(f"{agent}: stale or incompatible {detail} for this system")
             continue
         windows = os.name == "nt"
-        if not shutil.which("cf.exe" if windows else "cf"):
+        if not pinned and not shutil.which("cf.exe" if windows else "cf"):
             issues.append(f"{agent}: cf is not on PATH")
             continue
         if not windows:
@@ -256,9 +283,8 @@ def command_issues(repo_root: str) -> list[str]:
         if shell and (not os.path.isabs(shell) or os.path.basename(shell).lower() not in ("powershell.exe", "pwsh.exe")):
             issues.append(f"{agent}: invalid CODEX_POWERSHELL_PATH")
             continue
-        if agent == "codex" and not shell:
-            shell = shutil.which("pwsh.exe")
-        argv = [shell or system, "-NoProfile", "-Command", powershell_command(agent)]
+        command = desired["hooks"]["PreToolUse"][0]["hooks"][0]["commandWindows"] if pinned else powershell_command(agent)
+        argv = [shell or system, "-NoProfile", "-Command", command]
         if agent == "claude-code":
             git = shutil.which("git.exe") or ""
             bash = os.path.join(os.path.dirname(os.path.dirname(git)), "bin", "bash.exe")
